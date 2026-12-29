@@ -1918,12 +1918,22 @@ const stances = {
     inp.y = keep.y; delete keep.y; Object.assign(P, keep); Object.assign(pose, { cheer: 0, bow: 0, front: 0, grab: 0, flail: 0 }); rig.root.visible = seen[0]; rig.body.visible = seen[1]; for (let i = 0; i < 40; i++) poseRider(0.05); rig.root.updateMatrixWorld(true);
   },
 };
+// Riders between you and the camera melt away instead of filling the screen
+const figMat = new THREE.MeshLambertMaterial({ vertexColors: true }), melt = { value: 1 };
+figMat.onBeforeCompile = sh => {
+  sh.uniforms.uMelt = melt; sh.fragmentShader = 'uniform float uMelt;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', `
+      #include <clipping_planes_fragment>
+      if (uMelt > .5 && vViewPosition.z < 5.2) {
+        float dz = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715))));
+        if (dz > smoothstep(3.4, 5.2, vViewPosition.z)) discard;
+      }`);
+};
 const SEAT_COLORS = ['#ff4a3d', '#2f86ff', '#2fbf62', '#ffb81f', '#a35bff', '#ff74bd', '#ff8a2b', '#25c9cf'];
 class Figure {
   constructor() {
     stances.make(); const n = stances.all.part.length; this.col = new THREE.BufferAttribute(new Float32Array(n * 3), 3); this.geos = {};
     for (const k in stances.all) { const s = stances.all[k]; if (k === 'part') continue; const g = this.geos[k] = new THREE.BufferGeometry(); g.setAttribute('position', s.pos); g.setAttribute('normal', s.nor); g.setAttribute('color', this.col); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 3); }
-    const mk = (geo, mat = paint) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; return m; };
+    const mk = (geo, mat = figMat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; return m; };
     this.root = new THREE.Group(); this.pivot = new THREE.Group(); this.pivot.position.y = COM; this.body = mk(this.geos.ride); this.deck = mk(new THREE.BufferGeometry()); this.hat = mk(new THREE.BufferGeometry());
     this.deck.matrixAutoUpdate = this.hat.matrixAutoUpdate = false; this.root.add(this.pivot); this.pivot.add(this.body, this.deck, this.hat); scene.add(this.root);
     const cv = this.cv = document.createElement('canvas'); cv.width = 320; cv.height = 64; this.tex = new THREE.CanvasTexture(cv); this.tex.colorSpace = THREE.SRGBColorSpace;
@@ -3142,7 +3152,7 @@ const shop = {
   snap() {                                                  // thumbnails
     if (this.pics.suit) return; const N = 128, rt = new THREE.WebGLRenderTarget(N, N, { samples: 4 }), sc = new THREE.Scene(), cm = new THREE.PerspectiveCamera(26, 1, 0.1, 50), px = new Uint8Array(N * N * 4), cv = document.createElement('canvas'), cx = cv.getContext('2d'), im = new ImageData(N, N), g = fig(8), key = new THREE.DirectionalLight('#fff4e2', 3.0);
     cv.width = cv.height = N; key.position.set(-3, 5, 5); sc.add(new THREE.HemisphereLight('#dfe8ff', '#8d86b8', 2.2), key, key.target); const lut = Uint8Array.from({ length: 256 }, (_, i) => Math.round(255 * (i < 1 ? 0 : i / 255 <= 0.0031308 ? i / 255 * 12.92 : 1.055 * Math.pow(i / 255, 1 / 2.4) - 0.055)));
-    const old = new THREE.Color(), oldA = renderer.getClearAlpha(); renderer.getClearColor(old); renderer.setClearColor(0x000000, 0); sc.add(g.root); g.root.visible = true; g.tag.visible = false;
+    const old = new THREE.Color(), oldA = renderer.getClearAlpha(); renderer.getClearColor(old); renderer.setClearColor(0x000000, 0); sc.add(g.root); g.root.visible = true; g.tag.visible = false; melt.value = 0;
     const shot = (look, stance, turn, flip, from, at) => {
       g.wear(look, 0, '', null); g.stance(stance); g.root.position.set(0, 0, 0); g.root.quaternion.setFromAxisAngle(UP, -PI / 2 + turn); g.turn(flip, 0); cm.position.set(...from); cm.lookAt(...at); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(sc, cm); renderer.readRenderTargetPixels(rt, 0, 0, N, N, px);
       for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const a = ((N - 1 - y) * N + x) * 4, b = (y * N + x) * 4; for (let c = 0; c < 3; c++) im.data[b + c] = lut[px[a + c]]; im.data[b + 3] = px[a + 3]; } cx.putImageData(im, 0, 0); return cv.toDataURL();
@@ -3151,7 +3161,7 @@ const shop = {
     this.pics.suit = SUITS.map((_, i) => shot(put('suit', i), 'stand', 0.35, 0, [0, 1.5, 5.0], [0, 1.22, 0])); this.pics.hat = HATS.map((_, i) => shot(put('hat', i), 'stand', 0.35, 0, [0, 2.5, 2.9], [0, 2.22, 0]));
     g.body.visible = false; g.hat.visible = false; const bv = i => shot(put('skin', i), 'stand', 0, 0, [0.9, 5.2, 0.6], [0, 0, 0]); cm.fov = 25; cm.updateProjectionMatrix(); this.pics.skin = SKINS.map((_, i) => { g.hat.visible = false; return bv(i); }); g.body.visible = true; cm.fov = 26; cm.updateProjectionMatrix();
     this.pics.move = MOVES.map((m, i) => { const o = { pose: 'stand', x: 0, y: 0, spin: 0, flip: 0 }; m.go(o, [0.3, 0.6, 0.12, 0.3, 0.42, 0.4, 0.5][i]); return shot(put('move', i), o.pose, 0.3 + o.spin, o.flip, [0, 1.6, 6.4], [0, 1.5, 0]); });
-    renderer.setRenderTarget(null); renderer.setClearColor(old, oldA); scene.add(g.root); g.key = ''; g.hide(); rt.dispose();
+    renderer.setRenderTarget(null); renderer.setClearColor(old, oldA); scene.add(g.root); melt.value = 1; g.key = ''; g.hide(); rt.dispose();
   },
 };
 
