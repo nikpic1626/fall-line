@@ -3049,7 +3049,7 @@ async function wire(code, host, cb) {
   peer.on('disconnected', () => { if (!done && up) setTimeout(() => { if (!done && !peer.destroyed && peer.disconnected) peer.reconnect(); }, 2500); });   // only matters for people who have not joined yet
   peer.on('error', e => {
     if (done || joined || (host && up)) return;
-    cb.fail(e.type === 'peer-unavailable' ? 'No room has that code. Check it, and make sure both of you have refreshed the page.'
+    cb.fail(e.type === 'peer-unavailable' ? 'No room has that code. Check it, and if it is right, everyone should refresh the page once, the host too.'
       : e.type === 'unavailable-id' ? 'That code is taken. Press Open a room again.' : 'Could not reach the server that introduces players. Try again in a minute.');
   });
   return { send(c, o, loose) { if (c && c.open && !(loose && c.dataChannel && c.dataChannel.bufferedAmount > 40000)) try { c.send(o); } catch { /* closing */ } }, close() { done = true; peer.destroy(); } };
@@ -3326,9 +3326,9 @@ const room = {
     const now = performance.now(); let q = this.seats.find(s => s && s.conn === c);
     if (d.k === 'card') {
       if (d.v !== NET || d.g !== GEN) { this.net.send(c, { k: 'old' }); return setTimeout(() => c.close(), 500); }
-      const id = String(d.id || '').slice(0, 20);
+      let id = String(d.id || '').slice(0, 20);
       if (!q) {
-        const twin = this.seats.find(s => s && s.conn && s.id === id); if (twin) { const old = twin.conn; this.drop(old, true); old.close(); }   // the same tab, reconnecting
+        const twin = this.seats.find(s => s && !s.bot && s.id === id); if (twin && twin.conn && now - twin.heard > 1500) { const old = twin.conn; this.drop(old, true); old.close(); } else if (twin) id = newCode() + newCode();   // a silent twin is the same tab coming back; a talking one is a copied tab, so somebody new
         const b = this.round ? this.back.get(id) : null; let slot = this.seats.indexOf(null); if (slot < 0 && bots.count()) { slot = bots.drop(); if (this.phase === 'race' && !b) this.racers = this.racers.filter(i => i !== slot); }   // a person takes a computer rider's seat
         if (slot < 0) { this.net.send(c, { k: 'full' }); return setTimeout(() => c.close(), 500); }
         if (this.phase === 'race' && !b) this.racers = this.racers.filter(i => i !== slot);
@@ -3355,7 +3355,7 @@ const room = {
     for (const q of this.others()) if (this.net) this.net.send(q.conn, { ...o, me: q.slot }); this.sync();
   },
   begin() {                                                 // the host pressed Start
-    if (!this.host || this.phase !== 'lobby' || this.count < 2) return; for (const q of this.seats) if (q) Object.assign(q, { pts: 0, wins: 0, place: 0, gain: 0, out: 0 }); this.back.clear(); clips.list = []; this.lastType = ''; this.rounds = this.type === 'knockout' ? Math.min(ROUNDS, this.count - 1) : ROUNDS; this.fin = null; this.alone = false; this.round = 0; this.nextRound();
+    if (!this.host || this.phase !== 'lobby') return; if (this.count < 2) for (let i = 0; i < 5; i++) bots.add(save.bots || 2); for (const q of this.seats) if (q) Object.assign(q, { pts: 0, wins: 0, place: 0, gain: 0, out: 0 }); this.back.clear(); clips.list = []; this.lastType = ''; this.rounds = this.type === 'knockout' ? Math.min(ROUNDS, this.count - 1) : ROUNDS; this.fin = null; this.alone = false; this.round = 0; this.nextRound();
   },
   nextRound() {
     const now = performance.now(); this.round++; this.heat = Math.max(this.heat + 1, 1); this.racers = this.seats.filter(q => q && !q.out).map(q => q.slot); this.cut = this.type === 'knockout' ? Math.max(1, Math.ceil((this.racers.length - 1) / (this.rounds - this.round + 1))) : 0; this.clip = null; this.moments = []; this.idleAt = 0; this.skip = false; this.seed = newSeed(); this.goAt = now + 4800; this.phase = 'race'; this.firstAt = this.overAt = 0;
@@ -3424,7 +3424,7 @@ const room = {
   fromHost(d) {
     const now = this.heard = performance.now();
     if (d.k === 'full') { this.close(); return rSay('That room is full. It holds eight riders.', true); }
-    if (d.k === 'old') { this.close(); return rSay('You have different versions of the game. Refresh the page, both of you, and try again.', true); }
+    if (d.k === 'old') { this.close(); return rSay('You have a different version of the game from the host. Refresh the page, everyone, and try again.', true); }
     if (d.k === 'bye') return this.lost(`${this.hostName()} closed the room.`);
     if (d.k === 's' && this.live) {
       this.hostTs = num(d.ts, 0, 1e12); this.echo(d, this);
@@ -3607,8 +3607,8 @@ const room = {
     $('rCup').innerHTML = this.cup.map((pk, i) => `<li class="${running && i + 1 < this.round ? 'past' : ''}">${edit ? `<select data-i="${i}" aria-label="Mountain ${i + 1}">${opts}</select>` : esc(pickName(pk))}</li>`).join('');
     if (edit) this.cup.forEach((pk, i) => { $('rCup').children[i].firstElementChild.value = pk.k === 'map' ? 'map:' + pk.a : pk.k === 'endless' ? 'endless:0' : 'custom:' + Math.max(0, mine.list.findIndex(m => mapCode(m) === mapCode(pk.a))); });
     const nb = bots.count(); show('rMix', edit); show('rBots', edit); show('rType', edit); $('rType').value = this.type; $('rTypeName').textContent = edit ? '' : TYPES[this.type]; $('rTypeNote').textContent = TYPE_NOTE[this.type]; $('rLevel').value = save.bots || 2; $('rBotN').textContent = nb; $('rLess').disabled = !nb; $('rMore').disabled = this.count >= SEATS; $('rBoard').innerHTML = BOARDS.map((b, i) => boardOpen(b) ? `<option value="${i}">${b.name}</option>` : '').join(''); $('rBoard').value = save.board;
-    show('rStart', this.host); $('rStart').disabled = !!running || this.count < 2; $('rStart').firstElementChild.textContent = running ? 'Cup in progress' : this.count < 2 ? (this.solo ? 'Add a rider first' : 'Waiting for riders') : 'Start the cup';
-    $('rNote').textContent = running ? `Mountain ${this.round} of ${this.rounds} is being ridden. You join on the next one.` : this.solo ? 'Beating computer riders pays credits, but less than beating people.' : this.host ? (this.count < 2 ? (this.alone ? 'Everyone else left, so the cup stopped. ' : '') + 'Send the link to up to seven friends. They appear here as they join.' : 'Start when everyone is in. A friend who joins takes a computer rider\'s seat.') : `${this.hostName()} starts the cup when everyone is in.`;
+    show('rStart', this.host); $('rStart').disabled = !!running; $('rStart').firstElementChild.textContent = running ? 'Cup in progress' : this.count < 2 ? 'Start against the computer' : 'Start the cup';
+    $('rNote').textContent = running ? `Mountain ${this.round} of ${this.rounds} is being ridden. You join on the next one.` : this.solo ? 'Beating computer riders pays credits, but less than beating people.' : this.host ? (this.count < 2 ? (this.alone ? 'Everyone else left, so the cup stopped. ' : '') + 'Send the link to up to seven friends. They appear here as they join. Or start now, against computer riders.' : 'Start when everyone is in. A friend who joins takes a computer rider\'s seat.') : `${this.hostName()} starts the cup when everyone is in.`;
   },
   setPick(i, v) { const [k, a] = v.split(':'); this.cup[i] = k === 'map' ? { k, a: +a } : k === 'custom' ? { k, a: readRecipe(mine.list[+a] || {}) } : { k: 'endless', a: 0 }; this.tell(); },
   table() { replay.stop(); this.view = 'table'; emotes.bar(!this.solo); hideScreens(); $('skip').classList.toggle('hidden', !this.solo); this.drawClips(); game.mode = 'lobby'; $('hud').classList.remove('on'); this.lastS = -1; show('table', true); this.drawTable(); const me = this.seats[this.slot]; if (me && me.place === 1) audio.fanfare(true); else audio.tick(); },
@@ -3633,6 +3633,17 @@ const room = {
     $('pPay').innerHTML = this.won ? `You came ${ORD[i + 1]} and earned <b>${this.won} credits</b>. You have ${fmt(save.credits)}.` : ''; show('podium', true);
   },
 };
+/* Browsers can keep an old copy of the page for a while, and two versions cannot share a room.
+   version.txt says what is live now; if this copy is older, load the new one and carry on. */
+const VERSION = '7287e84d';
+async function upToDate(code = '', wait = 3000) {                        // false: the page is on its way to being replaced
+  if (VERSION === 'dev' || hosted) return true;
+  try {
+    const stop = new AbortController(); setTimeout(() => stop.abort(), wait); const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store', signal: stop.signal })).text()).trim();
+    if (!/^[0-9a-f]{8}$/.test(v) || v === VERSION || new URLSearchParams(location.search).get('v') === v) return true;
+    location.replace(location.pathname + '?v=' + v + (code ? '#' + code : location.hash)); return false;
+  } catch { return true; }
+}
 const rSay = (t, bad) => { $('rSay').textContent = t; $('rSay').className = bad ? 'bad' : 'ok'; };
 const SCREENS = ['start', 'over', 'pause', 'leave', 'lobby', 'table', 'podium', 'shop', 'replay', 'turn'];
 const hideScreens = () => { for (const id of SCREENS) show(id, false); };
@@ -4407,13 +4418,13 @@ on('resume', 'click', () => setPause(false)); on('quit', 'click', () => { if (ro
 on('again', 'click', restart); on('oNext', 'click', () => go('map', course.index + 1)); on('oRace', 'click', raceGhost); on('oMaps', 'click', () => toMenu(homeTab())); on('oBoards', 'click', () => toMenu('boards'));
 on('oCopy', 'click', copyGhost); on('oSave', 'click', saveGhost); makerEvents();
 on('goRooms', 'click', () => { menuTab('rooms'); if (PHONE) $('p-rooms').scrollIntoView({ block: 'start' }); else $('rName').focus(); }); on('goShop', 'click', () => shop.open('menu'));
-on('rOpen', 'click', () => { touch.full(); room.open(true, newCode()); }); on('rSolo', 'click', () => { touch.full(); room.open(true, '', true); });
+on('rOpen', 'click', async () => { touch.full(); audio.init(); if (await upToDate()) room.open(true, newCode()); }); on('rSolo', 'click', () => { touch.full(); room.open(true, '', true); });
 on('rType', 'change', e => { room.type = TYPES[e.target.value] ? e.target.value : 'classic'; room.tell(); }); on('rMore', 'click', () => { bots.add(save.bots || 2); room.tell(); }); on('rLess', 'click', () => { bots.drop(); room.tell(); });
 on('rLevel', 'change', e => { save.bots = +e.target.value; persist(); for (const q of room.seats) if (q && q.bot) q.bot = save.bots; room.tell(); });
 $('rType').innerHTML = Object.entries(TYPES).map(([k, n]) => `<option value="${k}">${n}</option>`).join(''); $('emoBar').innerHTML = EMOTES.map((e, i) => `<button data-e="${i}" aria-label="${EMOTE_NAMES[i]}">${e}<kbd>${i + 1}</kbd></button>`).join('');
 on('emoBar', 'click', e => { const b = e.target.closest('[data-e]'); if (b) { room.react(+b.dataset.e); b.blur(); } }); on('skip', 'click', () => { room.hurry(); $('skip').blur(); });
 for (const id of ['tClips', 'pClips']) on(id, 'click', e => { const b = e.target.closest('[data-clip]'); if (b) clips.save(+b.dataset.clip, b); });
-on('rJoin', 'click', () => { const c = $('rIn').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c.length === 5) room.open(false, c); else rSay('A room code is five letters.', true); });
+on('rJoin', 'click', () => { const c = $('rIn').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c.length === 5) { audio.init(); upToDate(c).then(ok => { if (ok) room.open(false, c); }); } else rSay('A room code is five letters.', true); });
 on('rIn', 'keydown', e => { if (e.key === 'Enter') $('rJoin').click(); }); on('rName', 'keydown', e => { if (e.key === 'Enter') $($('rIn').value ? 'rJoin' : hosted ? 'rSolo' : 'rOpen').click(); });
 on('rName', 'input', e => { save.name = cleanName(e.target.value); persist(); });
 on('rCopy', 'click', async () => { const link = (hosted || location.protocol === 'file:' ? SITE : location.origin + location.pathname) + '#' + room.code; try { await navigator.clipboard.writeText(link); $('rCopy').textContent = 'Copied'; } catch { $('rCopy').textContent = 'Tell them the code'; } setTimeout(() => { $('rCopy').textContent = 'Copy invite link'; }, 1800); });
@@ -4519,7 +4530,8 @@ function frame(now) {
 ghosts.load(); mine.load(); music.on = save.music; if (!save.maps) save.maps = {};
 if (save.gen !== GEN) { for (const k in save.maps) { save.maps[k].t = 0; save.maps[k].sc = 0; } save.gen = GEN; persist(); }   // the maps changed: stars stay, old times and scores no longer compare
  dress(pack(wearing())); useBoard(save.board);
-newRun(setCourse('map', nextMap())); menuTab(save.seen ? 'maps' : 'controls'); drawMenu(); invited();
+newRun(setCourse('map', nextMap())); menuTab(save.seen ? 'maps' : 'controls'); drawMenu(); invited(); upToDate('', 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && game.mode === 'menu' && !room.net) upToDate(); });   // a tab left open since yesterday
 resize();
 renderer.setAnimationLoop(frame);
 </script>
