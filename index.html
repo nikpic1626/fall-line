@@ -80,10 +80,11 @@
   #chase .txt { display: flex; justify-content: center; gap: 22px; white-space: nowrap; } #chase .track { position: relative; margin-top: 7px; } #chase .track p { margin: 0; }
   #hud:not(.course) #toGo, #hud:not(.course) #chase s, #hud:not(.course) #clockRow, #hud.course #distRow { display: none; }
   #hud.cup .goals, #hud.cup .corner.left, #hud.cup #mkGhost { display: none; }
-  #placing, #ranks, #watching { display: none; position: absolute; } #hud.cup #placing, #hud.cup #ranks { display: block; }
+  #placing, #styleAt, #ranks, #watching { display: none; position: absolute; } #hud.cup #placing, #hud.cup #styleAt, #hud.cup #ranks { display: block; }
+  #styleAt { left: 26px; top: 90px; width: 222px; padding: 6px 14px 5px 12px; font-size: 16px; line-height: 1.2; background: var(--plate); border-radius: 6px 6px 0 0; } #styleAt.sty, #ranks .sty { color: #ffe27a; }
   #placing { left: 30px; top: 18px; font-size: 20px; color: #fff; text-shadow: 0 2px 0 rgba(27,31,59,.5), 0 0 14px rgba(27,31,59,.55); } #placing b { font-size: 62px; line-height: 1; margin-right: 4px; }
   .riders { list-style: none; padding: 0; } .riders li { display: flex; align-items: center; gap: 10px; } .riders li > i { flex: none; width: 13px; height: 13px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.85); } .riders span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .riders em { font-style: normal; color: var(--soft); white-space: nowrap; } .riders li > b { width: 1.1em; text-align: right; }
-  #ranks { left: 26px; top: 96px; width: 214px; font-size: 16px; background: var(--plate); border-radius: 6px; padding: 7px 14px 8px 8px; } #ranks li { padding: 2.5px 0; } #ranks .me { color: #ffe27a; font-weight: 700; } #ranks .dead { opacity: .55; } #ranks em { font-size: 14px; } #ranks li > i { width: 10px; height: 10px; }
+  #ranks { left: 26px; top: 121px; width: 222px; font-size: 16px; background: var(--plate); border-radius: 0 0 6px 6px; padding: 7px 14px 8px 8px; } #ranks li { padding: 2.5px 0; } #ranks .me { color: #ffe27a; font-weight: 700; } #ranks .dead { opacity: .55; } #ranks em { font-size: 14px; } #ranks li > i { width: 10px; height: 10px; }
   #watching { left: 50%; bottom: 5vh; transform: translateX(-50%); padding: 12px 24px; background: var(--plate); border-radius: 6px; text-align: center; font-size: 22px; line-height: 1.45; white-space: nowrap; } #watching:not(:empty) { display: block; } #watching span { font-size: 17px; color: var(--soft); } #watching kbd { margin: 0 2px; } #hud:has(#watching:not(:empty)) #tank, #hud:has(#watching:not(:empty)) #feed { display: none; }
   #mkAll s { width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid #fff; }
   #hud.course #chase { width: min(500px, 42vw); } #hud.course #chase .txt { justify-content: space-between; }
@@ -223,7 +224,7 @@
   #pause .goals { margin-bottom: 24px; }
 
   .box p { font-size: 18px; line-height: 1.4; max-width: 30em; margin-bottom: 18px; } .box .fine { margin: 20px 0 0; font-size: 15px; color: var(--soft); }
-  .box.wide { width: min(620px, 92vw); } .box .riders { font-size: 21px; margin-bottom: 18px; } #tRows li { padding: 8px 12px; border-radius: 5px; } #tRows .me, #pRows .me { background: rgba(255,255,255,.14); } #tRows strong, #pRows strong { width: 2.2em; text-align: right; font-size: 1.15em; } #tNext { margin: 0; color: #ffe27a; font-size: 20px; }
+  .box.wide { width: min(680px, 94vw); } .box .riders { font-size: 21px; margin-bottom: 18px; } #tRows li { padding: 8px 12px; border-radius: 5px; } #tRows em { width: 148px; text-align: right; } #tRows strong { width: 58px !important; } #tRows em b { color: #ffe27a; } #tRows .head { font-size: 16px; color: var(--soft); padding-bottom: 2px; } #tRows .head strong { font-size: 1em; font-weight: 400; } #tRows .head b { width: calc(1.1em * 21 / 16 + 23px); } #tRows .me, #pRows .me { background: rgba(255,255,255,.14); } #tRows strong, #pRows strong { width: 2.2em; text-align: right; font-size: 1.15em; } #tNext { margin: 0; color: #ffe27a; font-size: 20px; }
   /* Lobby, podium and shop: a panel on the left, the riders themselves on the right */
   #lobby, #podium, #shop { padding: 2.5vh 3vw; }
   .side { margin: auto 0; width: min(530px, 100%); padding: 22px 26px 22px; background: rgba(24,28,58,.86); border-radius: 10px; } .side h2 { font-size: 44px; line-height: 1.05; margin-bottom: 14px; text-shadow: 0 2px 10px rgba(27,31,59,.5); } .side h3 { font-size: 18px; margin: 14px 0 6px; } .side h3 span { font-weight: 400; color: var(--soft); margin-left: 6px; } .side p { font-size: 17px; line-height: 1.4; margin: 10px 0 14px; } .side .fine { font-size: 15px; color: var(--soft); margin: 14px 0 0; }
@@ -278,7 +279,7 @@
     <div class="sub" id="bestRow">Best <b id="best">0</b></div>
   </div>
   <ul id="goals" class="goals"></ul>
-  <div id="placing"><b id="place">1st</b> <span id="placeOf">of 8</span></div><ol id="ranks" class="riders"></ol>
+  <div id="placing"><b id="place">1st</b> <span id="placeOf">of 8</span></div><div id="styleAt"></div><ol id="ranks" class="riders"></ol>
   <div id="watching"></div>
   <div id="chase"><div class="txt"><span>Avalanche <b id="chaseM">80 m</b> behind</span><span id="toGo"></span></div><div class="track"><p><i id="chaseBar"></i></p><s id="mkFlag"></s><s id="mkGhost"></s><span id="mkAll"></span><s id="mkMe"></s></div></div>
   <div class="corner right">
@@ -332,7 +333,7 @@
     <div class="panel" id="p-maps"><div id="maps"></div><p id="mapNote"></p><p id="stars"></p></div>
     <div class="panel pad" id="p-rooms">
       <h2>Ride with friends, live</h2>
-      <p class="lead">Two to eight riders, five mountains. Every place scores, and the podium pays credits for the shop.</p>
+      <p class="lead">Two to eight riders, five mountains, one avalanche. Places and tricks both score, and the podium pays credits for the shop.</p>
       <div id="rHere">
         <div class="two"><div><label for="rName">Your name</label><input id="rName" maxlength="16" autocomplete="off" placeholder="Rider"></div><button class="cta mid" id="rOpen"><span>Open a room</span></button></div>
         <label for="rIn">Or type a friend's code</label>
@@ -392,7 +393,7 @@
   <div class="pickBoard"><label for="rBoard">Your board</label><select id="rBoard"></select></div>
   <p id="rNote"></p>
   <div class="row"><button class="cta mid" id="rStart"><span>Start the cup</span></button><button class="cta alt" id="rShop"><span>Shop</span></button><button class="cta alt" id="rLeave"><span>Leave</span></button></div>
-  <p class="fine">Points: 15, 12, 10, 8, 6, 4, 2, 1. Clean landings push the avalanche onto the rider ahead of you. Boost into people to knock them aside.</p>
+  <p class="fine">Places score 15, 12, 10, 8, 6, 4, 2, 1. The three best trick scores add 8, 5 and 3, but only if they reach the bottom. A clean landing gives you speed and takes boost from the rider ahead.</p>
   <p class="fine">New here? <kbd>&larr;</kbd><kbd>&rarr;</kbd> steer, <kbd>Space</kbd> jumps, <kbd>Shift</kbd> boosts. In the air, the arrows spin and flip, and <kbd>Shift</kbd> grabs.</p>
 </div></div>
 <div class="screen hidden" id="table"><div class="box wide"><h2 id="tTitle">After mountain 1 of 5</h2><ol id="tRows" class="riders"></ol><p id="tNext"></p></div></div>
@@ -405,7 +406,7 @@
   <div id="sTabs"><button data-k="suit">Outfits</button><button data-k="hat">Headgear</button><button data-k="skin">Board designs</button><button data-k="trail">Trails</button><button data-k="move">Podium moves</button></div>
   <div id="sGrid"></div>
   <div id="sBar"><div><strong id="sName"></strong><span id="sWhy" role="status"></span></div><button class="cta mid" id="sBuy"><span>Buy</span></button><button class="cta alt" id="sDone"><span>Done</span></button></div>
-  <p class="fine">Win credits by riding cups with friends. Everything here is for looks only and rides the same.</p>
+  <p class="fine">Cups with friends pay the most. Every 5,000 points you score, alone or together, pays 1 credit too. Everything here is for looks only.</p>
 </div></div>
 <div class="screen hidden" id="leave"><div class="box"><h2>Leave the room?</h2><p>The race does not pause. Everyone else is still riding.</p><div class="row"><button class="cta" id="lStay"><span>Keep riding</span></button><button class="cta alt" id="lGo"><span>Leave</span></button></div></div></div>
 
@@ -1938,7 +1939,7 @@ class Figure {
     this.deck.matrixAutoUpdate = this.hat.matrixAutoUpdate = false; this.root.add(this.pivot); this.pivot.add(this.body, this.deck, this.hat); scene.add(this.root);
     const cv = this.cv = document.createElement('canvas'); cv.width = 320; cv.height = 64; this.tex = new THREE.CanvasTexture(cv); this.tex.colorSpace = THREE.SRGBColorSpace;
     this.tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex, transparent: true, depthTest: false })); this.tag.scale.set(4.25, 0.85, 1); this.tag.renderOrder = 7; scene.add(this.tag);
-    this.x = this.y = this.s = this.h = this.spin = this.flip = this.lean = this.gap = 0; this.trail = TRAILS[0]; this.key = ''; this.stance('ride'); this.hide();
+    this.x = this.y = this.s = this.h = this.spin = this.flip = this.lean = 0; this.trail = TRAILS[0]; this.key = ''; this.stance('ride'); this.hide();
   }
   stance(k) { if (this.is === k) return; this.is = k; const s = stances.all[k]; this.body.geometry = this.geos[k]; this.deck.matrix.copy(s.deck); this.hat.matrix.copy(s.head); }
   wear(look, board, name, seat) {
@@ -2262,7 +2263,7 @@ const tricks = {
   },
   bank(perfect) {
     if (!this.list.length) return 0;
-    const m = this.mult(), base = this.points(), gained = Math.round(base * m * (perfect ? CFG.perfect : 1)), text = this.text();
+    const m = this.mult(), base = this.paid = this.points(), gained = Math.round(base * m * (perfect ? CFG.perfect : 1)), text = this.text();
     game.score += gained; combo.base = m; combo.timer = CFG.chainTime;
     for (const e of this.list) combo.used.set(e.label, (combo.used.get(e.label) || 0) + 1);
     R.landed(this.list, gained, m, perfect, text);
@@ -2298,13 +2299,29 @@ const aval = {
   })(),
   puffs: Array.from({ length: PUFFS }, (_, i) => { const b = Math.pow((i * 0.618034) % 1, 1.4); return { u: ((i * 0.7548777) % 1) * 2 - 1, b, ph: i * 2.399, r: 0.7 + ((i * 0.5698403) % 1) * 0.7 }; }),
   reset() { const gap = course.map ? course.map.av[0] : CFG.avStart; this.s = START - gap; this.gap = gap; this.v = CFG.avV0 * 0.6; this.danger = 0; this.t = 0; },
-  knock(m) { this.s -= m; },
+  knock(m) { if (!room.racing) this.s -= m; },
+  // In a room there is one wall for everybody. It is worked out from the time since "Go!", so every
+  // computer puts it in the same place without having to ask, and it waits for nobody.
+  pace() {
+    const m = course.map; if (!m) return t => START - 82 + 20 * t + 0.14 * t * t;             // Endless: always gaining speed
+    const len = course.len, T = m.par ? m.par * lerp(1.34, 1.16, course.hard) : (len + m.av[0]) / ((m.av[1] + m.av[2]) / 2), all = len + m.av[0];
+    return t => { const u = t / T; return Math.min(START - m.av[0] + all * (0.8 * u + 0.2 * u * u), START + len - 3); };
+  },
+  shared() {
+    const t = Math.max(0, room.since()), s = room.front(t); this.v = (room.front(t + 0.1) - room.front(Math.max(0, t - 0.1))) / (t < 0.1 ? 0.1 + t : 0.2);
+    this.s = game.won ? Math.min(s, finishS() - 34) : s; this.gap = P.s - this.s;
+  },
   step(dt) {
     this.t += dt;
+    if (room.racing) {
+      this.shared(); this.danger = damp(this.danger, game.won ? 0 : sat((62 - this.gap) / 52), 3, dt);
+      if (!game.won && this.gap <= 1.8 && !(P.state === 'air' || P.state === 'rail' || P.fell)) caught();   // it can pass under you in the air, but you have to land
+      return;
+    }
     if (game.won) {                                         // it runs out of hill just short of the line
       this.v = damp(this.v, Math.max(0, (finishS() - 34 - this.s) * 0.9), 4, dt); this.s += this.v * dt; this.gap = P.s - this.s; this.danger = damp(this.danger, 0, 2, dt); return;
     }
-    const m = course.map; let v = m ? lerp(m.av[1], m.av[2], sat((P.s - START) / course.len)) : lerp(CFG.avV0, CFG.avV1, sat((P.s - START) / CFG.avRamp));
+    const m = course.map; let v = m ? lerp(m.av[1], m.av[2], sat((P.s - START) / course.len)) * lerp(1, 1.045, course.hard) : lerp(CFG.avV0, CFG.avV1, sat((P.s - START) / CFG.avRamp));
     const far = lerp(CFG.avFar, 68, course.hard); if (this.gap > far) v += (this.gap - far) * 0.6; else if (this.gap < 24) v -= 2.6;
     v *= lerp(lerp(0.6, 0.86, course.hard), 1, smooth(2, 13, this.t)) * (course.mode === 'endless' ? lerp(0.88, 1, sat((save.level - 1) / 5)) : 1);   // a few seconds to find your feet; Endless is gentler on early levels
     this.v = damp(this.v, v, 2, dt); this.s += this.v * dt;
@@ -2507,6 +2524,9 @@ function win() {
 const save = { level: 1, done: [false, false, false], board: 0, seen: false, music: true, runs: 0, maps: {}, daily: null, name: '', credits: 0, own: {}, wear: {} };
 try { Object.assign(save, JSON.parse(localStorage.getItem('fallline.save') || '{}')); } catch { /* start fresh */ }
 const persist = () => { try { localStorage.setItem('fallline.save', JSON.stringify(save)); } catch { /* private window */ } };
+
+// Points buy looks: every 5,000 is a credit, in every mode. What is left over waits for the next run.
+function payPoints(n) { const pot = (save.pot || 0) + clamp(n, 0, 500000), c = Math.floor(pot / 5000); save.pot = pot - c * 5000; save.credits += c; persist(); return c; }
 
 // What happened in this run. Goals and the results screen read from here.
 const R = {
@@ -2772,15 +2792,15 @@ const ghosts = {
    computer runs their own ride; all of them build the same mountain from
    the same numbers.
 
-   A cup is five mountains. Places pay POINTS, the total decides the podium,
-   and the podium pays credits for the shop.
+   A cup is five mountains. Places pay POINTS and the three best trick scores
+   add STYLE, as long as they reach the bottom. The total decides the podium, and the podium pays credits for the shop.
 
    Browsers connect directly to each other (WebRTC). A free public server run
    by the PeerJS project introduces them; the race does not go through it.
    ===================================================================== */
 const hosted = !!(window.claude && window.claude.use);     // claude.ai blocks direct connections, so rooms live on the public page
 const SITE = 'https://nikpic1626.github.io/fall-line/';
-const NET = 1, SEATS = 8, ROUNDS = 5, POINTS = [15, 12, 10, 8, 6, 4, 2, 1], ORD = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
+const NET = 2, SEATS = 8, ROUNDS = 5, POINTS = [15, 12, 10, 8, 6, 4, 2, 1], STYLE = [8, 5, 3], ORD = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
 const prize = (place, riders) => 20 * Math.max(0, riders - place) + ([100, 60, 30][place - 1] || 10);   // the more people you beat, the more it pays
 const LETTERS = 'BCDFGHJKLMNPQRSTVWXZ', newCode = () => Array.from({ length: 5 }, () => LETTERS[(Math.random() * LETTERS.length) | 0]).join('');
 const PEER_OPTS = {};                                       // empty = PeerJS's own public server and defaults
@@ -2812,13 +2832,14 @@ function newCup(kind) {
   const ids = kind === 'easy' ? pickN(pool(0, 9), ROUNDS) : kind === 'hard' ? pickN(pool(10, MAPS.length), ROUNDS) : [0, 4, 8, 12, 16].map(a => a + ((Math.random() * 4) | 0));
   return ids.map(a => ({ k: 'map', a }));
 }
+const short = n => n < 1000 ? String(Math.round(n)) : n < 99950 ? (n / 1000).toFixed(1) + 'k' : Math.round(n / 1000) + 'k';
 const pickName = pk => pk.k === 'map' ? MAPS[pk.a].name : pk.k === 'custom' ? pk.a.n : 'Endless';
 
 // ---- anything that arrives was written by someone else's computer, so every field is checked ----
 const num = (v, lo, hi) => Number.isFinite(v) ? clamp(v, lo, hi) : 0, int = (v, lo, hi) => Math.round(num(v, lo, hi));
 const PH = ['run', 'dead', 'done'], LIM = [1e6, 1e7, 1e7, 1e3, 1e4, 1e4, 99, 99, 99, 9];
-const packState = s => [s.rn, PH.indexOf(s.ph), s.t, s.d, s.c, s.f, s.g, ...s.p];
-const readState = a => !Array.isArray(a) ? null : { rn: num(a[0], 0, 1e9), ph: PH[int(a[1], 0, 2)], t: num(a[2], 0, 1e5), d: num(a[3], -100, 1e6), c: num(a[4], 0, 1e5), f: int(a[5], 0, 127), g: num(a[6], -50, 500), p: LIM.map((m, i) => num(a[7 + i], -m, m)) };
+const packState = s => [s.rn, PH.indexOf(s.ph), s.t, s.d, s.c, s.f, s.k, s.sc, ...s.p];
+const readState = a => !Array.isArray(a) ? null : { rn: num(a[0], 0, 1e9), ph: PH[int(a[1], 0, 2)], t: num(a[2], 0, 1e5), d: num(a[3], -100, 1e6), c: num(a[4], 0, 1e5), f: int(a[5], 0, 127), k: num(a[6], 0, 1), sc: int(a[7], 0, 1e9), p: LIM.map((m, i) => num(a[8 + i], -m, m)) };
 const readPick = p => p && p.k === 'custom' ? { k: 'custom', a: readRecipe(p.a || {}) } : p && p.k === 'endless' ? { k: 'endless', a: 0 } : { k: 'map', a: int(p && p.a, 0, MAPS.length - 1) };
 const readSeat = (q, slot) => ({ slot, n: cleanName(q.n) || `Rider ${slot + 1}`, b: int(q.b, 0, BOARDS.length - 1), lk: lookOf(q.lk) });
 
@@ -2826,6 +2847,7 @@ const room = {
   net: null, live: false, host: false, code: '', slot: 0, seats: Array(SEATS).fill(null), view: '',
   phase: 'lobby', heat: 0, round: 0, cup: [], racers: [], fin: null,       // the host's word on where the cup is
   racing: false, hold: 0, watch: null, mine: null, ranks: [],              // this computer's own ride
+  front: () => -1e3, since() { return (performance.now() - this.goAt) / 1000; },   // where the wall is, and how long ago the race began
   get count() { return this.seats.filter(Boolean).length; },
   others() { return this.seats.filter(q => q && q.slot !== this.slot); },
   name(i) { return this.seats[i] ? this.seats[i].n : 'A rider'; },
@@ -2836,7 +2858,7 @@ const room = {
   async open(host, code) {
     this.close(); const now = performance.now();
     Object.assign(this, { host, code, slot: 0, live: false, phase: 'lobby', heat: 0, round: 0, cup: host ? newCup('mixed') : [], racers: [], fin: null, finSeen: 0, heatOn: 0, tableOn: 0, seats: Array(SEATS).fill(null), back: new Map(), rtt: 90, heard: now, sentAt: 0, toldAt: 0, seed: 0, goAt: 0, nextAt: 0, drawn: '', view: '' });
-    this.mine = { rn: 0, ph: 'run', t: 0, d: 0, c: 0, f: 0, g: 99, p: LIM.map(() => 0) };
+    this.mine = { rn: 0, ph: 'run', t: 0, d: 0, c: 0, f: 0, k: 0, sc: 0, p: LIM.map(() => 0) };
     rSay(host ? 'Opening the room...' : 'Looking for the room...'); const token = this.token = {}, only = f => (...a) => { if (this.token === token) f(...a); };
     this.limit = setTimeout(only(() => { if (!this.live) { this.close(); rSay('Could not connect. The code may be old, or one of your networks blocks direct connections. A phone hotspot often gets round that.', true); } }), 18000);
     try {
@@ -2876,7 +2898,7 @@ const room = {
     }
     if (!q) return; q.heard = now;
     if (d.k === 's') { q.st = readState(d.a) || q.st; q.at = now; q.ec = num(d.ts, 0, 1e12); this.echo(d, q); this.beat(); }
-    else if (d.k === 'hit') this.deliver(int(d.to, 0, SEATS - 1), q.slot, num(d.m, 0, 30), d.h);
+    else if (d.k === 'hit') this.deliver(int(d.to, 0, SEATS - 1), q.slot, num(d.m, 0, 1), d.h);
     else if (d.k === 'bye') this.drop(c);
   },
   echo(d, q) { const now = performance.now(), ec = num(d.ec, 0, 1e12), r = now - ec - num(d.eh, 0, 1e5); if (ec > 0 && r > 0 && r < 2500) q.rtt = lerp(q.rtt, r, 0.15); },
@@ -2886,7 +2908,7 @@ const room = {
   },
   tell() {                                                  // the whole state of the room, to everyone
     if (!this.host || !this.live) return; const now = this.toldAt = performance.now();
-    const o = { k: 'room', phase: this.phase, heat: this.heat, round: this.round, cup: this.cup, racers: this.racers, seed: this.seed, go: Math.round(this.goAt - now), next: Math.round(this.nextAt - now), fin: this.fin, seats: this.seats.map(q => q && { n: q.n, b: q.b, lk: q.lk, pts: q.pts, wins: q.wins, place: q.place, gain: q.gain }) };
+    const o = { k: 'room', phase: this.phase, heat: this.heat, round: this.round, cup: this.cup, racers: this.racers, seed: this.seed, go: Math.round(this.goAt - now), next: Math.round(this.nextAt - now), fin: this.fin, seats: this.seats.map(q => q && { n: q.n, b: q.b, lk: q.lk, pts: q.pts, wins: q.wins, place: q.place, gain: q.gain, sty: q.sty || 0, sc: q.sc || 0 }) };
     for (const q of this.others()) if (this.net) this.net.send(q.conn, { ...o, me: q.slot }); this.sync();
   },
   begin() {                                                 // the host pressed Start
@@ -2894,16 +2916,18 @@ const room = {
   },
   nextRound() {
     const now = performance.now(); this.round++; this.heat = Math.max(this.heat + 1, 1); this.racers = this.seats.filter(Boolean).map(q => q.slot); this.seed = newSeed(); this.goAt = now + 4800; this.phase = 'race'; this.firstAt = this.overAt = 0;
-    for (const q of this.seats) if (q) { q.moved = this.goAt; q.lastC = -1; q.gain = 0; } this.tell();
+    for (const q of this.seats) if (q) { q.moved = this.goAt; q.lastC = -1; q.gain = q.sty = q.sc = 0; } this.tell();
   },
   // Where every rider in this heat stands, best first
   order() {
     const now = performance.now(), end = !course.len, list = this.racers.map(i => this.seats[i]).filter(Boolean).map(q => {
-      const s = q.slot === this.slot ? this.mine : q.st, on = s && s.rn === this.heat; return { q, ph: on ? s.ph : 'run', d: on ? s.d : 0, t: on ? s.t : 0, c: on ? s.c : 0 };
+      const s = q.slot === this.slot ? this.mine : q.st, on = s && s.rn === this.heat; return { q, ph: on ? s.ph : 'run', d: on ? s.d : 0, t: on ? s.t : 0, c: on ? s.c : 0, sc: on ? s.sc : 0 };
     });
     const rank = r => r.ph === 'done' ? 2 : end && r.ph === 'run' ? 1 : 0;
     return list.sort((a, b) => rank(b) - rank(a) || (a.ph === 'done' && b.ph === 'done' ? a.t - b.t : end && a.ph === 'dead' && b.ph === 'dead' ? b.t - a.t : b.d - a.d) || a.q.slot - b.q.slot);
   },
+  // Best tricks first. On a map you only keep them by reaching the bottom; Endless has no bottom, so there everyone does
+  stylish(o, live) { return o.filter(r => r.sc > 0 && (!course.len || r.ph === 'done' || (live && r.ph === 'run'))).sort((a, b) => b.sc - a.sc || a.q.slot - b.q.slot).slice(0, 3); },
   referee(now) {
     if (this.phase === 'table') { if (now > this.nextAt) this.round >= ROUNDS ? this.crown() : this.count < 2 ? this.stopCup() : this.nextRound(); return; }
     if (this.phase !== 'race' || now < this.goAt + 500) return;
@@ -2914,7 +2938,7 @@ const room = {
     }
     const over = !running || (this.firstAt && now - this.firstAt > 35000) || (!course.len && running < 2 && o.length > 1) || now - this.goAt > 420000;
     if (!over) return; if (!this.overAt) this.overAt = now; if (now - this.overAt < 1400) return;   // a moment for the last positions to arrive
-    this.order().forEach((r, i) => { r.q.place = i + 1; r.q.gain = POINTS[i] || 0; r.q.pts += r.q.gain; if (!i) r.q.wins++; });
+    const end = this.order(); end.forEach((r, i) => { r.q.place = i + 1; r.q.gain = POINTS[i] || 0; r.q.sc = r.sc; r.q.sty = 0; if (!i) r.q.wins++; }); this.stylish(end).forEach((r, i) => { r.q.sty = STYLE[i]; }); for (const r of end) r.q.pts += r.q.gain + r.q.sty;
     this.phase = 'table'; this.nextAt = now + (this.round >= ROUNDS ? 7000 : 9000); this.tell();
   },
   standings() { return this.seats.filter(Boolean).sort((a, b) => b.pts - a.pts || b.wins - a.wins || (a.place || 9) - (b.place || 9) || a.slot - b.slot); },
@@ -2930,12 +2954,12 @@ const room = {
     if (d.k === 's' && this.live) {
       this.hostTs = num(d.ts, 0, 1e12); this.echo(d, this);
       for (const e of Array.isArray(d.l) ? d.l.slice(0, SEATS) : []) { if (!Array.isArray(e)) continue; const q = this.seats[int(e[0], 0, SEATS - 1)], st = readState(e[2]); if (q && st && q.slot !== this.slot) { q.st = st; q.at = now; q.lag = num(e[1], 0, 2000) + this.rtt / 2; } }
-    } else if (d.k === 'hit' && this.live) this.hit(int(d.by, 0, SEATS - 1), num(d.m, 0, 30), d.h);
+    } else if (d.k === 'hit' && this.live) this.hit(int(d.by, 0, SEATS - 1), num(d.m, 0, 1), d.h);
     else if (d.k === 'room') {
       const seats = Array.isArray(d.seats) ? d.seats : []; this.slot = int(d.me, 0, SEATS - 1);
-      for (let i = 0; i < SEATS; i++) { const q = seats[i]; if (!q || typeof q !== 'object') { if (this.seats[i] && figs[i]) figs[i].hide(); this.seats[i] = null; } else this.seats[i] = { ...(this.seats[i] || { st: null }), ...readSeat(q, i), pts: int(q.pts, 0, 1e4), wins: int(q.wins, 0, 99), place: int(q.place, 0, SEATS), gain: int(q.gain, 0, 99) }; }
+      for (let i = 0; i < SEATS; i++) { const q = seats[i]; if (!q || typeof q !== 'object') { if (this.seats[i] && figs[i]) figs[i].hide(); this.seats[i] = null; } else this.seats[i] = { ...(this.seats[i] || { st: null }), ...readSeat(q, i), pts: int(q.pts, 0, 1e4), wins: int(q.wins, 0, 99), place: int(q.place, 0, SEATS), gain: int(q.gain, 0, 99), sty: int(q.sty, 0, 99), sc: int(q.sc, 0, 1e9) }; }
       this.phase = ['lobby', 'race', 'table'].includes(d.phase) ? d.phase : 'lobby'; this.heat = num(d.heat, 0, 1e9); this.round = int(d.round, 0, ROUNDS); this.cup = (Array.isArray(d.cup) ? d.cup : []).slice(0, ROUNDS).map(readPick); this.seed = int(d.seed, 0, 2e9);
-      this.racers = (Array.isArray(d.racers) ? d.racers : []).slice(0, SEATS).map(i => int(i, 0, SEATS - 1)); this.goAt = now + num(d.go, -1e7, 6e4) - this.rtt / 2; this.nextAt = now + num(d.next, -1e7, 6e4);
+      this.racers = (Array.isArray(d.racers) ? d.racers : []).slice(0, SEATS).map(i => int(i, 0, SEATS - 1)); { const at = now + num(d.go, -1e7, 6e4) - this.rtt / 2; this.goAt = this.heatOn === this.heat ? lerp(this.goAt, at, 0.12) : at; } this.nextAt = now + num(d.next, -1e7, 6e4);
       this.fin = d.fin && Array.isArray(d.fin.rows) ? { id: num(d.fin.id, 0, 3e9), rows: d.fin.rows.slice(0, SEATS).map(r => ({ ...readSeat(r || {}, int(r && r.slot, 0, SEATS - 1)), pts: int(r && r.pts, 0, 1e4) })) } : null;
       if (!this.live) { this.finSeen = this.fin ? this.fin.id : 0; this.arrive(); } this.sync();
     }
@@ -2966,7 +2990,7 @@ const room = {
     } finally { this.busy = false; }
   },
   measure() {
-    const r = v => Math.round(v * 100) / 100, m = this.mine; m.c = r(game.clock); if (m.ph === 'run') m.d = r(P.s - START); m.g = r(aval.gap);
+    const r = v => Math.round(v * 100) / 100, m = this.mine; m.c = r(game.clock); if (m.ph === 'run') { m.d = r(P.s - START); m.sc = Math.round(game.score); } m.k = r(P.tank);
     m.p = [r(P.x), r(P.y + P.lift), r(P.s), r(P.heading), r(P.spin + P.stance * PI), r(P.flip), r(P.vx), r(P.vs), r(P.state === 'air' ? P.vy : P.slopeV), r(P.lean)];
     m.f = (P.state === 'air' ? 1 : 0) | (P.grab ? 2 : 0) | (P.boosting ? 4 : 0) | (P.state === 'bail' ? 8 : 0) | (P.state === 'caught' ? 16 : 0) | (P.sig ? 32 : 0) | (P.state === 'ground' && inp.y > 0 ? 64 : 0);
   },
@@ -2974,23 +2998,24 @@ const room = {
   // ---------------- one mountain ----------------
   ride() {
     const pk = this.cup[this.round - 1] || { k: 'map', a: 0 }; this.racing = true; this.hold = 4; this.watch = null; this.view = 'race'; this.bumpCd = 1.5; this.last = 4; this.rankT = 0; this.ranks = []; this.told = false;
-    Object.assign(this.mine, { rn: this.heat, ph: 'run', t: 0, d: 0, c: 0, f: 0, g: 99 }); hideScreens(); go('cup', pk.k === 'endless' ? { k: 'endless', a: this.seed } : pk);
+    Object.assign(this.mine, { rn: this.heat, ph: 'run', t: 0, d: 0, c: 0, f: 0, k: 0, sc: 0 }); this.earned = 0; this.settled = false; hideScreens(); go('cup', pk.k === 'endless' ? { k: 'endless', a: this.seed } : pk);
     $('goals').classList.remove('on'); hud.goalT = 0; $('watching').textContent = ''; dress(pack(wearing()), SEAT_COLORS[this.slot]);
     this.racers.forEach((i, k) => { const x = courseX(START) + (k - (this.racers.length - 1) / 2) * 1.9; if (i === this.slot) { P.x = x; P.y = meshHeight(x, START); } else if (this.seats[i]) { const q = this.seats[i], g = fig(i); q.st = null; q.x0 = x; g.wear(q.lk, q.b, q.n, i); g.h = courseYaw(START); g.spin = g.flip = g.lean = 0; g.y = meshHeight(x, START); g.set(x, g.y, START, g.h); g.show(true); } });
-    cam.snap(); this.measure(); this.mine.d = 0; hud.toast(`Mountain ${this.round} of ${ROUNDS}: ${pickName(pk)}`, 'gold'); this.rank(9);
+    this.front = aval.pace(); aval.shared(); cam.snap(); this.measure(); this.mine.d = 0; hud.toast(`Mountain ${this.round} of ${ROUNDS}: ${pickName(pk)}`, 'gold'); this.rank(9);
   },
   countIn() {                                               // 3, 2, 1
     this.hold = (this.goAt - performance.now()) / 1000; const n = Math.ceil(this.hold); if (n !== this.last && n <= 3) { this.last = n; hud.count(n > 0 ? String(n) : 'Go!'); if (audio.ctx) audio.note(n > 0 ? 523 : 1046, 0, n > 0 ? 0.18 : 0.5, 0.2, 'triangle', 0, true); }
   },
-  out(ph) { if (this.mine.ph !== 'run') return; this.mine.ph = ph; this.mine.t = game.clock; this.mine.d = ph === 'done' ? course.len : P.s - START; const n = this.order().findIndex(r => r.q.slot === this.slot) + 1; if (ph === 'done') hud.toast(`${ORD[n]} across the line`, 'gold'); },
-  // A clean landing sends some avalanche to the rider just ahead of you, or just behind if you are leading
+  out(ph) { if (this.mine.ph !== 'run') return; this.mine.ph = ph; this.mine.t = game.clock; this.mine.d = ph === 'done' ? course.len : P.s - START; this.mine.sc = Math.round(game.score); this.settle(); const n = this.order().findIndex(r => r.q.slot === this.slot) + 1; if (ph === 'done') hud.toast(`${ORD[n]} across the line`, 'gold'); },
+  settle() { if (!this.settled) { this.settled = true; this.earned = payPoints(this.mine.sc); } },
+  // A clean landing takes boost from the rider just ahead of you. The leader has nobody to take it from.
   attack(mult, perfect, sig) {
-    const live = this.order().filter(r => r.ph === 'run' && r.q.slot !== this.slot), me = P.s - START; if (!live.length || this.mine.ph !== 'run') return;
-    const ahead = live.filter(r => r.d >= me).pop(), to = (ahead || live[0]).q, amt = Math.min(24, Math.round(3 + 2.2 * Math.min(mult, 6) + (perfect ? 3 : 0) + (sig ? 6 : 0)));
-    if (this.host) this.deliver(to.slot, 0, amt, this.heat); else this.net.send(this.hostConn, { k: 'hit', to: to.slot, m: amt, h: this.heat }); hud.toast(`Sent ${to.n} ${amt} m of avalanche`, 'small');
+    if (this.mine.ph !== 'run' || P.state === 'caught') return; const me = P.s - START, to = this.order().filter(r => r.ph === 'run' && r.q.slot !== this.slot && r.d >= me && r.q.st && r.q.st.k > 0.04).pop(); if (!to) return;
+    const amt = Math.round(Math.min(to.q.st.k, 0.10 + 0.04 * Math.min(mult, 6) + (perfect ? 0.06 : 0) + (sig ? 0.12 : 0)) * 100) / 100; P.tank = Math.min(1, P.tank + amt);
+    if (this.host) this.deliver(to.q.slot, 0, amt, this.heat); else this.net.send(this.hostConn, { k: 'hit', to: to.q.slot, m: amt, h: this.heat }); hud.toast(`Took boost from ${to.q.n}`, 'good');
   },
   deliver(to, by, m, h) { if (h !== this.heat || to === by) return; if (to === 0) this.hit(by, m, h); else if (this.seats[to] && this.net) this.net.send(this.seats[to].conn, { k: 'hit', by, m, h }); },
-  hit(by, amt, h) { if (h !== this.heat || !this.racing || this.mine.ph !== 'run' || P.state === 'caught' || this.watch !== null) return; const push = Math.max(0, Math.min(amt, aval.gap - 14)); aval.s += push; aval.gap -= push; hud.toast(`${this.name(by)} pushed the avalanche ${Math.round(amt)} m closer`, 'warn'); cam.shake(0.35); audio.roll(); },
+  hit(by, amt, h) { if (h !== this.heat || !this.racing || this.mine.ph !== 'run' || P.state === 'caught' || this.watch !== null) return; P.tank = Math.max(0, P.tank - amt); hud.toast(`${this.name(by)} took your boost`, 'warn'); cam.shake(0.25); audio.whoosh(); },
   shove(dt) {                                               // riders are solid: whoever is boosting wins the contact
     if ((this.bumpCd -= dt) > 0 || P.invuln > 0 || !(P.state === 'ground' || P.state === 'air')) return;
     for (const q of this.others()) {
@@ -3010,7 +3035,7 @@ const room = {
       const p = s.p, f = s.f, air = f & 1, down = f & 24, age = Math.min(0.45, (now - q.at + (q.lag || (q.rtt || 90) / 2)) / 1000), k = s.ph === 'dead' ? 0 : age, gx = p[0] + p[6] * k, gs = p[2] + p[7] * k; let gy = p[1] + p[8] * k - (air ? CFG.gravity * k * k / 2 : 0);
       if (s.ph !== 'dead') { g.x += p[6] * dt; g.s += p[7] * dt; g.y += p[8] * dt; } const m = Math.hypot(gx - g.x, gs - g.s) > 14 ? 1 : 1 - Math.exp(-9 * dt), kr = 1 - Math.exp(-14 * dt);
       const x = lerp(g.x, gx, m), at = lerp(g.s, gs, m); if (!air && !down) gy = Math.max(gy, meshHeight(x, at)); g.y = lerp(g.y, gy, Math.min(1, m * 1.5));
-      g.h += wrapPi(p[3] - g.h) * (1 - Math.exp(-10 * dt)); g.spin += (p[4] - g.spin) * kr; g.flip += (p[5] - g.flip) * kr; g.lean += (p[9] - g.lean) * kr; g.gap = s.g;
+      g.h += wrapPi(p[3] - g.h) * (1 - Math.exp(-10 * dt)); g.spin += (p[4] - g.spin) * kr; g.flip += (p[5] - g.flip) * kr; g.lean += (p[9] - g.lean) * kr;
       g.stance(f & 34 ? 'grab' : f & 64 ? 'tuck' : 'ride'); g.set(x, g.y - (down ? 0.5 : 0), at, g.h); g.turn(g.flip, g.spin, g.lean);
       if (s.ph === 'dead') q.gone = (q.gone || 0) + dt; else q.gone = 0; const near = Math.abs(g.s - P.s), on = q.gone < 0.35 && near < 420; g.show(on, on); this.tag(g, 3.2);
       if (s.ph === 'run' && !air && near < 90 && Math.random() < dt * 42) powder.emit(g.x + rnd(-0.2, 0.2), g.y + 0.1, -g.s + 0.8, p[6] * 0.35, p[8] * 0.35 + rnd(0.5, 2), -p[7] * 0.35, rnd(0.3, 0.7), rnd(0.12, 0.34), ...g.trail.col(game.time), 0.65, 6, 1.5);
@@ -3021,8 +3046,8 @@ const room = {
   tag(g, up) { g.tag.position.set(g.x, g.y + up, -g.s); g.tag.material.opacity = sat((Math.hypot(g.s - P.s, g.x - P.x) - 1.5) / 3); },
   rank(dt) {                                                // the running order down the left side
     if ((this.rankT -= dt) > 0) return; this.rankT = 0.25; if (this.mine.ph === 'run' && this.watch === null) this.mine.d = P.s - START;
-    const o = this.ranks = this.order(), i = o.findIndex(r => r.q.slot === this.slot), html = o.map((r, k) => `<li class="${k === i ? 'me' : ''}${r.ph === 'dead' ? ' dead' : ''}"><b>${k + 1}</b><i style="background:${SEAT_COLORS[r.q.slot]}"></i><span>${esc(r.q.n)}</span><em>${r.ph === 'done' ? clock(r.t).slice(0, -1) : r.ph === 'dead' ? 'Buried' : ''}</em></li>`).join('');
-    if (html !== this.rankHtml) { this.rankHtml = html; $('ranks').innerHTML = html; } hud.put('place', ORD[i + 1] || ''); hud.put('placeOf', 'of ' + o.length);
+    const o = this.ranks = this.order(), top = this.stylish(o, true), i = o.findIndex(r => r.q.slot === this.slot), html = o.map((r, k) => `<li class="${k === i ? 'me' : ''}${r.ph === 'dead' ? ' dead' : ''}"><b>${k + 1}</b><i style="background:${SEAT_COLORS[r.q.slot]}"></i><span>${esc(r.q.n)}</span><em class="${top.includes(r) ? 'sty' : ''}">${r.ph === 'dead' && course.len ? 'Buried' : short(r.sc)}</em></li>`).join(''), k = top.findIndex(r => r.q.slot === this.slot);
+    if (html !== this.rankHtml) { this.rankHtml = html; $('ranks').innerHTML = html; } hud.put('place', ORD[i + 1] || ''); hud.put('placeOf', 'of ' + o.length); hud.put('styleAt', (this.watch === null ? fmt(game.score) : fmt(this.mine.sc)) + ' trick points' + (k < 0 ? '' : `, ${ORD[k + 1]}`)); hud.cls('styleAt', 'sty', k >= 0);
   },
   label() {                                                 // who is nearest, for the corner of the screen
     const me = P.s - START, live = this.ranks.filter(r => r.q.slot !== this.slot && r.ph === 'run'); if (this.watch !== null || !live.length) return '';
@@ -3036,16 +3061,16 @@ const room = {
     if (this.watch === null) { this.measure(); this.mine.p[6] = this.mine.p[7] = this.mine.p[8] = 0; this.mine.f &= 24; }
     const i = live.indexOf(this.watch); this.watch = live[i < 0 ? 0 : (i + dir + live.length) % live.length]; this.watchT = 0;
     const g = fig(this.watch); if (g.s - 150 < world.first * CHUNK) { world.reset(world.seed); for (let q = START; q < g.s; q += 50) world.update(q); world.update(g.s); }
-    game.won = false; game.deadT = 0; $('snowed').style.opacity = 0; rig.root.visible = false; scarf.mesh.visible = false; tricks.begin(); combo.drop(); this.puppet(0); aval.gap = g.gap; cam.snap(); music.gate = 1; audio.quiet();
+    game.won = false; game.deadT = 0; $('snowed').style.opacity = 0; rig.root.visible = false; scarf.mesh.visible = false; tricks.begin(); combo.drop(); this.puppet(0); cam.snap(); music.gate = 1; audio.quiet();
     $('watching').innerHTML = `Watching <b>${esc(this.name(this.watch))}</b>${live.length > 1 ? ' <kbd>&larr;</kbd><kbd>&rarr;</kbd> to switch' : ''}<br><span>${this.mine.ph === 'done' ? `You finished in ${clock(this.mine.t)}` : `You were buried at ${course.len ? Math.floor(sat(this.mine.d / course.len) * 100) + '%' : fmt(this.mine.d) + ' m'}`}</span>`; return true;
   },
   puppet(dt) {                                              // the camera, sky, set pieces and avalanche all follow P, so P follows the rider being watched
     const q = this.seats[this.watch], g = figs[this.watch], s = q && q.st; if (!s || s.ph !== 'run') { if ((this.watchT += dt) > 1.5 && !this.spectate()) this.watchT = -1e9; if (!s) return; }
     if (inp.x && !this.lastX) { this.lastX = inp.x; return void this.spectate(inp.x); } this.lastX = inp.x;
     const p = s.p; Object.assign(P, { x: g.x, s: g.s, y: g.y, heading: g.h, vx: p[6], vs: p[7], vy: p[8], slopeV: p[8], speed: Math.hypot(p[6], p[7]), state: s.f & 1 ? 'air' : 'ground', clear: Math.max(0, g.y - height(g.x, g.s)), boosting: !!(s.f & 4), steer: 0, lean: 0, lift: 0, carve: 0, charge: 0, fell: null });
-    aval.gap = damp(aval.gap, s.ph === 'dead' ? -20 : s.g, 6, dt); aval.s = P.s - aval.gap; aval.v = Math.max(P.speed, 12); aval.danger = damp(aval.danger, sat((62 - aval.gap) / 52), 3, dt); if (dt) { stepActors(dt); world.update(P.s); }
+    aval.shared(); aval.danger = damp(aval.danger, sat((62 - aval.gap) / 52), 3, dt); if (dt) { stepActors(dt); world.update(P.s); }
   },
-  halt() { this.racing = false; this.watch = null; this.hold = 0; audio.quiet(); $('hud').classList.remove('on'); $('snowed').style.opacity = 0; $('watching').textContent = ''; show('leave', false); game.mode = 'lobby'; game.won = false; },
+  halt() { this.settle(); this.racing = false; this.watch = null; this.hold = 0; audio.quiet(); $('hud').classList.remove('on'); $('snowed').style.opacity = 0; $('watching').textContent = ''; show('leave', false); game.mode = 'lobby'; game.won = false; },
 
   // ---------------- screens ----------------
   lobby() {
@@ -3067,8 +3092,8 @@ const room = {
   table() { this.view = 'table'; hideScreens(); game.mode = 'lobby'; $('hud').classList.remove('on'); this.lastS = -1; show('table', true); this.drawTable(); const me = this.seats[this.slot]; if (me && me.place === 1) audio.fanfare(true); else audio.tick(); },
   drawTable() {
     const s = Math.max(0, Math.ceil((this.nextAt - performance.now()) / 1000)), last = this.round >= ROUNDS, nx = this.cup[this.round];
-    $('tTitle').textContent = last ? 'After the last mountain' : `After mountain ${this.round} of ${ROUNDS}`; $('tNext').textContent = last ? `Podium in ${s}` : `${nx ? pickName(nx) : 'Next mountain'} in ${s}`;
-    $('tRows').innerHTML = this.standings().map((q, i) => `<li class="${q.slot === this.slot ? 'me' : ''}"><b>${i + 1}</b><i style="background:${SEAT_COLORS[q.slot]}"></i><span>${esc(q.n)}</span><em>${q.gain ? `${ORD[q.place]}, +${q.gain}` : 'Joined late'}</em><strong>${q.pts}</strong></li>`).join('');
+    $('tTitle').textContent = last ? 'After the last mountain' : `After mountain ${this.round} of ${ROUNDS}`; $('tNext').textContent = (this.heatOn === this.heat && this.earned ? `Your tricks earned ${this.earned} credit${this.earned === 1 ? '' : 's'}. ` : '') + (last ? `Podium in ${s}` : `${nx ? pickName(nx) : 'Next mountain'} in ${s}`);
+    $('tRows').innerHTML = '<li class="head"><b></b><span>Rider</span><em>Place</em><em>Tricks</em><strong>Total</strong></li>' + this.standings().map((q, i) => `<li class="${q.slot === this.slot ? 'me' : ''}"><b>${i + 1}</b><i style="background:${SEAT_COLORS[q.slot]}"></i><span>${esc(q.n)}</span><em>${q.gain ? `${ORD[q.place]} <b>+${q.gain}</b>` : 'Joined late'}</em><em>${q.gain ? fmt(q.sc) + (q.sty ? ` <b>+${q.sty}</b>` : '') : ''}</em><strong>${q.pts}</strong></li>`).join('');
   },
   podium(fresh) {
     const rows = this.fin.rows, i = rows.findIndex(r => r.slot === this.slot), n = rows.length; this.view = 'podium'; hideScreens();
@@ -3376,7 +3401,10 @@ function land(g) {
   pose.squash = Math.max(pose.squash, 0.15 + impact * 0.75);
   fx.burst(12 + impact * 70, 2 + impact * 5);
   const perfect = P.airT > 0.7 && errS < 0.09 && errF < 0.11, m = tricks.bank(perfect);
-  if (m) { P.boost = perfect ? 0.9 : 0.55; if (perfect) { game.hit = 0.07; fx.party(40); } fx.party(44 + Math.min(m, 6) * 12); cam.shake(0.3 + Math.min(m, 6) * 0.05); audio.chime(m, perfect); } else cam.shake(impact * 0.3);
+  if (m) {
+    const v = Math.hypot(P.vx, P.vs) || 1, k = 1 + Math.min(v * 0.35, Math.min(6, 1.2 + tricks.paid / 650) * (perfect ? 1.3 : 1)) / v; P.vx *= k; P.vs *= k; P.speed = v * k;   // the better the trick, the harder it throws you down the hill
+    hud.bailText(`${$('trickPts').textContent}, +${Math.max(1, Math.round(v * (k - 1) * 3.6))} km/h`);
+    P.boost = perfect ? 0.9 : 0.55; if (perfect) { game.hit = 0.07; fx.party(40); } fx.party(44 + Math.min(m, 6) * 12); cam.shake(0.3 + Math.min(m, 6) * 0.05); audio.chime(m, perfect); } else cam.shake(impact * 0.3);
   audio.land(impact);
 }
 
@@ -3518,7 +3546,7 @@ function hitTest() {
 
 function step(dt) {
   if (P.state === 'caught') {                               // swept away: the wall rolls over the rider
-    aval.s += Math.max(aval.v, 20) * dt; aval.gap = P.s - aval.s; P.s += P.vs * 0.55 * dt; P.x += P.vx * 0.55 * dt;
+    if (room.racing) aval.shared(); else aval.s += Math.max(aval.v, 20) * dt; aval.gap = P.s - aval.s; P.s += P.vs * 0.55 * dt; P.x += P.vx * 0.55 * dt;
     P.y = meshHeight(P.x, P.s); P.flip += 7 * dt; P.lift = damp(P.lift, 0.6, 4, dt); return;
   }
   stepActors(dt); if (room.racing) room.shove(dt);
@@ -3682,7 +3710,7 @@ function finish() {
   if (room.racing) return void room.spectate();              // in a room the host decides when the mountain is over
   checkGoals(); game.mode = 'over'; game.overT = 0; audio.quiet(); $('hud').classList.remove('on');
   const won = game.won, m = course.map, dist = Math.max(0, P.s - START), t = game.clock, own = ghosts.mine(), pal = ghosts.pal.on ? ghosts.pal.run : null, before = m ? { ...mapSave(m), st: [...mapSave(m).st] } : null, prev = game.best;
-  ghosts.finish(won); saveBest();
+  ghosts.finish(won); saveBest(); const paid = payPoints(game.score);
   let record = game.score > 0 && game.score >= prev, now = null, opened = [];
   if (m) {
     const had = starCount(), locked = BOARDS.filter(b => !boardOpen(b)), s = { ...before };
@@ -3703,6 +3731,7 @@ function finish() {
   if (!m) rows.push(['Rails and gaps', `<b>${R.rails}</b> grinds, <b>${R.gaps}</b> cleared`]);
   if (pal) rows.push([`Against ${esc(pal.n)}`, m ? (won ? `<b>${Math.abs(t - pal.t).toFixed(2)} s</b> ${t <= pal.t ? 'faster' : 'slower'}` : 'They made it down') : `<b>${fmt(Math.abs(game.score - pal.sc))}</b> points ${game.score >= pal.sc ? 'ahead' : 'behind'}`]);
   else if (!m && game.opts.own && own) rows.push(['Against your best run', `<b>${Math.abs(Math.round(dist - own.d))} m</b> ${dist >= own.d ? 'further' : 'short'}`]);
+  rows.push(['Credits', paid ? `<b>+${paid}</b>, you have ${fmt(save.credits)}` : `<b>${fmt(5000 - save.pot)}</b> points to the next one`]);
   $('oStats').innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   if (game.levelled) opened = opened.concat(BOARDS.filter(b => b.level === game.levelled && starCount() < b.stars));
   $('oLevel').textContent = m ? (m.custom ? 'Your map' : 'Stars') : game.levelled ? `Level ${game.levelled} reached` : `Level ${save.level} goals`;
@@ -3821,7 +3850,7 @@ on('fAdd', 'click', () => addGhost($('fCode').value));
 on('fFile', 'change', async e => { const x = e.target.files[0]; if (x && x.size < 2e6) addGhost(await x.text()); else if (x) addGhost(''); e.target.value = ''; });
 for (const el of document.querySelectorAll('.tab')) el.addEventListener('click', () => { menuTab(el.dataset.t); $('start').scrollTop = 0; });
 on('play', 'click', play); on('endless', 'click', () => go('endless', 0, { intro: true })); on('daily', 'click', () => go('daily', '', { intro: true })); on('race', 'click', raceGhost);
-on('resume', 'click', () => setPause(false)); on('quit', 'click', () => toMenu(homeTab()));
+on('resume', 'click', () => setPause(false)); on('quit', 'click', () => { payPoints(game.score); toMenu(homeTab()); });
 on('again', 'click', restart); on('oNext', 'click', () => go('map', course.index + 1)); on('oRace', 'click', raceGhost); on('oMaps', 'click', () => toMenu(homeTab())); on('oBoards', 'click', () => toMenu('boards'));
 on('oCopy', 'click', copyGhost); on('oSave', 'click', saveGhost); makerEvents();
 on('goRooms', 'click', () => { menuTab('rooms'); $('rName').focus(); }); on('goShop', 'click', () => shop.open('menu'));
