@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fall Line: a free 3D snowboarding game in your browser</title>
-<meta name="description" content="Beat the avalanche to the bottom. Free 3D snowboarding game with 20 maps, tricks, a map maker and live 1v1 races. No download, no sign-up, just a keyboard.">
+<meta name="description" content="Beat the avalanche to the bottom. Free 3D snowboarding game with 20 maps, tricks, a map maker and live cups for up to 8 friends. No download or sign-up.">
 <link rel="canonical" href="https://nikpic1626.github.io/fall-line/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b1f3b'/%3E%3Cpath d='M4 54 26 16l9 14 6-8 19 32z' fill='%23f7f9ff'/%3E%3Cpath d='M30 26c10 6-8 12 2 18s-4 8-2 10' fill='none' stroke='%23ff4458' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#1b1f3b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fall Line">
 <meta property="og:title" content="Fall Line">
-<meta property="og:description" content="Beat the avalanche to the bottom. Free 3D snowboarding game with 20 maps, tricks, a map maker and live 1v1 races. No download, no sign-up, just a keyboard.">
+<meta property="og:description" content="Beat the avalanche to the bottom. Free 3D snowboarding game with 20 maps, tricks, a map maker and live cups for up to 8 friends. No download or sign-up.">
 <meta property="og:url" content="https://nikpic1626.github.io/fall-line/">
 <meta property="og:image" content="https://nikpic1626.github.io/fall-line/preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,11 +19,11 @@
 <meta property="og:image:alt" content="A snowboarder mid-jump with an avalanche right behind">
 <meta name="twitter:card" content="summary_large_image">
 <!-- search console tag goes here -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Fall Line", "url": "https://nikpic1626.github.io/fall-line/", "image": "https://nikpic1626.github.io/fall-line/preview.jpg", "description": "Beat the avalanche to the bottom. Free 3D snowboarding game with 20 maps, tricks, a map maker and live 1v1 races. No download, no sign-up, just a keyboard.", "genre": ["Snowboarding", "Racing", "Arcade"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Windows, macOS, Linux", "playMode": ["SinglePlayer", "MultiPlayer"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Fall Line", "url": "https://nikpic1626.github.io/fall-line/", "image": "https://nikpic1626.github.io/fall-line/preview.jpg", "description": "Beat the avalanche to the bottom. Free 3D snowboarding game with 20 maps, tricks, a map maker and live cups for up to 8 friends. No download or sign-up.", "genre": ["Snowboarding", "Racing", "Arcade"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Windows, macOS, Linux", "playMode": ["SinglePlayer", "MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 8}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <!--
   FALL LINE: a 3D arcade snowboarding game in one file.
   Twenty maps to outrun an avalanche on, an endless mountain, a daily one, a map maker,
-  ghosts to race, and live 1v1.
+  ghosts to race, rooms for up to eight riders, and a shop full of looks.
 
   How to run:   save as index.html and open it in any modern browser.
   Needs:        an internet connection the first time (Three.js comes from a CDN).
@@ -36,7 +36,7 @@
     [4]  Renderer, light, sky       [13] Avalanche, set pieces, finish
     [5]  Procedural models          [14] Goals, levels, boards, saves
     [6]  Chunks, pools, spawning    [15] Maps, maker, daily, ghosts
-    [7]  Rider rig and poses        [16] Live 1v1
+    [7]  Rider rig and poses        [16] Rooms, stage, shop
     [8]  Particles and board track  [17] Physics  [18] Camera
     [9]  Sound and music            [19] Game loop and screens
 -->
@@ -79,7 +79,13 @@
   #chase p { margin-top: 6px; }
   #chase .txt { display: flex; justify-content: center; gap: 22px; white-space: nowrap; } #chase .track { position: relative; margin-top: 7px; } #chase .track p { margin: 0; }
   #hud:not(.course) #toGo, #hud:not(.course) #chase s, #hud:not(.course) #clockRow, #hud.course #distRow { display: none; }
-  #hud.duel .goals, #hud.duel #bestRow { display: none; }
+  #hud.cup .goals, #hud.cup .corner.left, #hud.cup #mkGhost { display: none; }
+  #placing, #ranks, #watching { display: none; position: absolute; } #hud.cup #placing, #hud.cup #ranks { display: block; }
+  #placing { left: 30px; top: 18px; font-size: 20px; color: #fff; text-shadow: 0 2px 0 rgba(27,31,59,.5), 0 0 14px rgba(27,31,59,.55); } #placing b { font-size: 62px; line-height: 1; margin-right: 4px; }
+  .riders { list-style: none; padding: 0; } .riders li { display: flex; align-items: center; gap: 10px; } .riders li > i { flex: none; width: 13px; height: 13px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.85); } .riders span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .riders em { font-style: normal; color: var(--soft); white-space: nowrap; } .riders li > b { width: 1.1em; text-align: right; }
+  #ranks { left: 26px; top: 96px; width: 214px; font-size: 16px; background: var(--plate); border-radius: 6px; padding: 7px 14px 8px 8px; } #ranks li { padding: 2.5px 0; } #ranks .me { color: #ffe27a; font-weight: 700; } #ranks .dead { opacity: .55; } #ranks em { font-size: 14px; } #ranks li > i { width: 10px; height: 10px; }
+  #watching { left: 50%; bottom: 5vh; transform: translateX(-50%); padding: 12px 24px; background: var(--plate); border-radius: 6px; text-align: center; font-size: 22px; line-height: 1.45; white-space: nowrap; } #watching:not(:empty) { display: block; } #watching span { font-size: 17px; color: var(--soft); } #watching kbd { margin: 0 2px; } #hud:has(#watching:not(:empty)) #tank, #hud:has(#watching:not(:empty)) #feed { display: none; }
+  #mkAll s { width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid #fff; }
   #hud.course #chase { width: min(500px, 42vw); } #hud.course #chase .txt { justify-content: space-between; }
   #chase s { position: absolute; top: 50%; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; }
   #mkMe { background: #ff4a3d; border: 2.5px solid #fff; } #mkGhost { background: #bfe4ff; opacity: .75; transform: scale(.72); }
@@ -211,20 +217,28 @@
   .dead .row, .dead .tabs, .dead .panel { display: none; }
   @media (hover: none) and (pointer: coarse) { #needKeys { display: block; } }
 
-  #pause, #vs, #leave { background: rgba(27,31,59,.45); } #leave { background: rgba(27,31,59,.2); }
+  #pause, #table, #leave { background: rgba(27,31,59,.45); } #leave { background: rgba(27,31,59,.2); }
   .box { margin: auto; padding: 26px 34px 32px; background: var(--plate); border-radius: 8px; min-width: 380px; }
   .box h2 { font-size: 46px; margin-bottom: 10px; }
   #pause .goals { margin-bottom: 24px; }
 
   .box p { font-size: 18px; line-height: 1.4; max-width: 30em; margin-bottom: 18px; } .box .fine { margin: 20px 0 0; font-size: 15px; color: var(--soft); }
-  .tally { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 20px; border-radius: 6px; overflow: hidden; } .tally > div { background: #c93a30; padding: 12px 18px 13px; } .tally > div + div { background: #2360cc; text-align: right; }
-  .tally span { font-size: 18px; } .tally b { display: block; font-size: 72px; line-height: 1; } .tally em { font-style: normal; font-size: 16px; opacity: .85; } .tally em.ok { opacity: 1; font-weight: 700; }
-  #vs label { display: block; font-size: 16px; color: var(--soft); margin-bottom: 6px; } #vs select { font: 18px var(--din); color: var(--ink); background: #f7f9ff; border: 0; border-radius: 5px; padding: 10px 12px; width: 100%; margin-bottom: 20px; }
-  #dWait { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0 18px; padding: 12px 16px; background: rgba(255,255,255,.12); border-radius: 6px; } #dCode { font-size: 40px; letter-spacing: .12em; line-height: 1; margin-right: auto; } #dWait span { width: 100%; color: var(--soft); }
-  #dIn { text-transform: uppercase; } #dSay { min-height: 22px; margin-top: 10px; font-size: 16px; line-height: 1.35; } #dSay.bad { color: #ffb0ba; } #dSay.ok { color: var(--green); }
+  .box.wide { width: min(620px, 92vw); } .box .riders { font-size: 21px; margin-bottom: 18px; } #tRows li { padding: 8px 12px; border-radius: 5px; } #tRows .me, #pRows .me { background: rgba(255,255,255,.14); } #tRows strong, #pRows strong { width: 2.2em; text-align: right; font-size: 1.15em; } #tNext { margin: 0; color: #ffe27a; font-size: 20px; }
+  /* Lobby, podium and shop: a panel on the left, the riders themselves on the right */
+  #lobby, #podium, #shop { padding: 2.5vh 3vw; }
+  .side { margin: auto 0; width: min(530px, 100%); padding: 22px 26px 22px; background: rgba(24,28,58,.86); border-radius: 10px; } .side h2 { font-size: 44px; line-height: 1.05; margin-bottom: 14px; text-shadow: 0 2px 10px rgba(27,31,59,.5); } .side h3 { font-size: 18px; margin: 14px 0 6px; } .side h3 span { font-weight: 400; color: var(--soft); margin-left: 6px; } .side p { font-size: 17px; line-height: 1.4; margin: 10px 0 14px; } .side .fine { font-size: 15px; color: var(--soft); margin: 14px 0 0; }
+  #rInvite { display: flex; align-items: center; gap: 16px; } #rCode { font-size: 42px; letter-spacing: .12em; line-height: 1; }
+  #rWho { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; font-size: 18px; background: rgba(255,255,255,.08); border-radius: 6px; padding: 8px 14px; } #rWho li { padding: 4px 0; } #rWho em { font-size: 15px; }
+  #rCup { list-style: none; padding: 8px 14px; background: rgba(255,255,255,.08); border-radius: 6px; font-size: 18px; counter-reset: m; } #rCup li { counter-increment: m; display: flex; align-items: center; gap: 12px; padding: 3px 0; } #rCup li::before { content: counter(m); color: var(--soft); width: .7em; } #rCup .past { opacity: .5; } #rCup select, #rBoard { font: 17px var(--din); color: inherit; background: rgba(255,255,255,.12); border: 0; border-radius: 4px; padding: 5px 8px; } #rCup select { flex: 1; } #rCup option, #rCup optgroup, #rBoard option { color: var(--ink); background: #fff; }
+  #rMix { display: flex; gap: 8px; margin-top: 8px; } #rMix .mini { padding: 9px 13px 8px; font-size: 15px; } .pickBoard { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 17px; } .cta:disabled { background: rgba(200,206,232,.55); cursor: default; }
+  #podium .side { width: min(430px, 100%); } #pRows { background: rgba(255,255,255,.08); border-radius: 6px; padding: 6px; font-size: 20px; } #pRows li { padding: 7px 10px; border-radius: 4px; } #pPay { font-size: 20px; } #pPay b { color: #ffe27a; }
+  #rIn { text-transform: uppercase; } #rSay { min-height: 22px; margin-top: 10px; font-size: 16px; line-height: 1.35; } #rSay.bad { color: #ffb0ba; } #rSay.ok { color: var(--green); } #start .panel .lead { margin: 0 0 16px; color: var(--snow); } #rHow a { color: #ffe27a; } #mCredits { color: #ffe27a; margin-left: 5px; }
+  .till { display: flex; align-items: baseline; justify-content: space-between; } .till p { margin: 0; font-size: 20px; } .till b { color: #ffe27a; font-size: 28px; }
+  #sTabs { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 12px; } #sTabs button { font-size: 18px; padding: 4px 0 6px; color: var(--soft); border-bottom: 3px solid transparent; } #sTabs button:hover { color: #fff; } #sTabs .on { color: #fff; font-weight: 700; border-color: var(--amber); }
+  #sGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-height: 56vh; overflow: auto; padding: 3px; } .ware { background: rgba(255,255,255,.08) !important; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 6px 9px; border-radius: 6px; background: var(--plate); border: 2px solid transparent; font-size: 15px; text-align: center; } .ware:hover { border-color: rgba(255,255,255,.4); } .ware.on { border-color: var(--amber); } .ware img { width: 88px; height: 80px; object-fit: cover; } .ware .dab { display: block; width: 56px; height: 56px; border-radius: 50%; margin: 14px 0; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); } .ware strong { line-height: 1.15; } .ware span { color: #ffe27a; } .ware .have { color: var(--soft); } .ware .dear { color: #a9b1d6; }
+  #sBar { display: flex; align-items: center; gap: 12px; margin: 14px 8px 4px 4px; } #sBar > div { flex: 1; min-width: 0; } #sBar strong { display: block; font-size: 21px; } #sBar span { font-size: 16px; } #sWhy { color: var(--soft); }
   #count { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); font-size: 170px; font-weight: 700; opacity: 0; text-shadow: 0 6px 0 rgba(27,31,59,.5), 0 0 40px rgba(27,31,59,.5); } #count.on { animation: tock .95s ease-out; }
   @keyframes tock { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 70% { opacity: 1; } 100% { opacity: 0; } }
-  #chase #mkGhost.foe { background: #2b7cff; border: 2.5px solid #fff; opacity: 1; transform: none; }
 
   /* Results: you are under the snow, so the whole screen is */
   #snowed { position: fixed; inset: 0; background: #eef2ff; opacity: 0; pointer-events: none; }
@@ -249,6 +263,7 @@
   #over button:focus-visible { outline-color: #2a62e8; }
   .hint { margin-top: 20px; font-size: 16px; color: #4b5488; } .hint kbd { margin: 0 5px 0 0; box-shadow: 0 2px 0 #97a0c8; } .hint kbd + kbd, .hint kbd:not(:first-child) { margin-left: 16px; }
 
+  @media (max-height: 760px) { .side h2 { font-size: 34px; margin-bottom: 8px; } .side h3 { margin: 9px 0 4px; } .side p { margin: 7px 0 9px; font-size: 16px; } .side .fine { margin-top: 8px; font-size: 14px; } #rCup { font-size: 16px; padding: 5px 12px; } #rCup li { padding: 1px 0; } #rCup select, #rBoard { font-size: 15px; padding: 4px 6px; } #rWho { font-size: 16px; padding: 5px 12px; } #rWho li { padding: 2px 0; } #rCode { font-size: 34px; } .cta.mid { font-size: 18px; padding: 12px 24px 11px; } .cta.alt { padding: 12px 20px 11px; font-size: 17px; } #rMix { margin-top: 6px; } .pickBoard { margin-top: 7px; } #sGrid { max-height: 54vh; } .side { padding: 14px 20px 16px; } .ware img { width: 78px; height: 64px; } .ware .dab { width: 44px; height: 44px; margin: 11px 0; } }
   @media (max-height: 720px) { #start { padding: 3vh 4vw; } #start .col { width: min(590px, 100%); } #start h1 { max-width: 400px; } .tabs { margin: 13px 0 7px; } .map { min-height: 50px; padding: 5px 8px 6px; } .map u { margin-top: 3px; } #start .cta#play { padding: 13px 34px 12px; } #maps { gap: 6px; padding: 10px 10px 0; } #start .panel p { margin-top: 8px; } #mapNote { min-height: 0; } #start p { font-size: 18px; margin: 9px 0 11px; } table { margin-top: 20px; font-size: 15px; } th, td { padding: 5px 12px; } }
   @media (max-width: 640px) { .corner { min-width: 0; padding: 10px 16px; top: 12px; } .corner.left { left: 14px; } .corner.right { right: 14px; } .big { font-size: 28px; } #trickText { font-size: 21px; } }
   @media (prefers-reduced-motion: reduce) { #feed.clean #trickRow, #feed.bail #trickRow { animation: none; } }
@@ -263,7 +278,9 @@
     <div class="sub" id="bestRow">Best <b id="best">0</b></div>
   </div>
   <ul id="goals" class="goals"></ul>
-  <div id="chase"><div class="txt"><span>Avalanche <b id="chaseM">80 m</b> behind</span><span id="toGo"></span></div><div class="track"><p><i id="chaseBar"></i></p><s id="mkFlag"></s><s id="mkGhost"></s><s id="mkMe"></s></div></div>
+  <div id="placing"><b id="place">1st</b> <span id="placeOf">of 8</span></div><ol id="ranks" class="riders"></ol>
+  <div id="watching"></div>
+  <div id="chase"><div class="txt"><span>Avalanche <b id="chaseM">80 m</b> behind</span><span id="toGo"></span></div><div class="track"><p><i id="chaseBar"></i></p><s id="mkFlag"></s><s id="mkGhost"></s><span id="mkAll"></span><s id="mkMe"></s></div></div>
   <div class="corner right">
     <div class="big"><span id="speed">0</span><small>km/h</small></div>
     <div class="sub" id="distRow"><b id="dist">0 m</b> ridden</div>
@@ -308,19 +325,21 @@
     <p>The mountain is coming down behind you. Beat it to the bottom.</p>
     <p id="needKeys" data-nosnippet>This game is played with a keyboard. Open it on a computer to ride.</p>
     <div id="fatal" class="hidden" data-nosnippet></div>
-    <div class="row"><button class="cta" id="play"><span>Play <b id="playName">First Tracks</b></span></button></div>
+    <div class="row"><button class="cta" id="play"><span>Play <b id="playName">First Tracks</b></span></button><button class="cta alt" id="goRooms"><span>Play with friends</span></button><button class="cta alt" id="goShop"><span>Shop <b id="mCredits">0</b></span></button></div>
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-t="maps">Maps</button><button class="tab" role="tab" data-t="duel">1v1</button><button class="tab" role="tab" data-t="endless">Endless</button><button class="tab" role="tab" data-t="daily">Daily</button><button class="tab" role="tab" data-t="make">Make</button><button class="tab" role="tab" data-t="boards">Boards</button><button class="tab" role="tab" data-t="friends">Friends</button><button class="tab" role="tab" data-t="controls">Controls</button>
+      <button class="tab" role="tab" data-t="maps">Maps</button><button class="tab" role="tab" data-t="rooms">Rooms</button><button class="tab" role="tab" data-t="endless">Endless</button><button class="tab" role="tab" data-t="daily">Daily</button><button class="tab" role="tab" data-t="make">Make</button><button class="tab" role="tab" data-t="boards">Boards</button><button class="tab" role="tab" data-t="friends">Ghosts</button><button class="tab" role="tab" data-t="controls">Controls</button>
     </div>
     <div class="panel" id="p-maps"><div id="maps"></div><p id="mapNote"></p><p id="stars"></p></div>
-    <div class="panel pad" id="p-duel">
-      <h2>Race a friend, live</h2>
-      <div class="two"><div><label for="dName">Your name</label><input id="dName" maxlength="16" autocomplete="off" placeholder="Player 1"></div><button class="cta mid" id="dStart"><span>Start a race</span></button></div>
-      <div id="dWait" class="hidden"><span>Give your friend this code</span><b id="dCode"></b><button class="mini" id="dCopy">Copy</button><button class="mini" id="dCancel">Cancel</button></div>
-      <label for="dIn">Or type a friend's code</label>
-      <div class="add"><input id="dIn" maxlength="7" autocomplete="off" spellcheck="false" placeholder="KDTRB"><button class="mini go" id="dJoin">Join</button></div>
-      <div id="dSay" role="status"></div>
-      <p id="dHow"></p>
+    <div class="panel pad" id="p-rooms">
+      <h2>Ride with friends, live</h2>
+      <p class="lead">Two to eight riders, five mountains. Every place scores, and the podium pays credits for the shop.</p>
+      <div id="rHere">
+        <div class="two"><div><label for="rName">Your name</label><input id="rName" maxlength="16" autocomplete="off" placeholder="Rider"></div><button class="cta mid" id="rOpen"><span>Open a room</span></button></div>
+        <label for="rIn">Or type a friend's code</label>
+        <div class="add"><input id="rIn" maxlength="7" autocomplete="off" spellcheck="false" placeholder="KDTRB"><button class="mini go" id="rJoin">Join</button></div>
+      </div>
+      <div id="rSay" role="status"></div>
+      <p id="rHow"></p>
     </div>
     <div class="panel pad" id="p-endless"><h2 id="mLevel">Level 1</h2><ul class="goals" id="mGoals"></ul><p id="mBest"></p>
       <div class="row"><button class="cta mid" id="endless"><span>Ride Endless</span></button><button class="cta alt" id="race"><span>Race your best run</span></button></div></div>
@@ -364,14 +383,31 @@
   <div class="box"><h2>Paused</h2><ul class="goals" id="pauseGoals"></ul><div class="row"><button class="cta" id="resume"><span>Keep riding</span></button><button class="cta alt" id="quit"><span>End run</span></button></div></div>
 </div>
 
-<div class="screen hidden" id="vs">
-  <div class="box"><h2 id="vTitle">You vs Sam</h2><p id="vWhy"></p>
-    <div class="tally"><div><span>You</span><b id="vMe">0</b><em id="vMeOk">Not ready</em></div><div><span id="vName">Sam</span><b id="vThem">0</b><em id="vThemOk">Not ready</em></div></div>
-    <label for="vPick" id="vLab">Map</label><select id="vPick"></select><p id="vMap" class="hidden"></p>
-    <div class="row"><button class="cta" id="vReady"><span>Ready</span></button><button class="cta alt" id="vLeave"><span>Leave</span></button></div>
-    <p class="fine">Clean landings push the other avalanche closer. Boost into them to knock them aside. <span id="vPing"></span></p></div>
-</div>
-<div class="screen hidden" id="leave"><div class="box"><h2>Leave the race?</h2><p>It does not pause. Your friend is still riding.</p><div class="row"><button class="cta" id="lStay"><span>Keep riding</span></button><button class="cta alt" id="lGo"><span>Leave</span></button></div></div></div>
+<div class="screen hidden" id="lobby"><div class="side">
+  <h2 id="rTitle">Your room</h2>
+  <div id="rInvite"><b id="rCode">KDTRB</b><button class="mini go" id="rCopy">Copy invite link</button></div>
+  <h3>Riders <span id="rCount">1 of 8</span></h3><ul id="rWho" class="riders"></ul>
+  <h3>The cup</h3><ol id="rCup"></ol>
+  <div id="rMix"><button class="mini" data-m="easy">Easy</button><button class="mini" data-m="mixed">Mixed</button><button class="mini" data-m="hard">Hard</button></div>
+  <div class="pickBoard"><label for="rBoard">Your board</label><select id="rBoard"></select></div>
+  <p id="rNote"></p>
+  <div class="row"><button class="cta mid" id="rStart"><span>Start the cup</span></button><button class="cta alt" id="rShop"><span>Shop</span></button><button class="cta alt" id="rLeave"><span>Leave</span></button></div>
+  <p class="fine">Points: 15, 12, 10, 8, 6, 4, 2, 1. Clean landings push the avalanche onto the rider ahead of you. Boost into people to knock them aside.</p>
+  <p class="fine">New here? <kbd>&larr;</kbd><kbd>&rarr;</kbd> steer, <kbd>Space</kbd> jumps, <kbd>Shift</kbd> boosts. In the air, the arrows spin and flip, and <kbd>Shift</kbd> grabs.</p>
+</div></div>
+<div class="screen hidden" id="table"><div class="box wide"><h2 id="tTitle">After mountain 1 of 5</h2><ol id="tRows" class="riders"></ol><p id="tNext"></p></div></div>
+<div class="screen hidden" id="podium"><div class="side">
+  <h2 id="pTitle">You win the cup!</h2><ol id="pRows" class="riders"></ol><p id="pPay"></p>
+  <div class="row"><button class="cta mid" id="pBack"><span>Back to the room</span></button><button class="cta alt" id="pShop"><span>Shop</span></button></div>
+</div></div>
+<div class="screen hidden" id="shop"><div class="side">
+  <div class="till"><h2>Shop</h2><p><b id="sCredits">0</b> credits</p></div>
+  <div id="sTabs"><button data-k="suit">Outfits</button><button data-k="hat">Headgear</button><button data-k="skin">Board designs</button><button data-k="trail">Trails</button><button data-k="move">Podium moves</button></div>
+  <div id="sGrid"></div>
+  <div id="sBar"><div><strong id="sName"></strong><span id="sWhy" role="status"></span></div><button class="cta mid" id="sBuy"><span>Buy</span></button><button class="cta alt" id="sDone"><span>Done</span></button></div>
+  <p class="fine">Win credits by riding cups with friends. Everything here is for looks only and rides the same.</p>
+</div></div>
+<div class="screen hidden" id="leave"><div class="box"><h2>Leave the room?</h2><p>The race does not pause. Everyone else is still riding.</p><div class="row"><button class="cta" id="lStay"><span>Keep riding</span></button><button class="cta alt" id="lGo"><span>Leave</span></button></div></div></div>
 
 <div class="screen hidden" id="over">
   <div class="sheet">
@@ -1353,19 +1389,22 @@ const rig = {};
 
   // Board: 1.6 m twin tip, bent up at both ends, bright base that shows during flips
   rig.board = new THREE.Group(); rig.body.add(rig.board);
-  rig.deckGeo = ({ deck, stripe, base, base2, len, wide }) => {
-    const g = new Geo(), n = 16, hl = 0.82 * len, th = 0.032;
+  rig.deckGeo = ({ deck, stripe, base, base2, len, wide }, art = null) => {
+    const g = new Geo(), n = art ? 22 : 16, m = art ? 4 : 1, hl = 0.82 * len, th = 0.032;
     const sec = i => {
       const z = lerp(-hl, hl, i / n), e = Math.abs(z) / hl;
       const w = 0.148 * wide * (e > 0.78 ? Math.sqrt(Math.max(0.02, 1 - ((e - 0.78) / 0.24) ** 2)) : 1 - 0.10 * (1 - e));
       return { z, w, y: 0.03 + Math.pow(Math.max(0, e - 0.62) / 0.38, 2) * 0.13 };
     };
     for (let i = 0; i < n; i++) {
-      const a = sec(i), b = sec(i + 1), band = [3, 4, 11, 12].includes(i);
-      g.quad([-a.w, a.y + th, a.z], [-b.w, b.y + th, b.z], [b.w, b.y + th, b.z], [a.w, a.y + th, a.z], band ? stripe : deck);
-      g.quad([a.w, a.y, a.z], [b.w, b.y, b.z], [-b.w, b.y, b.z], [-a.w, a.y, a.z], i % 4 < 2 ? base : base2);
-      g.quad([a.w, a.y, a.z], [a.w, a.y + th, a.z], [b.w, b.y + th, b.z], [b.w, b.y, b.z], '#f7f9ff');
-      g.quad([-a.w, a.y + th, a.z], [-a.w, a.y, a.z], [-b.w, b.y, b.z], [-b.w, b.y + th, b.z], '#f7f9ff');
+      const a = sec(i), b = sec(i + 1), band = [3, 4, 11, 12].includes(i), rim = art && art.rim || '#f7f9ff';
+      for (let j = 0; j < m; j++) {
+        const u = lerp(-1, 1, j / m), v = lerp(-1, 1, (j + 1) / m);
+        g.quad([a.w * u, a.y + th, a.z], [b.w * u, b.y + th, b.z], [b.w * v, b.y + th, b.z], [a.w * v, a.y + th, a.z], art ? art.top(i, j) : band ? stripe : deck);
+        g.quad([a.w * v, a.y, a.z], [b.w * v, b.y, b.z], [b.w * u, b.y, b.z], [a.w * u, a.y, a.z], art ? (art.base || art.top)(i, j) : i % 4 < 2 ? base : base2);
+      }
+      g.quad([a.w, a.y, a.z], [a.w, a.y + th, a.z], [b.w, b.y + th, b.z], [b.w, b.y, b.z], rim);
+      g.quad([-a.w, a.y + th, a.z], [-a.w, a.y, a.z], [-b.w, b.y, b.z], [-b.w, b.y + th, b.z], rim);
     }
     return g.build();
   };
@@ -1396,6 +1435,7 @@ const rig = {};
   h.cone(-0.10, 0.075, 0.02, 0.115, 8, SKIN).cone(0.0, 0.142, 0.10, 0.150, 8, '#f7f9ff').cone(0.10, 0.150, 0.19, 0.105, 8, '#f7f9ff').cone(0.19, 0.105, 0.225, 0.0, 8, '#f7f9ff');
   h.box(0, 0.045, -0.115, 0.225, 0.095, 0.085, DARK).box(0, 0.047, -0.150, 0.20, 0.072, 0.03, '#ff9d2e').box(0, 0.05, 0.01, 0.31, 0.045, 0.22, DARK).box(0, 0.195, 0.0, 0.05, 0.06, 0.17, JACKET);
   rig.head = add(h.build());
+  rig.hat = add(new THREE.BufferGeometry(), rig.head); rig.hat.visible = false; rig.hat.name = 'hat';
 }
 
 // --- two-bone inverse kinematics: finds the elbow or knee between two points ---
@@ -1427,7 +1467,7 @@ const GRABS = {
   tail:   { name: 'Tail Grab',   hand: 1, at: [0.03, 0.17, 0.74],  bend: 0.60, tilt: 0,     hz: 0.24 },
 };
 
-const pose = { crouch: 0.2, bend: 0.35, tuck: 0, grab: 0, air: 0, look: 1, hz: 0, tilt: 0, squash: 0, flail: 0, hero: 0, t: 0, side: 0, g: GRABS.indy };
+const pose = { crouch: 0.2, bend: 0.35, tuck: 0, grab: 0, air: 0, look: 1, hz: 0, tilt: 0, squash: 0, flail: 0, hero: 0, cheer: 0, bow: 0, front: 0, t: 0, side: 0, g: GRABS.indy };
 const hip = new THREE.Vector3(), chest = new THREE.Vector3(), sh = [new THREE.Vector3(), new THREE.Vector3()];
 const hj = [new THREE.Vector3(), new THREE.Vector3()], ft = [new THREE.Vector3(), new THREE.Vector3()], ht = [new THREE.Vector3(), new THREE.Vector3()];
 const pole = new THREE.Vector3(), eul = new THREE.Euler();
@@ -1465,7 +1505,7 @@ function poseRider(dt) {
   rig.hips.position.copy(hip); rig.hips.rotation.set(0, 0, -p.bend * 0.4);
 
   // spine
-  const b = p.bend, tz = -0.10 - p.tuck * 0.2 + p.hz * 0.5;
+  const b = lerp(p.bend, 1.35, p.bow), tz = -0.10 - p.tuck * 0.2 + p.hz * 0.5;
   chest.set(Math.sin(b), Math.cos(b), tz).normalize();
   rig.torso.position.copy(hip); rig.torso.position.y += 0.06;
   rig.torso.quaternion.setFromUnitVectors(UP, chest);
@@ -1478,7 +1518,7 @@ function poseRider(dt) {
   const yaw = P.spin + P.stance * PI, want = Math.cos(yaw) >= -0.05 ? 1 : -1;
   p.look = damp(p.look, want, 9, dt);
   rig.head.position.copy(chest).addScaledVector(spine, 0.26);
-  const headYaw = p.look > 0 ? lerp(-PI / 2, -0.25, p.look) : lerp(-PI / 2, -PI + 0.25, -p.look);
+  const headYaw = p.front ? -PI / 2 : p.look > 0 ? lerp(-PI / 2, -0.25, p.look) : lerp(-PI / 2, -PI + 0.25, -p.look);
   rig.head.quaternion.setFromEuler(eul.set(0, headYaw, 0, 'YXZ'));
   rig.head.rotateX(-0.05 - p.grab * 0.25 + p.tuck * 0.1);
 
@@ -1497,6 +1537,8 @@ function poseRider(dt) {
       else h.lerp(V1.set(-0.18, 0.42, s * 0.42).add(sh[i]), p.grab);                 // free hand thrown up for style
     }
     if (heli) h.lerp(V1.set(0.12, 2.0, s * 0.16), heli);     // board held overhead by the edges
+    if (p.cheer) h.lerp(V1.set(0.02, 0.56, s * 0.30).add(sh[i]), p.cheer);
+    if (p.bow) h.lerp(i ? V1.set(0.30, -0.10, 0.05).add(sh[i]) : V1.set(-0.42, 0.10, -0.30).add(sh[i]), p.bow);
     if (hero) h.lerp(i === 0 ? V1.copy(spine).multiplyScalar(0.62).add(sh[i]) : V1.copy(spine).multiplyScalar(-0.5).add(sh[i]), hero);
     if (p.flail > 0.01) h.lerp(V1.set(Math.sin(p.t * 17 + i * 2.1) * 0.4, Math.cos(p.t * 14 + i * 4) * 0.45, s * 0.3 + Math.sin(p.t * 19 + i) * 0.3).add(sh[i]), p.flail);
     solve(sh[i], h, pole.set(-0.55, -0.7, s * 0.35), 0.31, 0.31, rig.upper[i], rig.fore[i], null, rig.hand[i]);
@@ -1532,9 +1574,9 @@ const scarf = (() => {
   mesh.frustumCulled = false; mesh.castShadow = true; scene.add(mesh);
   const neck = new THREE.Vector3(), side = new THREE.Vector3(), d = new THREE.Vector3();
   return {
-    reset() { rig.head.getWorldPosition(neck); pts.forEach((p, i) => p.set(neck.x, neck.y, neck.z + i * 0.13)); },
+    mesh, reset() { rig.head.getWorldPosition(neck); pts.forEach((p, i) => p.set(neck.x, neck.y, neck.z + i * 0.13)); },
     update(dt, t) {
-      mesh.visible = rig.body.visible;
+      mesh.visible = rig.body.visible && rig.root.visible;
       rig.head.getWorldPosition(neck); neck.y -= 0.16;
       pts[0].copy(neck);
       const flow = sat(P.speed / 20);
@@ -1623,7 +1665,7 @@ const fx = {
       const out = hard ? rnd(2.5, 7.5) * (0.5 + sp / 30) : rnd(0, 1.2) , keep = hard ? 0.62 : 0.35;
       powder.emit(px, P.y + 0.08, -ps,
         P.vx * keep + F[1] * side * out, P.vy * keep + (hard ? rnd(1.5, 5.2) : rnd(0.4, 1.8)), -(P.vs * keep - F[0] * side * out),
-        hard ? rnd(0.45, 0.95) : rnd(0.3, 0.75), hard ? rnd(0.09, 0.40) : rnd(0.08, 0.26), 1, 1, 1, hard ? 0.85 : 0.55, hard ? 11 : 5, 1.5);
+        hard ? rnd(0.45, 0.95) : rnd(0.3, 0.75), hard ? rnd(0.09, 0.40) : rnd(0.08, 0.26), ...TR.col(game.time), hard ? 0.85 : 0.55, hard ? 11 : 5, 1.5);
     }
   },
   burst(n, power) {
@@ -1688,7 +1730,7 @@ const track = (() => {
   const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 1; scene.add(m);
   let k = 0, last = null;
   return {
-    clear() { pos.array.fill(0); pos.needsUpdate = true; last = null; },
+    mat, clear() { pos.array.fill(0); pos.needsUpdate = true; last = null; },
     lift() { last = null; },
     add(x, s, w) {
       if (last && Math.hypot(x - last.x, s - last.s) < 0.55) return;
@@ -1728,6 +1770,186 @@ const lines = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMateria
 }));
 lines.geometry.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
 lines.frustumCulled = false; lines.renderOrder = 100; lines.visible = false; scene.add(lines);
+
+/* =====================================================================
+   [7b] LOOKS
+   Everything the shop sells, and nothing else: none of it changes how the
+   board rides. Each kind is a list, and the first entry is free.
+     suit   eight colours painted onto the parts of the rider
+     hat    a small model that sits on the helmet
+     skin   paints the board, cell by cell, top and base
+     trail  the colour of the snow you throw up and the line you leave
+     move   what you do on the podium
+   A look travels between players as five small numbers.
+   ===================================================================== */
+const PARTS = ['#ff4a3d', '#ffd23f', '#2b2f66', '#1a1d3d', '#f7f9ff', '#ff9d2e', '#e9ecfb'];   // jacket, trim, trousers, gloves and straps, helmet, lens, boots
+const SCARF = PARTS.length;
+const SUITS = [
+  { id: 'classic', name: 'Classic', price: 0, c: [...PARTS, '#ffd23f'] },
+  { id: 'glacier', name: 'Glacier', price: 80, c: ['#2f7bff', '#e8f4ff', '#173a78', '#0e1f45', '#ffffff', '#7fe3ff', '#dfeaff', '#ffffff'] },
+  { id: 'pine', name: 'Pine', price: 80, c: ['#1f8a5b', '#f3e6c8', '#4a3527', '#23180f', '#f3e6c8', '#ffb84d', '#e9dcc0', '#d8432f'] },
+  { id: 'bubblegum', name: 'Bubblegum', price: 120, c: ['#ff7ab8', '#7fe8ff', '#7a4bd8', '#3a1f6b', '#ffd6ea', '#7fe8ff', '#ffffff', '#7fe8ff'] },
+  { id: 'patrol', name: 'Ski patrol', price: 150, c: ['#d81e3c', '#ffffff', '#15182e', '#0b0d1c', '#d81e3c', '#1b1f3b', '#2a2e4d', '#ffffff'] },
+  { id: 'hivis', name: 'Road crew', price: 150, c: ['#ff7a1a', '#f4ff5a', '#2d3350', '#15182e', '#f4ff5a', '#2d3350', '#c99a5b', '#f4ff5a'] },
+  { id: 'midnight', name: 'Midnight', price: 200, c: ['#15182e', '#8f5bff', '#0d0f20', '#05060d', '#15182e', '#b48bff', '#2a2148', '#8f5bff'] },
+  { id: 'bee', name: 'Bumblebee', price: 240, c: ['#ffc81f', '#15151c', '#15151c', '#000000', '#ffc81f', '#ffffff', '#15151c', '#ffffff'] },
+  { id: 'bones', name: 'Bones', price: 320, c: ['#17171f', '#f3efe2', '#f3efe2', '#17171f', '#f3efe2', '#ff2e4d', '#17171f', '#ff2e4d'] },
+  { id: 'astro', name: 'Moonwalker', price: 380, c: ['#f4f6fb', '#ff6a2b', '#e3e8f4', '#9aa3bd', '#ffffff', '#ffb020', '#c3cbe0', '#ff6a2b'] },
+  { id: 'gold', name: 'Solid gold', price: 800, c: ['#ffc93a', '#fff0b0', '#e0991a', '#b87410', '#ffd95c', '#ffffff', '#ffe28a', '#fff0b0'] },
+];
+
+// A tapering tube along a list of points: horns, antlers
+function tube(g, pts, r0, r1, color, seg = 6) {
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3(), u = new THREE.Vector3(), v = new THREE.Vector3();
+  const rings = pts.map((p, i) => {
+    d.subVectors(b.set(...pts[Math.min(i + 1, pts.length - 1)]), a.set(...pts[Math.max(i - 1, 0)])).normalize(); u.set(0.3, 0.2, 1).cross(d).normalize(); v.crossVectors(d, u);
+    const r = lerp(r0, r1, i / (pts.length - 1)); return Array.from({ length: seg }, (_, k) => { const t = k / seg * TAU; return [p[0] + (u.x * Math.cos(t) + v.x * Math.sin(t)) * r, p[1] + (u.y * Math.cos(t) + v.y * Math.sin(t)) * r, p[2] + (u.z * Math.cos(t) + v.z * Math.sin(t)) * r]; });
+  });
+  for (let i = 0; i < rings.length - 1; i++) for (let k = 0; k < seg; k++) { const q = (k + 1) % seg; g.quad(rings[i][k], rings[i][q], rings[i + 1][q], rings[i + 1][k], typeof color === 'function' ? color(i) : color); }
+  return g;
+}
+const lid = (g, y, r, seg, c) => g.cone(y, r, y + 0.004, 0, seg, c);
+// Head space: the helmet is about 0.15 wide, its top is at 0.22, and the face looks along -z
+const HATS = [
+  { id: 'none', name: 'Just the helmet', price: 0 },
+  { id: 'bobble', name: 'Bobble hat', price: 80, make: g => { g.cone(0.035, 0.172, 0.095, 0.172, 9, '#ffffff').cone(0.095, 0.166, 0.17, 0.150, 9, '#3d7bff').cone(0.17, 0.150, 0.20, 0.135, 9, '#ffffff').cone(0.20, 0.135, 0.275, 0.05, 9, '#3d7bff').box(0, 0.315, 0, 0.11, 0.11, 0.11, '#ffffff').box(0, 0.315, 0, 0.14, 0.07, 0.07, '#ffffff').box(0, 0.315, 0, 0.07, 0.07, 0.14, '#ffffff'); } },
+  { id: 'party', name: 'Party hat', price: 120, make: g => { g.cone(0.155, 0.125, 0.25, 0.090, 9, '#ff5fa2').cone(0.25, 0.090, 0.34, 0.056, 9, '#ffe14d').cone(0.34, 0.056, 0.43, 0.024, 9, '#3fd0ff').box(0, 0.45, 0, 0.08, 0.08, 0.08, '#ffffff'); } },
+  { id: 'cone', name: 'Traffic cone', price: 150, make: g => { g.box(0, 0.185, 0, 0.36, 0.035, 0.36, '#ff6a1f').cone(0.20, 0.135, 0.31, 0.098, 9, '#ff6a1f').cone(0.31, 0.098, 0.40, 0.068, 9, '#ffffff').cone(0.40, 0.068, 0.56, 0.018, 9, '#ff6a1f'); lid(g, 0.56, 0.018, 9, '#ff6a1f'); } },
+  { id: 'mohawk', name: 'Mohawk', price: 180, make: g => { for (let i = 0; i < 7; i++) { const t = i / 6, a = lerp(-0.75, 1.75, t), r = 0.135, z = Math.sin(a) * r, y = 0.05 + Math.cos(a) * 0.15, l = 0.20 - Math.abs(t - 0.4) * 0.12, c = i & 1 ? '#ff2e8a' : '#8f5bff', w = 0.022, q = 0.045; const tip = [0, y + Math.cos(a) * l, z + Math.sin(a) * l + 0.03];
+    g.tri([w, y, z + q], [w, y, z - q], tip, c).tri([-w, y, z - q], [-w, y, z + q], tip, c).tri([w, y, z - q], [-w, y, z - q], tip, c).tri([-w, y, z + q], [w, y, z + q], tip, c); } } },
+  { id: 'horns', name: 'Horns', price: 220, make: g => { for (const s of [-1, 1]) tube(g, [[s * 0.11, 0.12, 0], [s * 0.21, 0.15, 0], [s * 0.28, 0.23, 0], [s * 0.29, 0.34, -0.01], [s * 0.25, 0.43, -0.02]], 0.050, 0.004, i => i > 2 ? '#8a5a2b' : '#f6ecd2'); } },
+  { id: 'antlers', name: 'Antlers', price: 220, make: g => { for (const s of [-1, 1]) { const c = '#8b5a33'; tube(g, [[s * 0.07, 0.17, 0.01], [s * 0.15, 0.29, 0.02], [s * 0.25, 0.39, 0.02], [s * 0.27, 0.53, 0]], 0.026, 0.010, c, 5); tube(g, [[s * 0.15, 0.29, 0.02], [s * 0.13, 0.38, -0.05], [s * 0.15, 0.45, -0.07]], 0.020, 0.006, c, 5); tube(g, [[s * 0.25, 0.39, 0.02], [s * 0.35, 0.43, 0.01], [s * 0.39, 0.51, 0]], 0.018, 0.006, c, 5); } g.box(0, 0.045, -0.205, 0.05, 0.05, 0.05, '#ff2e3d'); } },
+  { id: 'shark', name: 'Shark fin', price: 260, make: g => { const c = '#7d8fb0', d = '#66779a', T = [0, 0.50, 0.17], A = [0, 0.16, -0.14], B = [0.045, 0.15, 0.06], C = [-0.045, 0.15, 0.06], D = [0, 0.12, 0.16]; g.tri(A, T, B, c).tri(A, C, T, c).tri(B, T, D, d).tri(C, D, T, d); } },
+  { id: 'tophat', name: 'Top hat', price: 300, make: g => { const c = '#1b1d2e'; g.cone(0.165, 0.245, 0.185, 0.245, 12, c); lid(g, 0.185, 0.245, 12, c); g.cone(0.185, 0.145, 0.245, 0.145, 12, '#d81e3c').cone(0.245, 0.143, 0.47, 0.158, 12, c); lid(g, 0.47, 0.158, 12, '#2a2d44'); } },
+  { id: 'pumpkin', name: 'Pumpkin', price: 360, make: g => { const o = i => i & 1 ? '#ff8a1f' : '#f27611'; const R = (y0, r0, y1, r1) => { for (let i = 0; i < 12; i++) { const P = (k, y, r) => { const a = k / 12 * TAU; return [Math.cos(a) * r, y, Math.sin(a) * r]; }; g.quad(P(i + 1, y0, r0), P(i, y0, r0), P(i, y1, r1), P(i + 1, y1, r1), o(i)); } }; R(-0.13, 0.12, -0.06, 0.21); R(-0.06, 0.21, 0.13, 0.225); R(0.13, 0.225, 0.22, 0.16); R(0.22, 0.16, 0.24, 0.03); g.cone(0.22, 0.03, 0.31, 0.02, 6, '#4f7a2d'); lid(g, 0.31, 0.02, 6, '#4f7a2d');
+    const k = '#2a1206', z = -0.235; for (const s of [-1, 1]) g.tri([s * 0.09 + 0.045, 0.06, z], [s * 0.09 - 0.045, 0.06, z], [s * 0.09, 0.13, z + 0.012], k); g.quad([0.13, 0.0, z + 0.02], [-0.13, 0.0, z + 0.02], [-0.07, -0.05, z], [0.07, -0.05, z], k).quad([0.02, 0.0, z - 0.004], [-0.02, 0.0, z - 0.004], [-0.02, -0.022, z - 0.004], [0.02, -0.022, z - 0.004], '#ff8a1f'); } },
+  { id: 'crown', name: 'Crown', price: 700, make: g => { const c = '#ffc93a', d = '#e8a21f'; g.cone(0.13, 0.168, 0.20, 0.172, 10, c); for (let i = 0; i < 10; i++) { const p = (k, r, y) => { const a = k / 10 * TAU; return [Math.cos(a) * r, y, Math.sin(a) * r]; }; g.tri(p(i + 1, 0.172, 0.20), p(i, 0.172, 0.20), p(i + 0.5, 0.185, i & 1 ? 0.27 : 0.33), i & 1 ? d : c); g.tri(p(i, 0.170, 0.20), p(i + 1, 0.170, 0.20), p(i + 0.5, 0.183, i & 1 ? 0.27 : 0.33), d); } for (const [x, z, k] of [[0, -0.17, '#ff2e4d'], [0.17, 0, '#3fd0ff'], [-0.17, 0, '#3fd0ff'], [0, 0.17, '#5dffa8']]) g.box(x, 0.165, z, 0.045, 0.045, 0.045, k); } },
+];
+
+const cell = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.55; return v - Math.floor(v); };
+const blend = (cs, t) => { const k = clamp(t, 0, 0.9999) * (cs.length - 1), i = Math.floor(k); return '#' + new THREE.Color(cs[i]).lerp(new THREE.Color(cs[i + 1]), k - i).getHexString(); };
+const SKINS = [                                             // i runs nose to tail (0 to 21), j runs across (0 to 3)
+  { id: 'stock', name: 'As it came', price: 0 },
+  { id: 'checker', name: 'Checker', price: 80, top: (i, j) => (i + j) & 1 ? '#ffffff' : '#15182e' },
+  { id: 'sunset', name: 'Sunset', price: 120, top: i => blend(['#ff4f7b', '#ff9a4d', '#ffe07a', '#7b5cff'], i / 21) },
+  { id: 'tiger', name: 'Tiger', price: 160, top: (i, j) => (i + (j === 0 || j === 3 ? 1 : 0)) % 3 === 0 ? '#1c120c' : i % 3 === 1 ? '#ff8a1f' : '#ff9d38', base: (i, j) => (i * 2 + j) % 5 === 0 ? '#1c120c' : '#fff0d8' },
+  { id: 'camo', name: 'Snow camo', price: 160, top: (i, j) => ['#ffffff', '#c6d2e6', '#8294b4', '#e6edf8'][Math.floor(cell(i >> 1, (j + (i >> 2)) >> 1) * 4)], rim: '#8294b4' },
+  { id: 'melon', name: 'Watermelon', price: 220, top: (i, j) => (i + (j & 1)) % 4 < 2 ? '#1d7a43' : '#57c96f', base: (i, j) => j === 0 || j === 3 ? '#e9ffd9' : cell(i, j) > 0.72 ? '#2a1016' : '#ff4a5f', rim: '#1d7a43' },
+  { id: 'flames', name: 'Hot rod', price: 260, top: (i, j) => { const l = [9, 14, 12, 8][j]; return i > l ? '#17141c' : i > l - 2 ? '#e8261c' : i > l - 5 ? '#ff7a1a' : '#ffd23f'; }, rim: '#17141c' },
+  { id: 'rainbow', name: 'Rainbow', price: 300, top: (i, j) => ['#ff4d5e', '#ff9a3d', '#ffe14d', '#46d17a', '#3d9bff', '#9a5cff'][((i + j) >> 1) % 6] },
+  { id: 'galaxy', name: 'Galaxy', price: 360, top: (i, j) => { const v = cell(i, j); return v > 0.86 ? '#ffffff' : v > 0.80 ? '#7fe3ff' : blend(['#120a33', '#3b1a7a', '#c2409a', '#2a1766', '#120a33'], i / 21 * 0.8 + j * 0.06); }, rim: '#8f5bff' },
+  { id: 'gold', name: 'Gold bar', price: 700, top: (i, j) => ['#ffc93a', '#f3b326', '#ffe08a', '#ffd257'][(i + j * 2) % 4], rim: '#fff3c4' },
+];
+const rgb = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; }, flatTrail = h => { const c = rgb(h); return () => c; };
+const HUES = ['#ff4d5e', '#ff9a3d', '#ffe14d', '#46e08a', '#3d9bff', '#b06bff'].map(rgb);
+const TRAILS = [                                            // col(clock) gives one particle its colour
+  { id: 'snow', name: 'Fresh snow', price: 0, col: flatTrail('#ffffff'), line: '#7f8fc9', show: '#ffffff' },
+  { id: 'mint', name: 'Mint', price: 100, col: flatTrail('#6dffc4'), line: '#2fa98a', show: '#6dffc4' },
+  { id: 'rose', name: 'Rose', price: 100, col: flatTrail('#ff86b4'), line: '#c2517f', show: '#ff86b4' },
+  { id: 'smoke', name: 'Blue smoke', price: 100, col: flatTrail('#4d9dff'), line: '#2c5fc4', show: '#4d9dff' },
+  { id: 'ink', name: 'Ink', price: 200, col: flatTrail('#2a2058'), line: '#1c1540', show: '#2a2058' },
+  { id: 'ember', name: 'Ember', price: 240, col: (() => { const a = rgb('#ff5a1f'), b = rgb('#ffc13a'); return () => Math.random() < 0.5 ? a : b; })(), line: '#8a2f1a', show: 'linear-gradient(90deg,#ff5a1f,#ffc13a)' },
+  { id: 'confetti', name: 'Confetti', price: 360, col: () => HUES[(Math.random() * 6) | 0], line: '#8a6bd0', show: 'conic-gradient(#ff4d5e 0 17%,#ff9a3d 0 34%,#ffe14d 0 50%,#46e08a 0 67%,#3d9bff 0 84%,#b06bff 0)' },
+  { id: 'rainbow', name: 'Rainbow', price: 460, col: t => HUES[Math.floor(t * 3) % 6], line: '#6b7bd0', show: 'linear-gradient(90deg,#ff4d5e,#ff9a3d,#ffe14d,#46e08a,#3d9bff,#b06bff)' },
+  { id: 'gold', name: 'Gold dust', price: 650, col: (() => { const a = rgb('#ffb81f'), b = rgb('#fff0a8'); return () => Math.random() < 0.7 ? a : b; })(), line: '#b88a2a', show: 'linear-gradient(90deg,#ffb81f,#fff0a8,#ffb81f)' },
+];
+// go(o, t): o.pose picks a stance; o.y lifts, o.x slides, o.spin and o.flip turn the rider
+const MOVES = [
+  { id: 'cheer', name: 'Hands up', price: 0, go(o, t) { o.pose = 'cheer'; o.y = Math.abs(Math.sin(t * 5)) * 0.24; } },
+  { id: 'bow', name: 'Take a bow', price: 120, go(o, t) { const k = t % 2.6; o.pose = k < 1.5 ? 'bow' : 'cheer'; o.y = k < 1.5 ? 0 : Math.sin((k - 1.5) / 1.1 * PI) * 0.2; } },
+  { id: 'spin', name: 'Spinning top', price: 150, go(o, t) { o.pose = 'cheer'; o.spin = t * 9; o.y = 0.08 + Math.sin(t * 3) * 0.08; } },
+  { id: 'shuffle', name: 'Shuffle', price: 180, go(o, t) { const k = Math.floor(t * 2.4) & 1; o.pose = k ? 'cheer' : 'stand'; o.x = Math.sin(t * 2.4 * PI) * 0.26; o.spin = k ? 0.4 : -0.4; o.y = Math.abs(Math.sin(t * 2.4 * PI)) * 0.1; } },
+  { id: 'flips', name: 'Backflips', price: 240, go(o, t) { const k = (t % 1.7) / 1.05; if (k < 1) { o.pose = 'grab'; o.y = 4 * k * (1 - k) * 1.7; o.flip = -smooth(0.05, 0.95, k) * TAU; } else o.pose = 'cheer'; } },
+  { id: 'board', name: 'Board up', price: 280, go(o, t) { o.pose = 'heli'; o.y = Math.abs(Math.sin(t * 4)) * 0.18; o.spin = Math.sin(t * 2) * 0.35; } },
+  { id: 'fly', name: 'Take off', price: 380, go(o, t) { o.pose = 'hero'; o.y = 0.9 + Math.sin(t * 2.2) * 0.25; o.spin = Math.sin(t * 0.9) * 0.6; o.flip = 0.12 * Math.sin(t * 1.7); } },
+];
+const SHOP = { suit: SUITS, hat: HATS, skin: SKINS, trail: TRAILS, move: MOVES }, KIND = Object.keys(SHOP);
+const PLAIN = { suit: 'classic', hat: 'none', skin: 'stock', trail: 'snow', move: 'cheer' };
+const pack = wear => KIND.map(k => Math.max(0, SHOP[k].findIndex(q => q.id === wear[k])));    // a look as five numbers
+const lookOf = v => KIND.map((k, i) => { const n = Array.isArray(v) ? Math.floor(+v[i]) : 0; return n >= 0 && n < SHOP[k].length ? n : 0; });
+
+const hatGeo = i => HATS[i].geo || (HATS[i].make ? HATS[i].geo = (g => { HATS[i].make(g); return g.build(); })(new Geo()) : null);
+const deckFor = (board, skin) => { const k = board + ':' + skin; rig.decks = rig.decks || {}; return rig.decks[k] || (rig.decks[k] = rig.deckGeo(BOARDS[board] || BOARDS[0], skin ? SKINS[skin] : null)); };
+// Which part of the outfit each corner of a model belongs to, worked out once from its first colours
+const partsOf = geo => {
+  if (geo.userData.parts) return geo.userData.parts;
+  const c = geo.attributes.color, from = PARTS.map(h => new THREE.Color(h)), out = new Int8Array(c.count).fill(-1);
+  for (let i = 0; i < c.count; i++) from.forEach((f, k) => { if (Math.abs(c.getX(i) - f.r) + Math.abs(c.getY(i) - f.g) + Math.abs(c.getZ(i) - f.b) < 0.004) out[i] = k; });
+  return geo.userData.parts = out;
+};
+const shades = (suit, tint) => { const c = SUITS[suit].c.map(h => new THREE.Color(h)); if (tint && !suit) { c[0].set(tint); } return c; };   // in a room, plain riders wear their seat's colour
+const rigMeshes = []; rig.root.traverse(o => { if (o.isMesh && o !== rig.deck && o !== rig.hat) { rigMeshes.push(o); partsOf(o.geometry); } });
+
+// Dresses the rider you control
+let TR = TRAILS[0];
+function dress(look, tint) {
+  const c = shades(look[0], tint);
+  for (const m of rigMeshes) { const a = m.geometry.attributes.color, q = partsOf(m.geometry); for (let i = 0; i < a.count; i++) if (q[i] >= 0) a.setXYZ(i, c[q[i]].r, c[q[i]].g, c[q[i]].b); a.needsUpdate = true; }
+  scarf.mesh.material.color.copy(c[SCARF]); const h = hatGeo(look[1]); rig.hat.visible = !!h; if (h) rig.hat.geometry = h;
+  TR = TRAILS[look[3]]; track.mat.color.set(TR.line); rig.skin = look[2]; if (B) rig.deck.geometry = deckFor(BOARDS.indexOf(B), rig.skin);
+}
+
+/* Everyone else: the same rider baked into single meshes, one per stance, so eight of them
+   cost about as much to draw as one. Only the colours differ from rider to rider. */
+const stances = {
+  all: null,
+  make() {
+    if (this.all) return; const keep = { state: P.state, grab: P.grab, sig: P.sig, speed: P.speed, spin: P.spin, stance: P.stance, charge: P.charge, steer: P.steer, y: inp.y }, all = this.all = {};
+    const inv = new THREE.Matrix4(), m = new THREE.Matrix4(), nm = new THREE.Matrix3(), v = new THREE.Vector3(), seen = [rig.root.visible, rig.body.visible]; rig.root.visible = rig.body.visible = true;
+    const take = (name, set) => {
+      Object.assign(P, { state: 'ground', grab: null, sig: null, speed: 0, spin: 0, stance: 0, charge: 0, steer: 0 }); inp.y = 0; Object.assign(pose, { cheer: 0, bow: 0, front: 0 }); set(); pose.look = 1;
+      for (let i = 0; i < 60; i++) poseRider(0.05); rig.root.updateMatrixWorld(true); inv.copy(rig.pivot.matrixWorld).invert();
+      const pos = [], nor = [], part = [];
+      for (const o of rigMeshes) {
+        m.multiplyMatrices(inv, o.matrixWorld); nm.getNormalMatrix(m); const p = o.geometry.attributes.position, n = o.geometry.attributes.normal, q = partsOf(o.geometry);
+        for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m); pos.push(v.x, v.y, v.z); v.fromBufferAttribute(n, i).applyMatrix3(nm).normalize(); nor.push(v.x, v.y, v.z); part.push(q[i]); }
+      }
+      // a scarf, blown straight back
+      v.setFromMatrixPosition(m.multiplyMatrices(inv, rig.head.matrixWorld)); const ex = v.x, ey = v.y - 0.19, ez = v.z;
+      for (let i = 0; i < 6; i++) for (const s of [1, -1]) {
+        const at = (k, d) => [ex + Math.sin(k * 1.1) * 0.05, ey + d * 0.085 - k * 0.018 + Math.sin(k * 1.7) * 0.03, ez + 0.10 + k * 0.17], a = at(i, 1), b = at(i, -1), c = at(i + 1, -1), d = at(i + 1, 1);
+        for (const t of s > 0 ? [a, b, c, a, c, d] : [a, c, b, a, d, c]) { pos.push(...t); nor.push(s, 0.25, 0); part.push(SCARF); }
+      }
+      all.part = part; all[name] = { pos: new THREE.Float32BufferAttribute(pos, 3), nor: new THREE.Float32BufferAttribute(nor, 3), deck: new THREE.Matrix4().multiplyMatrices(inv, rig.board.matrixWorld), head: new THREE.Matrix4().multiplyMatrices(inv, rig.head.matrixWorld) };
+    };
+    take('ride', () => { P.speed = 20; }); take('tuck', () => { inp.y = 1; P.speed = 30; }); take('grab', () => { P.state = 'air'; P.grab = GRABS.indy; });
+    take('stand', () => { pose.front = 1; }); take('cheer', () => { pose.front = pose.cheer = 1; }); take('bow', () => { pose.front = pose.bow = 1; });
+    take('heli', () => { pose.front = 1; P.state = 'air'; P.sig = { d: SIGS.heli, t: SIGS.heli.dur / 2 }; }); take('hero', () => { pose.front = 1; P.state = 'air'; P.sig = { d: SIGS.hero, t: SIGS.hero.dur / 2 }; });
+    inp.y = keep.y; delete keep.y; Object.assign(P, keep); Object.assign(pose, { cheer: 0, bow: 0, front: 0, grab: 0, flail: 0 }); rig.root.visible = seen[0]; rig.body.visible = seen[1]; for (let i = 0; i < 40; i++) poseRider(0.05); rig.root.updateMatrixWorld(true);
+  },
+};
+const SEAT_COLORS = ['#ff4a3d', '#2f86ff', '#2fbf62', '#ffb81f', '#a35bff', '#ff74bd', '#ff8a2b', '#25c9cf'];
+class Figure {
+  constructor() {
+    stances.make(); const n = stances.all.part.length; this.col = new THREE.BufferAttribute(new Float32Array(n * 3), 3); this.geos = {};
+    for (const k in stances.all) { const s = stances.all[k]; if (k === 'part') continue; const g = this.geos[k] = new THREE.BufferGeometry(); g.setAttribute('position', s.pos); g.setAttribute('normal', s.nor); g.setAttribute('color', this.col); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 3); }
+    const mk = (geo, mat = paint) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; return m; };
+    this.root = new THREE.Group(); this.pivot = new THREE.Group(); this.pivot.position.y = COM; this.body = mk(this.geos.ride); this.deck = mk(new THREE.BufferGeometry()); this.hat = mk(new THREE.BufferGeometry());
+    this.deck.matrixAutoUpdate = this.hat.matrixAutoUpdate = false; this.root.add(this.pivot); this.pivot.add(this.body, this.deck, this.hat); scene.add(this.root);
+    const cv = this.cv = document.createElement('canvas'); cv.width = 320; cv.height = 64; this.tex = new THREE.CanvasTexture(cv); this.tex.colorSpace = THREE.SRGBColorSpace;
+    this.tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex, transparent: true, depthTest: false })); this.tag.scale.set(4.25, 0.85, 1); this.tag.renderOrder = 7; scene.add(this.tag);
+    this.x = this.y = this.s = this.h = this.spin = this.flip = this.lean = this.gap = 0; this.trail = TRAILS[0]; this.key = ''; this.stance('ride'); this.hide();
+  }
+  stance(k) { if (this.is === k) return; this.is = k; const s = stances.all[k]; this.body.geometry = this.geos[k]; this.deck.matrix.copy(s.deck); this.hat.matrix.copy(s.head); }
+  wear(look, board, name, seat) {
+    const key = JSON.stringify([look, board, name, seat]); if (key === this.key) return; this.key = key;
+    const c = shades(look[0], seat === null ? null : SEAT_COLORS[seat]), q = stances.all.part, skin = new THREE.Color('#e9b48f');
+    for (let i = 0; i < q.length; i++) { const k = q[i] < 0 ? skin : c[q[i]]; this.col.setXYZ(i, k.r, k.g, k.b); } this.col.needsUpdate = true;
+    this.deck.geometry = deckFor(board, look[2]); const h = hatGeo(look[1]); this.hasHat = !!h; this.hat.visible = !!h; if (h) this.hat.geometry = h; this.trail = TRAILS[look[3]]; this.move = MOVES[look[4]];
+    const x = this.cv.getContext('2d'); x.clearRect(0, 0, 320, 64); x.font = '700 38px "DIN Alternate", Bahnschrift, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 8; x.strokeStyle = 'rgba(27,31,59,.85)'; x.fillStyle = seat === null ? '#ffffff' : blend([SEAT_COLORS[seat], '#ffffff'], 0.35);
+    x.strokeText(name, 160, 34, 300); x.fillText(name, 160, 34, 300); this.tex.needsUpdate = true;
+  }
+  show(on, tag = on) { this.root.visible = on; this.tag.visible = tag; }
+  hide() { this.show(false); }
+  // Stands the figure on the snow (or at a height) facing h
+  set(x, y, s, h, flat = false) {
+    this.x = x; this.s = s; const e = 1.5;
+    if (flat) by.set(0, 1, 0); else by.set(-(height(x + e, s) - height(x - e, s)) / (2 * e), 1, (height(x, s + e) - height(x, s - e)) / (2 * e)).normalize();
+    bz.set(-Math.sin(h), 0, Math.cos(h)); bz.addScaledVector(by, -bz.dot(by)).normalize(); bx.crossVectors(by, bz); this.root.position.set(x, y, -s); this.root.quaternion.setFromRotationMatrix(M4.makeBasis(bx, by, bz));
+  }
+  turn(flip, spin, lean = 0) { this.pivot.quaternion.setFromAxisAngle(AZ, -lean).multiply(qA.setFromAxisAngle(AX, -flip)).multiply(qB.setFromAxisAngle(UP, -spin)); }
+}
+const figs = [], fig = i => figs[i] || (figs[i] = new Figure());   // 0 to 7 are the seats in a room, 8 is the shop's model
 
 /* =====================================================================
    [9] SOUND AND MUSIC
@@ -1891,6 +2113,11 @@ const hud = {
   },
   clean(text, gained, mult, perfect) { this.row(text, (perfect ? 'Perfect! +' : '+') + fmt(gained) + ' pts', mult); this.state(perfect ? 'clean perfect' : 'clean'); this.hold = 1.5; },
   bail(lost) { this.row('BAILED!', lost > 0 ? fmt(lost) + ' pts lost' : 'Chain reset', 0); this.state('bail'); this.hold = 1.6; },
+  dots(pct) {                                               // everyone else's marker on the bar along the top
+    const l = room.ranks.filter(r => r.q.slot !== room.slot && r.ph !== 'dead' && r.q.slot !== room.watch), key = l.map(r => r.q.slot).sort().join(); if (key !== this.dotKey) { this.dotKey = key; $('mkAll').innerHTML = l.map(r => `<s data-i="${r.q.slot}" style="background:${SEAT_COLORS[r.q.slot]}"></s>`).join(''); }
+    for (const e of $('mkAll').children) if (figs[e.dataset.i]) e.style.left = pct(figs[e.dataset.i].s);
+    const c = SEAT_COLORS[room.watch ?? room.slot]; if (this.cache.me !== c) { this.cache.me = c; $('mkMe').style.background = c; }
+  },
   bailText(t) { this.cache.trickPts = t; $('trickPts').textContent = t; },
   count(t) { const c = $('count'); c.textContent = t; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); },
   // Messages queue up. Warnings jump the queue, small ones are dropped if something else is showing.
@@ -1899,7 +2126,7 @@ const hud = {
     if (kind === 'small' && (this.toastT > 0 || this.queue.length)) return;
     if (kind === 'warn') { this.queue.unshift([t, kind]); this.toastT = Math.min(this.toastT, 0.01); } else this.queue.push([t, kind]);
   },
-  reset() { this.shown = 0; this.hold = 0; this.state(''); this.toastT = 0; this.queue.length = 0; this.cls('toast', 'on', false); this.goalT = 7; },
+  reset() { this.dotKey = ''; $('mkAll').innerHTML = ''; $('mkMe').style.background = this.cache.me = ''; this.shown = 0; this.hold = 0; this.state(''); this.toastT = 0; this.queue.length = 0; this.cls('toast', 'on', false); this.goalT = 7; },
   update(dt) {
     this.shown = Math.abs(game.score - this.shown) < 2 ? game.score : damp(this.shown, game.score, 7, dt);
     this.put('score', fmt(this.shown)); this.put('best', fmt(Math.max(game.best, game.score)));
@@ -1915,7 +2142,7 @@ const hud = {
     $('chaseBar').style.transform = `scaleX(${(course.len ? sat((aval.s - START) / course.len) : sat(1 - g / 120)).toFixed(4)})`;
     if (course.len) {
       $('mkMe').style.left = pct(P.s); this.put('toGo', Math.max(0, Math.round(finishS() - P.s)) + ' m to go'); this.put('clock', clock(game.clock).slice(0, -1));
-      const q = duel.racing ? rival : ghosts.pal.on ? ghosts.pal : ghosts.me; this.cls('mkGhost', 'foe', duel.racing); $('mkGhost').style.display = q.on ? '' : 'none'; if (q.on) $('mkGhost').style.left = pct(q.s);
+      const q = ghosts.pal.on ? ghosts.pal : ghosts.me; if (room.racing) this.dots(pct); $('mkGhost').style.display = q.on ? '' : 'none'; if (q.on) $('mkGhost').style.left = pct(q.s);
     }
     // boost tank
     $('tankBar').style.transform = `scaleX(${P.tank.toFixed(3)})`; this.cls('tank', 'full', P.tank > 0.99); this.cls('tank', 'go', P.boosting);
@@ -1947,7 +2174,7 @@ function readInput() {
   const j = !!on('jump'); if (inp.jump && !j) inp.released = true; if (j && !inp.jump) inp.jumpHit = true; inp.jump = j;
 }
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (KEYS[e.code]) {
     if (game.mode === 'play' || e.code.startsWith('Arrow')) e.preventDefault();
     if (game.mode === 'play') { held.add(e.code); readInput(); }
@@ -1956,9 +2183,9 @@ addEventListener('keydown', e => {
   const enter = e.code === 'Enter' || e.code === 'Space', onButton = document.activeElement && document.activeElement.tagName === 'BUTTON';
   if (game.mode === 'menu' && enter && !onButton) { e.preventDefault(); play(); }
   else if (game.mode === 'over' && game.overT > 0.6 && ((enter && !onButton) || e.code === 'KeyR')) { e.preventDefault(); if (enter && game.won && hasNext()) go('map', course.index + 1); else restart(); }
-  else if (e.code === 'KeyR' && !duel.racing && (game.mode === 'play' || game.mode === 'pause')) restart();
+  else if (e.code === 'KeyR' && !room.racing && (game.mode === 'play' || game.mode === 'pause')) restart();
   else if (e.code === 'KeyG' && course.mode === 'endless' && game.mode === 'over') raceGhost();
-  else if (e.code === 'KeyP' || e.code === 'Escape') setPause(duel.racing ? 'key' : game.mode === 'play');
+  else if (e.code === 'KeyP' || e.code === 'Escape') setPause(room.racing ? 'key' : game.mode === 'play');
   else if (e.code === 'KeyM') audio.toggle();
   else if (e.code === 'KeyN') music.toggle();
 });
@@ -2034,7 +2261,7 @@ const tricks = {
     aval.knock((5 + 3 * Math.min(m, 6)) * (perfect ? 1.5 : 1) * lerp(1, 0.65, course.hard));
     if (game.score > game.best && !game.record && game.best > 0) { game.record = true; hud.toast('New best score', 'gold'); }
     if (course.mode === 'endless' && game.score > game.best) store.set(game.score);
-    if (duel.racing) duel.attack(m, perfect, this.list.some(e => e.kind === 'sig'));
+    if (room.racing) room.attack(m, perfect, this.list.some(e => e.kind === 'sig'));
     hud.clean(text, gained, m, perfect); this.begin();
     return m;
   },
@@ -2100,7 +2327,7 @@ const aval = {
   },
 };
 function caught() {
-  if (duel.racing) { duel.me.ph = 'dead'; duel.me.d = P.s - START; duel.me.t = game.clock; }
+  if (room.racing) room.out('dead');
   P.state = 'caught'; P.grab = null; P.boosting = false; game.deadT = 0; tricks.begin(); combo.drop();
   music.cut(); audio.engulf(); cam.shake(1); hud.toast('Buried', 'warn');
 }
@@ -2260,14 +2487,14 @@ function cheer(t, amt) {
   fansI.instanceMatrix.needsUpdate = true;
 }
 function win() {
-  game.won = true; game.wonT = 0; if (duel.racing) { duel.me.ph = 'done'; duel.me.t = game.clock; duel.me.d = course.len; } P.boosting = false; P.charge = 0; music.gate = 1; audio.fanfare(true); hud.toast('You beat it down!', 'gold'); cam.shake(0.3);
+  game.won = true; game.wonT = 0; P.boosting = false; P.charge = 0; music.gate = 1; audio.fanfare(true); if (room.racing) room.out('done'); else hud.toast('You beat it down!', 'gold'); cam.shake(0.3);
   for (let i = 0; i < 150; i++) { const c = [[1, 0.29, 0.24], [1, 0.82, 0.25], [0.3, 0.85, 0.65], [0.36, 0.55, 1], [1, 1, 1]][i % 5]; powder.emit(gate.matrix.elements[12] + rnd(-12, 12), gate.matrix.elements[13] + rnd(6, 11), gate.matrix.elements[14] - rnd(0, 8), rnd(-3, 3), rnd(1, 7), rnd(-9, 0), rnd(1.6, 3.4), rnd(0.16, 0.32), ...c, 1, 3.2, 1.4); }
 }
 
 /* =====================================================================
    [14] GOALS, LEVELS, BOARDS, SAVED PROGRESS
    ===================================================================== */
-const save = { level: 1, done: [false, false, false], board: 0, seen: false, music: true, runs: 0, maps: {}, daily: null, name: '' };
+const save = { level: 1, done: [false, false, false], board: 0, seen: false, music: true, runs: 0, maps: {}, daily: null, name: '', credits: 0, own: {}, wear: {} };
 try { Object.assign(save, JSON.parse(localStorage.getItem('fallline.save') || '{}')); } catch { /* start fresh */ }
 const persist = () => { try { localStorage.setItem('fallline.save', JSON.stringify(save)); } catch { /* private window */ } };
 
@@ -2323,7 +2550,7 @@ function goalList(goals, done, live) {
 }
 function checkGoals() {
   R.maxClean = Math.max(R.maxClean, P.s - R.cleanFrom); R.top = Math.max(R.top, P.speed);
-  if (course.mode === 'duel') return;
+  if (course.mode === 'cup') return;
   if (course.map) { if (hud.goalT > 0) $('goals').innerHTML = starList(course.map, null); return; }
   if (game.levelled) return;
   game.goals.forEach((g, i) => {
@@ -2352,7 +2579,7 @@ const boardOpen = b => save.level >= b.level || starCount() >= b.stars;   // two
 function useBoard(i, lend = false) {                        // lend = ride it for one run without changing your choice
   if (!BOARDS[i] || (!lend && !boardOpen(BOARDS[i]))) i = 0;
   B = BOARDS[i]; if (!lend) save.board = i;
-  rig.decks = rig.decks || []; rig.deck.geometry = rig.decks[i] || (rig.decks[i] = rig.deckGeo(B));
+  rig.deck.geometry = deckFor(i, rig.skin || 0);
 }
 
 /* =====================================================================
@@ -2422,7 +2649,7 @@ function makeMap(r) {
 const mapCode = r => `MAP${GEN}.${b64(new TextEncoder().encode(JSON.stringify(r)))}.END`;
 function readMapCode(text) {
   const all = String(text).replace(/\s+/g, ''), m = /MAP(\d+)\.([A-Za-z0-9+/=]+)\.END/.exec(all);
-  if (!m) throw new Error(/FALL\d+\./.test(all) ? 'That is a ghost code. Paste it under Friends.' : 'That is not a whole map code. It starts with MAP and finishes with END.');
+  if (!m) throw new Error(/FALL\d+\./.test(all) ? 'That is a ghost code. Paste it under Ghosts.' : 'That is not a whole map code. It starts with MAP and finishes with END.');
   if (+m[1] !== GEN) throw new Error('That map was made with a different version of the game.');
   try { return readRecipe(JSON.parse(new TextDecoder().decode(un64(m[2])))); } catch { throw new Error('Part of that code is missing. Ask your friend to copy it again.'); }
 }
@@ -2431,7 +2658,7 @@ const mine = { list: [], load() { this.list = readStore('fallline.maps4', []).ma
 // Points the generator at a course and returns the seed to build it with
 function setCourse(mode, arg) {
   Object.assign(course, { mode, id: '', name: '', len: 0, segs: null, slope: CFG.slope, sky: -1, fog: 1, mix: null, trees: 1, space: 1, hard: 0, map: null, index: 0 });
-  if (mode === 'duel') { const seed = setCourse(arg.k, arg.k === 'endless' ? 0 : arg.a); course.mode = 'duel'; return arg.k === 'endless' ? arg.a : seed; }
+  if (mode === 'cup') { const seed = setCourse(arg.k, arg.k === 'endless' ? 0 : arg.a); course.mode = 'cup'; return arg.k === 'endless' ? arg.a : seed; }
   if (mode === 'map' || mode === 'custom') {
     const m = mode === 'map' ? MAPS[arg] : makeMap(arg);
     Object.assign(course, { id: m.id, name: m.name, len: m.len, segs: m.segs, slope: m.slope || CFG.slope, sky: m.sky ?? -1, fog: m.fog || 1, mix: m.mix || null, trees: m.trees ?? 1, space: m.space || 1, hard: m.custom ? m.hard : arg / (MAPS.length - 1), map: m, index: m.custom ? -1 : arg });
@@ -2481,11 +2708,11 @@ class Ghost {
     this.n = this.f.length / 6;
     if (!this.root) {                                       // a see-through copy of the rider, held in a riding stance
       this.mat = new THREE.MeshBasicMaterial({ color: this.color, transparent: true, opacity: 0.42, depthWrite: false });
-      this.root = rig.root.clone(true); this.root.traverse(o => { if (o.isMesh) { if (o.geometry === rig.deck.geometry) this.deck = o; o.material = this.mat; o.castShadow = o.receiveShadow = false; } o.visible = true; });
+      this.root = rig.root.clone(true); this.root.traverse(o => { if (o.isMesh) { if (o.geometry === rig.deck.geometry) this.deck = o; o.material = this.mat; o.castShadow = o.receiveShadow = false; } o.visible = o.name !== 'hat'; });
       const cv = this.cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; this.tex = new THREE.CanvasTexture(cv); this.tex.colorSpace = THREE.SRGBColorSpace;
       this.tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex, transparent: true, depthTest: false })); this.tag.scale.set(3.2, 0.8, 1); this.tag.renderOrder = 7; scene.add(this.root, this.tag);
     }
-    this.deck.geometry = rig.decks[run.b] || (rig.decks[run.b] = rig.deckGeo(BOARDS[run.b] || BOARDS[0]));
+    this.deck.geometry = deckFor(run.b, 0);
     const c = this.cv.getContext('2d'); c.clearRect(0, 0, 256, 64); c.font = '700 34px "DIN Alternate", Bahnschrift, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 7; c.strokeStyle = 'rgba(27,31,59,.75)'; c.fillStyle = this.color; c.strokeText(run.n || 'You', 128, 34); c.fillText(run.n || 'You', 128, 34); this.tex.needsUpdate = true;
   }
   draw(t) {
@@ -2520,7 +2747,7 @@ const ghosts = {
   },
   addFriend(r) { this.friends = [r, ...this.friends.filter(q => !(q.n === r.n && q.k === r.k && q.id === r.id))].slice(0, 20); writeStore('fallline.friends4', this.friends); },
   label() {
-    if (duel.racing) { const d = Math.round(P.s - rival.s); hud.put('versus', d >= 0 ? `${d} m ahead of ${duel.them.n}` : `${-d} m behind ${duel.them.n}`); return; }
+    if (room.racing) return hud.put('versus', room.label());
     const g = this.pal.on ? this.pal : this.me; if (!g.on) { hud.put('versus', ''); return; }
     const d = Math.round(P.s - g.s), who = this.pal.on ? this.pal.run.n : 'your best';
     hud.put('versus', g.over ? (course.map ? who + ' has finished' : 'Past ' + who) : d >= 0 ? d + ' m ahead of ' + who : -d + ' m behind ' + who);
@@ -2528,230 +2755,405 @@ const ghosts = {
 };
 
 /* =====================================================================
-   [16] LIVE 1V1
-   Both players build the same mountain from the same numbers and each runs
-   their own game. Twenty times a second they swap one small object that says
-   where they are and what they did. Nothing depends on a message arriving:
-   every message is the whole current state, so a lost one does not matter.
+   [16] ROOMS
+   Up to eight riders in one room. Whoever opens it is the host: everyone
+   connects to the host's computer, and the host passes positions on, keeps
+   the score and decides when the next mountain starts. Each rider's own
+   computer runs their own ride; all of them build the same mountain from
+   the same numbers.
 
-   Two ways to carry it:
-     peerLink  straight from browser to browser (WebRTC). A free public server
-               run by the PeerJS project introduces the two; the race itself
-               does not go through it.
-     roomLink  when the game runs as a page on claude.ai, which blocks WebRTC.
+   A cup is five mountains. Places pay POINTS, the total decides the podium,
+   and the podium pays credits for the shop.
+
+   Browsers connect directly to each other (WebRTC). A free public server run
+   by the PeerJS project introduces them; the race does not go through it.
    ===================================================================== */
-const hosted = !!(window.claude && window.claude.use);
+const hosted = !!(window.claude && window.claude.use);     // claude.ai blocks direct connections, so rooms live on the public page
+const SITE = 'https://nikpic1626.github.io/fall-line/';
+const NET = 1, SEATS = 8, ROUNDS = 5, POINTS = [15, 12, 10, 8, 6, 4, 2, 1], ORD = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
+const prize = (place, riders) => 20 * Math.max(0, riders - place) + ([100, 60, 30][place - 1] || 10);   // the more people you beat, the more it pays
 const LETTERS = 'BCDFGHJKLMNPQRSTVWXZ', newCode = () => Array.from({ length: 5 }, () => LETTERS[(Math.random() * LETTERS.length) | 0]).join('');
 const PEER_OPTS = {};                                       // empty = PeerJS's own public server and defaults
+const myId = (() => { const make = () => newCode() + newCode(); try { return sessionStorage.fallline || (sessionStorage.fallline = make()); } catch { return make(); } })();   // lets you drop out and come back to your points
 
-// A link has send(object) and close(), and calls back: open(), data(object), gone(), fail(message)
-async function peerLink(code, host, cb) {
+// Opens the connection. Calls back: ready() host is listening, open(c), data(c, object), part(c), fail(message)
+async function wire(code, host, cb) {
   for (const url of ['https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js', 'https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js']) {
     if (window.Peer) break;
     await new Promise(done => { const s = document.createElement('script'); s.src = url; s.onload = s.onerror = done; document.head.append(s); });
   }
   if (!window.Peer) throw new Error('The connection library could not be downloaded. Check your internet connection.');
-  const id = `fall-line-${GEN}-${code}`, peer = new window.Peer(host ? id : id + '-' + newCode() + newCode(), PEER_OPTS); let conn = null, done = false;
-  const hook = c => { conn = c; c.on('open', () => cb.open()); c.on('data', d => cb.data(d)); c.on('close', () => { if (!done) cb.gone(); }); };
-  peer.on('open', () => { if (!host) hook(peer.connect(id, { reliable: true, serialization: 'json' })); });
-  peer.on('connection', c => {
-    if (conn && conn.open) { c.on('open', () => { c.send({ full: 1 }); setTimeout(() => c.close(), 400); }); return; }
-    hook(c);
-  });
+  const id = `fall-line-room${NET}-${code}`, peer = new window.Peer(host ? id : id + '-' + newCode() + newCode(), PEER_OPTS); let done = false, up = false, joined = false;
+  const hook = c => { c.on('open', () => { joined = true; cb.open(c); }); c.on('data', d => cb.data(c, d)); c.on('close', () => { if (!done) cb.part(c); }); };
+  peer.on('open', () => { if (up) return; up = true; if (host) cb.ready(); else hook(peer.connect(id, { reliable: true, serialization: 'json' })); });
+  peer.on('connection', c => { if (host) hook(c); else c.close(); });
+  peer.on('disconnected', () => { if (!done && up) setTimeout(() => { if (!done && !peer.destroyed && peer.disconnected) peer.reconnect(); }, 2500); });   // only matters for people who have not joined yet
   peer.on('error', e => {
-    if (done || (conn && conn.open)) return;
-    cb.fail(e.type === 'peer-unavailable' ? 'Nobody is waiting with that code. Check it, and make sure your friend still has the race open.'
-      : e.type === 'unavailable-id' ? 'That code is taken. Press Start a race again.' : 'Could not reach the server that introduces players. Try again in a minute.');
+    if (done || joined || (host && up)) return;
+    cb.fail(e.type === 'peer-unavailable' ? 'No room has that code. Check it, and make sure both of you have refreshed the page.'
+      : e.type === 'unavailable-id' ? 'That code is taken. Press Open a room again.' : 'Could not reach the server that introduces players. Try again in a minute.');
   });
-  return { send(o) { if (conn && conn.open && !(conn.dataChannel && conn.dataChannel.bufferedAmount > 40000)) conn.send(o); }, close() { done = true; try { if (conn) conn.close(); } catch { /* already closed */ } peer.destroy(); } };
-}
-async function roomLink(code, host, cb) {
-  const room = await Promise.race([window.claude.use('room'), new Promise(r => setTimeout(() => r(null), 12000))]);
-  if (!room) throw new Error('Live races are not available in this view. Use the downloaded game file instead.');
-  const r = await room.join('fl' + GEN + '-' + code.toLowerCase()); let other = null, done = false, last = null;
-  const off = r.onPeers(({ peers, left }) => {
-    const me = peers.find(p => p.sameTab); if (!me) return;
-    if (!other) {                                           // the first opposite number is the opponent; later arrivals are told it is full
-      const p = peers.find(q => !q.sameTab && q.kind === 'viewer' && q.presence.s && !!q.presence.s.h !== host); if (!p) return;
-      if (!host && p.presence.op && p.presence.op !== me.peer) { cb.data({ full: 1 }); return; }
-      other = p.peer; if (host) r.presence({ op: other }); cb.open();
-    }
-    if (left.some(p => p.peer === other)) { if (!done) cb.gone(); return; }
-    const p = peers.find(q => q.peer === other); if (p && p.presence.s && p.presence.s !== last) { last = p.presence.s; cb.data(last); }
-  }, () => { if (!done) cb.fail('The live connection stopped. Reload the page and try again.'); });
-  return { send(o) { r.presence({ s: o }).catch(() => {}); }, close() { done = true; off(); r.leave().catch(() => {}); } };
+  return { send(c, o, loose) { if (c && c.open && !(loose && c.dataChannel && c.dataChannel.bufferedAmount > 40000)) try { c.send(o); } catch { /* closing */ } }, close() { done = true; peer.destroy(); } };
 }
 
-// The other rider: a recoloured copy of the rig in two poses, moved by what they last told us
-const rival = {
-  on: false, s: 0, x: 0, y: 0, v: [0, 0, 0], poses: null,
-  build(board, name) {
-    if (!this.poses) {
-      const snap = () => {
-        const g = rig.root.clone(true), from = [new THREE.Color('#ff4a3d'), new THREE.Color('#ffd23f')], to = [new THREE.Color('#2b7cff'), new THREE.Color('#f7f9ff')];
-        g.traverse(o => {
-          o.visible = true; if (!o.isMesh) return; if (o.geometry === rig.deck.geometry) { g.deck = o; return; }
-          o.geometry = o.geometry.clone(); const c = o.geometry.attributes.color;
-          for (let i = 0; i < c.count; i++) from.forEach((f, k) => { if (Math.abs(c.getX(i) - f.r) + Math.abs(c.getY(i) - f.g) + Math.abs(c.getZ(i) - f.b) < 0.03) c.setXYZ(i, to[k].r, to[k].g, to[k].b); });
-        });
-        g.visible = false; scene.add(g); return g;
-      };
-      const ride = snap(); P.state = 'air'; P.grab = GRABS.indy; for (let i = 0; i < 40; i++) poseRider(0.03); const grab = snap();
-      P.state = 'ground'; P.grab = null; for (let i = 0; i < 40; i++) poseRider(0.03);
-      this.poses = [ride, grab];
-      const cv = this.cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; this.tex = new THREE.CanvasTexture(cv); this.tex.colorSpace = THREE.SRGBColorSpace;
-      this.name = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex, transparent: true, depthTest: false })); this.name.scale.set(3.4, 0.85, 1); this.name.renderOrder = 7; scene.add(this.name);
-    }
-    for (const g of this.poses) g.deck.geometry = rig.decks[board] || (rig.decks[board] = rig.deckGeo(BOARDS[board] || BOARDS[0]));
-    const c = this.cv.getContext('2d'); c.clearRect(0, 0, 256, 64); c.font = '700 36px "DIN Alternate", Bahnschrift, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 7; c.strokeStyle = 'rgba(27,31,59,.8)'; c.fillStyle = '#ffffff'; c.strokeText(name, 128, 34); c.fillText(name, 128, 34); this.tex.needsUpdate = true;
-    this.on = true; this.s = START; this.x = courseX(START); this.y = meshHeight(this.x, START); this.v = [0, 0, 0]; this.h = this.spin = this.flip = 0;
-  },
-  hide() { this.on = false; if (this.poses) { for (const g of this.poses) g.visible = false; this.name.visible = false; } },
-  draw(dt) {
-    if (!this.on || !duel.them) return;
-    const q = duel.them.p, f = duel.them.f, air = f & 1, down = f & 24, age = Math.min(0.4, (performance.now() - duel.heard) / 1000 + duel.rtt / 2000), live = duel.them.rn === duel.round && duel.them.ph === 'run' && duel.hold <= 0;
-    // guess where they are now from where they were and how fast, then slide toward that instead of jumping
-    const k = live ? age : 0, gx = q[0] + q[6] * k, gs = q[2] + q[7] * k; let gy = q[1] + q[8] * k - (air ? CFG.gravity * k * k / 2 : 0);
-    if (live) { this.x += q[6] * dt; this.s += q[7] * dt; this.y += q[8] * dt; }
-    const m = Math.hypot(gx - this.x, gs - this.s) > 14 ? 1 : 1 - Math.exp(-9 * dt);
-    if (duel.them.rn !== duel.round || duel.hold > 0) { this.x = this.x0; this.s = START; this.y = meshHeight(this.x, START); this.h = courseYaw(START); this.spin = this.flip = 0; }
-    else { this.x = lerp(this.x, gx, m); this.s = lerp(this.s, gs, m); } if (!air && !down) gy = Math.max(gy, meshHeight(this.x, this.s));
-    if (live) { this.y = lerp(this.y, gy, Math.min(1, m * 1.5)); this.h += wrapPi(q[3] - this.h) * (1 - Math.exp(-10 * dt)); const kr = 1 - Math.exp(-14 * dt); this.spin += (q[4] - this.spin) * kr; this.flip += (q[5] - this.flip) * kr; }
-    const pose = f & 34 ? 1 : 0, g = this.poses[pose], show = duel.them.ph !== 'dead' || age < 0.3; this.poses[1 - pose].visible = false; g.visible = this.name.visible = show && Math.abs(this.s - P.s) < 420;
-    const e = 1.5, ax = (height(this.x + e, this.s) - height(this.x - e, this.s)) / (2 * e), as = (height(this.x, this.s + e) - height(this.x, this.s - e)) / (2 * e);
-    by.set(-ax, 1, as).normalize(); bz.set(-Math.sin(this.h), 0, Math.cos(this.h)); bz.addScaledVector(by, -bz.dot(by)).normalize(); bx.crossVectors(by, bz);
-    g.position.set(this.x, this.y - (down ? 0.5 : 0), -this.s); g.quaternion.setFromRotationMatrix(M4.makeBasis(bx, by, bz));
-    g.children[0].children[0].quaternion.setFromAxisAngle(AX, -this.flip).multiply(qB.setFromAxisAngle(UP, -this.spin)); this.name.position.set(this.x, this.y + 3.4, -this.s);
-    this.name.material.opacity = sat((Math.hypot(this.s - P.s, this.x - P.x) - 1.5) / 3);
-    if (live && !air && Math.abs(this.s - P.s) < 90) for (let i = 0, n = Math.random() < dt * 45 ? 1 : 0; i < n; i++) powder.emit(this.x + rnd(-0.2, 0.2), this.y + 0.1, -this.s + 0.8, q[6] * 0.35, q[8] * 0.35 + rnd(0.5, 2), -q[7] * 0.35, rnd(0.3, 0.7), rnd(0.12, 0.34), 1, 1, 1, 0.6, 6, 1.5);
-    if (live && f & 4) for (let i = 0; i < 2; i++) sparks.emit(this.x, this.y + 0.2, -this.s + 1, q[6] * 0.5, rnd(0, 2), -q[7] * 0.5, 0.3, rnd(0.16, 0.36), 1, rnd(0.35, 0.75), 0.05, 0.9, 2, 0.8);
-  },
-};
+// Five mountains that get harder as the cup goes on
+function newCup(kind) {
+  const pool = (a, b) => Array.from({ length: b - a }, (_, i) => a + i), pickN = (l, n) => { const o = []; while (o.length < n) o.push(l.splice((Math.random() * l.length) | 0, 1)[0]); return o.sort((x, y) => x - y); };
+  const ids = kind === 'easy' ? pickN(pool(0, 9), ROUNDS) : kind === 'hard' ? pickN(pool(10, MAPS.length), ROUNDS) : [0, 4, 8, 12, 16].map(a => a + ((Math.random() * 4) | 0));
+  return ids.map(a => ({ k: 'map', a }));
+}
+const pickName = pk => pk.k === 'map' ? MAPS[pk.a].name : pk.k === 'custom' ? pk.a.n : 'Endless';
 
-const duel = {
-  link: null, host: false, code: '', live: false, racing: false, round: 0, wins: [0, 0], result: null, hold: 0, endT: 0,
-  me: null, them: null, heard: 0, rtt: 80, seen: 0, evId: 0, bumpCd: 0, timer: 0, limit: 0, note: '',
-  pick: { k: 'map', a: 0 },
-  blank() { return { v: GEN, h: this.host, n: cleanName(save.name) || (this.host ? 'Player 1' : 'Player 2'), b: save.board, rd: 0, go: 0, sd: 0, pk: this.host ? this.pick : null, ph: 'lobby', rn: 0, c: 0, t: 0, d: 0, p: [0, 0, 0, 0, 0, 0, 0, 0, 0], f: 0, ev: [], ts: 0, ec: 0, eh: 0, rr: 0, rw: 0 }; },
+// ---- anything that arrives was written by someone else's computer, so every field is checked ----
+const num = (v, lo, hi) => Number.isFinite(v) ? clamp(v, lo, hi) : 0, int = (v, lo, hi) => Math.round(num(v, lo, hi));
+const PH = ['run', 'dead', 'done'], LIM = [1e6, 1e7, 1e7, 1e3, 1e4, 1e4, 99, 99, 99, 9];
+const packState = s => [s.rn, PH.indexOf(s.ph), s.t, s.d, s.c, s.f, s.g, ...s.p];
+const readState = a => !Array.isArray(a) ? null : { rn: num(a[0], 0, 1e9), ph: PH[int(a[1], 0, 2)], t: num(a[2], 0, 1e5), d: num(a[3], -100, 1e6), c: num(a[4], 0, 1e5), f: int(a[5], 0, 127), g: num(a[6], -50, 500), p: LIM.map((m, i) => num(a[7 + i], -m, m)) };
+const readPick = p => p && p.k === 'custom' ? { k: 'custom', a: readRecipe(p.a || {}) } : p && p.k === 'endless' ? { k: 'endless', a: 0 } : { k: 'map', a: int(p && p.a, 0, MAPS.length - 1) };
+const readSeat = (q, slot) => ({ slot, n: cleanName(q.n) || `Rider ${slot + 1}`, b: int(q.b, 0, BOARDS.length - 1), lk: lookOf(q.lk) });
 
+const room = {
+  net: null, live: false, host: false, code: '', slot: 0, seats: Array(SEATS).fill(null), view: '',
+  phase: 'lobby', heat: 0, round: 0, cup: [], racers: [], fin: null,       // the host's word on where the cup is
+  racing: false, hold: 0, watch: null, mine: null, ranks: [],              // this computer's own ride
+  get count() { return this.seats.filter(Boolean).length; },
+  others() { return this.seats.filter(q => q && q.slot !== this.slot); },
+  name(i) { return this.seats[i] ? this.seats[i].n : 'A rider'; },
+  hostName() { return this.name(0); },
+  card() { return { n: cleanName(save.name), b: save.board, lk: pack(wearing()) }; },
+
+  // ---------------- coming and going ----------------
   async open(host, code) {
-    this.close(); this.host = host; this.code = code; this.wins = [0, 0]; this.round = this.seen = this.evId = 0; this.result = null; this.rtt = 80; this.them = null; this.me = this.blank();
-    dSay(host ? 'Setting up...' : 'Looking for your friend...'); const mine = this.token = {};
-    const cb = {
-      open: () => { if (this.token === mine) { this.heard = performance.now(); this.pump(); } },
-      data: o => { if (this.token === mine) this.hear(o); },
-      gone: () => { if (this.token === mine) this.lost(`${this.them ? this.them.n : 'Your friend'} left.`); },
-      fail: m => { if (this.token === mine) { this.close(); dSay(m, true); } },
-    };
+    this.close(); const now = performance.now();
+    Object.assign(this, { host, code, slot: 0, live: false, phase: 'lobby', heat: 0, round: 0, cup: host ? newCup('mixed') : [], racers: [], fin: null, finSeen: 0, heatOn: 0, tableOn: 0, seats: Array(SEATS).fill(null), back: new Map(), rtt: 90, heard: now, sentAt: 0, toldAt: 0, seed: 0, goAt: 0, nextAt: 0, drawn: '', view: '' });
+    this.mine = { rn: 0, ph: 'run', t: 0, d: 0, c: 0, f: 0, g: 99, p: LIM.map(() => 0) };
+    rSay(host ? 'Opening the room...' : 'Looking for the room...'); const token = this.token = {}, only = f => (...a) => { if (this.token === token) f(...a); };
+    this.limit = setTimeout(only(() => { if (!this.live) { this.close(); rSay('Could not connect. The code may be old, or one of your networks blocks direct connections. A phone hotspot often gets round that.', true); } }), 18000);
     try {
-      const link = await (hosted ? roomLink : peerLink)(code, host, cb);
-      if (this.token !== mine) { link.close(); return; }
-      this.link = link; this.timer = setInterval(() => this.pump(), 50); this.pump();
-      if (host) { show('dWait', true); $('dCode').textContent = code; dSay('Waiting for your friend to join...'); }
-      else this.limit = setTimeout(() => { if (this.token === mine && !this.live) { this.close(); dSay(hosted ? 'Nobody is waiting with that code.' : 'Could not connect. The code may be old, or one of your networks blocks direct connections. A phone hotspot often gets round that.', true); } }, 16000);
-    } catch (e) { if (this.token === mine) { this.close(); dSay(e.message || 'Could not connect.', true); } }
+      const net = await wire(code, host, {
+        ready: only(() => { this.seats[0] = { ...readSeat(this.card(), 0), id: myId, pts: 0, wins: 0, place: 0, gain: 0, st: null }; this.arrive(); }),
+        open: only(c => { if (!host) { this.hostConn = c; this.sendCard(); } }),
+        data: only((c, d) => { if (d && typeof d === 'object') host ? this.fromGuest(c, d) : this.fromHost(d); }),
+        part: only(c => host ? this.drop(c) : this.lost(this.live ? `${this.hostName()} closed the room.` : 'That room just closed.')),
+        fail: only(m => { this.close(); rSay(m, true); }),
+      });
+      if (this.token !== token) { net.close(); return; }
+      this.net = net; this.timer = setInterval(() => this.beat(), 45);
+    } catch (e) { if (this.token === token) { this.close(); rSay(e.message || 'Could not connect.', true); } }
   },
-  close() { this.token = null; clearInterval(this.timer); clearTimeout(this.limit); if (this.link) this.link.close(); this.link = null; this.live = this.racing = false; this.hold = 0; rival.hide(); show('dWait', false); show('leave', false); },
-  lost(why) { const was = this.live; this.close(); if (was) { toMenu('duel'); show('vs', false); } dSay(why, true); },
-  leave() { this.close(); show('vs', false); toMenu('duel'); dSay(''); },
+  arrive() { this.live = true; clearTimeout(this.limit); if (location.hash) history.replaceState(null, '', location.pathname + location.search);   // the invite has done its job
+    audio.init(); audio.fanfare(false); rSay(''); dress(pack(wearing()), SEAT_COLORS[this.slot]); this.lobby(); },
+  close() {
+    this.token = null; clearInterval(this.timer); clearTimeout(this.limit); if (this.net) this.net.close(); this.net = null; this.hostConn = null;
+    const was = this.live; this.live = this.racing = false; this.watch = null; this.hold = 0; this.view = ''; this.ranks = []; if (was) { hideFigures(); hideScreens(); dress(pack(wearing())); }
+  },
+  lost(why) { const was = this.live; this.close(); if (was) toMenu('rooms'); show('start', true); rSay(why, true); },
+  leave() { if (this.net) { if (this.host) for (const q of this.others()) this.net.send(q.conn, { k: 'bye' }); else this.net.send(this.hostConn, { k: 'bye' }); } const net = this.net; this.net = null; setTimeout(() => net && net.close(), 250); this.close(); toMenu('rooms'); show('start', true); rSay(''); },
+  sendCard() { if (this.host) { if (this.seats[0]) { Object.assign(this.seats[0], readSeat(this.card(), 0)); this.tell(); } } else if (this.net || this.hostConn) (this.net || { send: (c, o) => c.send(o) }).send(this.hostConn, { k: 'card', v: NET, g: GEN, id: myId, ...this.card() }); },
 
-  // ---- sending: the whole state, 20 times a second in a race, 5 in the lobby ----
-  tick: 0,
-  pump() {
-    if (!this.link) return; const now = performance.now(), m = this.me;
-    if (this.live && now - this.heard > 7000) return this.lost(`Lost the connection to ${this.them.n}.`);
-    if (++this.tick % (this.racing ? 1 : 4)) return;
-    m.ts = Math.round(now); m.eh = Math.round(now - this.heard); m.b = save.board; m.n = cleanName(save.name) || m.n;
-    if (this.racing) {
-      const r = v => Math.round(v * 100) / 100; m.rn = this.round; m.c = r(game.clock); if (m.ph === 'run') m.d = r(P.s - START);
-      m.p = [r(P.x), r(P.y + P.lift), r(P.s), r(P.heading), r(P.spin + P.stance * PI), r(P.flip), r(P.vx), r(P.vs), r(P.state === 'air' ? P.vy : P.slopeV)];
-      m.f = (P.state === 'air' ? 1 : 0) | (P.grab ? 2 : 0) | (P.boosting ? 4 : 0) | (P.state === 'bail' ? 8 : 0) | (P.state === 'caught' ? 16 : 0) | (P.sig ? 32 : 0);
+  // ---------------- host: seats and score ----------------
+  fromGuest(c, d) {
+    const now = performance.now(); let q = this.seats.find(s => s && s.conn === c);
+    if (d.k === 'card') {
+      if (d.v !== NET || d.g !== GEN) { this.net.send(c, { k: 'old' }); return setTimeout(() => c.close(), 500); }
+      const id = String(d.id || '').slice(0, 20);
+      if (!q) {
+        const twin = this.seats.find(s => s && s.conn && s.id === id); if (twin) { const old = twin.conn; this.drop(old, true); old.close(); }   // the same tab, reconnecting
+        const slot = this.seats.indexOf(null); if (slot < 0) { this.net.send(c, { k: 'full' }); return setTimeout(() => c.close(), 500); }
+        const b = this.round ? this.back.get(id) : null; q = this.seats[slot] = { slot, id, conn: c, pts: b ? b.pts : 0, wins: b ? b.wins : 0, place: 0, gain: 0, st: null, rtt: 90 }; if (this.view === 'lobby') audio.tick();
+      }
+      q.heard = now; Object.assign(q, readSeat(d, q.slot)); return this.tell();
     }
-    this.link.send(JSON.parse(JSON.stringify(m)));
-    if (this.host && this.live && !this.racing && m.rd === this.round + 1 && this.them.rd === this.round + 1) {
-      m.go = this.round + 1; m.sd = newSeed(); this.link.send(JSON.parse(JSON.stringify(m))); this.start(this.rtt / 2000);
+    if (!q) return; q.heard = now;
+    if (d.k === 's') { q.st = readState(d.a) || q.st; q.at = now; q.ec = num(d.ts, 0, 1e12); this.echo(d, q); this.beat(); }
+    else if (d.k === 'hit') this.deliver(int(d.to, 0, SEATS - 1), q.slot, num(d.m, 0, 30), d.h);
+    else if (d.k === 'bye') this.drop(c);
+  },
+  echo(d, q) { const now = performance.now(), ec = num(d.ec, 0, 1e12), r = now - ec - num(d.eh, 0, 1e5); if (ec > 0 && r > 0 && r < 2500) q.rtt = lerp(q.rtt, r, 0.15); },
+  drop(c, quiet) {
+    const q = this.seats.find(s => s && s.conn === c); if (!q) return; this.seats[q.slot] = null; if (this.round) this.back.set(q.id, { pts: q.pts, wins: q.wins }); figs[q.slot] && figs[q.slot].hide();
+    if (this.racing && !quiet) hud.toast(`${q.n} left`, 'small'); this.tell();
+  },
+  tell() {                                                  // the whole state of the room, to everyone
+    if (!this.host || !this.live) return; const now = this.toldAt = performance.now();
+    const o = { k: 'room', phase: this.phase, heat: this.heat, round: this.round, cup: this.cup, racers: this.racers, seed: this.seed, go: Math.round(this.goAt - now), next: Math.round(this.nextAt - now), fin: this.fin, seats: this.seats.map(q => q && { n: q.n, b: q.b, lk: q.lk, pts: q.pts, wins: q.wins, place: q.place, gain: q.gain }) };
+    for (const q of this.others()) if (this.net) this.net.send(q.conn, { ...o, me: q.slot }); this.sync();
+  },
+  begin() {                                                 // the host pressed Start
+    if (!this.host || this.phase !== 'lobby' || this.count < 2) return; for (const q of this.seats) if (q) Object.assign(q, { pts: 0, wins: 0, place: 0, gain: 0 }); this.back.clear(); this.fin = null; this.alone = false; this.round = 0; this.nextRound();
+  },
+  nextRound() {
+    const now = performance.now(); this.round++; this.heat = Math.max(this.heat + 1, 1); this.racers = this.seats.filter(Boolean).map(q => q.slot); this.seed = newSeed(); this.goAt = now + 4800; this.phase = 'race'; this.firstAt = this.overAt = 0;
+    for (const q of this.seats) if (q) { q.moved = this.goAt; q.lastC = -1; q.gain = 0; } this.tell();
+  },
+  // Where every rider in this heat stands, best first
+  order() {
+    const now = performance.now(), end = !course.len, list = this.racers.map(i => this.seats[i]).filter(Boolean).map(q => {
+      const s = q.slot === this.slot ? this.mine : q.st, on = s && s.rn === this.heat; return { q, ph: on ? s.ph : 'run', d: on ? s.d : 0, t: on ? s.t : 0, c: on ? s.c : 0 };
+    });
+    const rank = r => r.ph === 'done' ? 2 : end && r.ph === 'run' ? 1 : 0;
+    return list.sort((a, b) => rank(b) - rank(a) || (a.ph === 'done' && b.ph === 'done' ? a.t - b.t : end && a.ph === 'dead' && b.ph === 'dead' ? b.t - a.t : b.d - a.d) || a.q.slot - b.q.slot);
+  },
+  referee(now) {
+    if (this.phase === 'table') { if (now > this.nextAt) this.round >= ROUNDS ? this.crown() : this.count < 2 ? this.stopCup() : this.nextRound(); return; }
+    if (this.phase !== 'race' || now < this.goAt + 500) return;
+    const o = this.order(); let running = 0;
+    for (const r of o) {                                    // a rider whose clock has stopped (closed laptop, other tab) is out
+      if (r.ph === 'run') { if (r.c !== r.q.lastC) { r.q.lastC = r.c; r.q.moved = now; } if (now - r.q.moved < 9000) running++; }
+      else if (r.ph === 'done' && !this.firstAt) this.firstAt = now;
+    }
+    const over = !running || (this.firstAt && now - this.firstAt > 35000) || (!course.len && running < 2 && o.length > 1) || now - this.goAt > 420000;
+    if (!over) return; if (!this.overAt) this.overAt = now; if (now - this.overAt < 1400) return;   // a moment for the last positions to arrive
+    this.order().forEach((r, i) => { r.q.place = i + 1; r.q.gain = POINTS[i] || 0; r.q.pts += r.q.gain; if (!i) r.q.wins++; });
+    this.phase = 'table'; this.nextAt = now + (this.round >= ROUNDS ? 7000 : 9000); this.tell();
+  },
+  standings() { return this.seats.filter(Boolean).sort((a, b) => b.pts - a.pts || b.wins - a.wins || (a.place || 9) - (b.place || 9) || a.slot - b.slot); },
+  stopCup() { this.phase = 'lobby'; this.round = 0; this.alone = true; this.tell(); },
+  crown() { this.fin = { id: newSeed() + 1, rows: this.standings().map(q => ({ slot: q.slot, n: q.n, b: q.b, lk: q.lk, pts: q.pts })) }; this.phase = 'lobby'; this.round = 0; this.tell(); },
+
+  // ---------------- guest: following the host ----------------
+  fromHost(d) {
+    const now = this.heard = performance.now();
+    if (d.k === 'full') { this.close(); return rSay('That room is full. It holds eight riders.', true); }
+    if (d.k === 'old') { this.close(); return rSay('You have different versions of the game. Refresh the page, both of you, and try again.', true); }
+    if (d.k === 'bye') return this.lost(`${this.hostName()} closed the room.`);
+    if (d.k === 's' && this.live) {
+      this.hostTs = num(d.ts, 0, 1e12); this.echo(d, this);
+      for (const e of Array.isArray(d.l) ? d.l.slice(0, SEATS) : []) { if (!Array.isArray(e)) continue; const q = this.seats[int(e[0], 0, SEATS - 1)], st = readState(e[2]); if (q && st && q.slot !== this.slot) { q.st = st; q.at = now; q.lag = num(e[1], 0, 2000) + this.rtt / 2; } }
+    } else if (d.k === 'hit' && this.live) this.hit(int(d.by, 0, SEATS - 1), num(d.m, 0, 30), d.h);
+    else if (d.k === 'room') {
+      const seats = Array.isArray(d.seats) ? d.seats : []; this.slot = int(d.me, 0, SEATS - 1);
+      for (let i = 0; i < SEATS; i++) { const q = seats[i]; if (!q || typeof q !== 'object') { if (this.seats[i] && figs[i]) figs[i].hide(); this.seats[i] = null; } else this.seats[i] = { ...(this.seats[i] || { st: null }), ...readSeat(q, i), pts: int(q.pts, 0, 1e4), wins: int(q.wins, 0, 99), place: int(q.place, 0, SEATS), gain: int(q.gain, 0, 99) }; }
+      this.phase = ['lobby', 'race', 'table'].includes(d.phase) ? d.phase : 'lobby'; this.heat = num(d.heat, 0, 1e9); this.round = int(d.round, 0, ROUNDS); this.cup = (Array.isArray(d.cup) ? d.cup : []).slice(0, ROUNDS).map(readPick); this.seed = int(d.seed, 0, 2e9);
+      this.racers = (Array.isArray(d.racers) ? d.racers : []).slice(0, SEATS).map(i => int(i, 0, SEATS - 1)); this.goAt = now + num(d.go, -1e7, 6e4) - this.rtt / 2; this.nextAt = now + num(d.next, -1e7, 6e4);
+      this.fin = d.fin && Array.isArray(d.fin.rows) ? { id: num(d.fin.id, 0, 3e9), rows: d.fin.rows.slice(0, SEATS).map(r => ({ ...readSeat(r || {}, int(r && r.slot, 0, SEATS - 1)), pts: int(r && r.pts, 0, 1e4) })) } : null;
+      if (!this.live) { this.finSeen = this.fin ? this.fin.id : 0; this.arrive(); } this.sync();
     }
   },
-  // ---- receiving: checked field by field, because it comes from someone else's computer ----
-  read(o) {
-    const n = (v, lo, hi) => Number.isFinite(v) ? clamp(v, lo, hi) : 0, L = [1e6, 1e7, 1e7, 1e3, 1e4, 1e4, 99, 99, 99], pk = o.pk && typeof o.pk === 'object' ? o.pk : null;
-    return { n: cleanName(o.n) || 'Your friend', b: Math.round(n(o.b, 0, BOARDS.length - 1)), rd: n(o.rd, 0, 1e6), go: n(o.go, 0, 1e6), sd: Math.round(n(o.sd, 0, 2e9)), ph: ['lobby', 'run', 'dead', 'done'].includes(o.ph) ? o.ph : 'lobby', rn: n(o.rn, 0, 1e6), c: n(o.c, 0, 1e5), t: n(o.t, 0, 1e5), d: n(o.d, 0, 1e6),
-      p: L.map((m, i) => n(Array.isArray(o.p) ? o.p[i] : 0, -m, m)), f: n(o.f, 0, 63) | 0, ts: n(o.ts, 0, 1e12), ec: n(o.ec, 0, 1e12), eh: n(o.eh, 0, 1e5), rr: n(o.rr, 0, 1e6), rw: Math.round(n(o.rw, -1, 1)),
-      ev: (Array.isArray(o.ev) ? o.ev : []).slice(-8).filter(e => Array.isArray(e)).map(e => [n(e[0], 0, 1e9), n(e[1], 0, 1e6), n(e[2], 0, 30)]),
-      pk: !pk ? null : pk.k === 'map' ? { k: 'map', a: Math.round(n(pk.a, 0, MAPS.length - 1)) } : pk.k === 'custom' ? { k: 'custom', a: readRecipe(pk.a || {}) } : { k: 'endless', a: 0 } };
-  },
-  hear(o) {
-    if (!o || typeof o !== 'object') return;
-    if (o.full) { this.close(); return dSay('That race already has two players.', true); }
-    if (o.v !== GEN) { this.close(); return dSay('Your friend has a different version of the game. You both need the same one.', true); }
-    const t = this.them = this.read(o), now = performance.now(); this.heard = now; this.me.ec = t.ts;
-    if (t.ec > 0) { const r = now - t.ec - t.eh; if (r > 0 && r < 2000) this.rtt = lerp(this.rtt, r, 0.15); }
-    if (!this.live) { this.live = true; clearTimeout(this.limit); audio.init(); audio.fanfare(false); this.lobby(); }
-    if (!this.host && t.go === this.round + 1 && !this.racing) this.start(0);
-    if (this.racing && t.rn === this.round) for (const [id, rn, amt] of t.ev) if (id > this.seen) { this.seen = id; if (rn === this.round && P.state !== 'caught' && !game.won) this.hit(amt); }
-    if (!this.racing && !$('vs').classList.contains('hidden')) this.draw();
+  // Turns "where the cup is" into what this computer shows
+  sync() {
+    if (this.phase === 'race' && this.heatOn !== this.heat) { this.heatOn = this.heat; if (this.racers.includes(this.slot) && this.goAt - performance.now() > 400) return this.ride(); }
+    if (this.phase !== 'race' && this.racing) this.halt();
+    if (this.fin && this.fin.id !== this.finSeen) { this.finSeen = this.fin.id; return this.podium(true); }
+    if (this.phase === 'table' && this.tableOn !== this.heat) { this.tableOn = this.heat; return this.table(); }
+    if (this.phase === 'lobby' && this.view === 'table') return this.lobby();
+    if (this.view === 'lobby') this.drawLobby(); else if (this.view === 'table') this.drawTable();
   },
 
-  // ---- one round ----
-  start(wait) {
-    this.goAt = performance.now() + (3.2 + wait) * 1000;    // fixed before the mountain is built, so a slow computer does not start late
-    const src = this.host ? this.me : this.them, pk = this.host ? this.pick : this.them.pk || { k: 'map', a: 0 };
-    this.round++; this.racing = true; this.result = null; this.endT = 0; this.bumpCd = 0; this.me.ph = 'run'; this.me.t = this.me.d = 0; this.me.ev = [];
-    show('vs', false); go('duel', pk.k === 'endless' ? { k: 'endless', a: src.sd } : pk, {}); this.hold = 3.2; this.last = 4;
-    rival.build(this.them.b, this.them.n); $('goals').classList.remove('on'); hud.goalT = 0;
-    P.x += this.host ? -1.7 : 1.7; P.y = meshHeight(P.x, P.s); rival.x = rival.x0 = courseX(START) + (this.host ? 1.7 : -1.7); rival.y = meshHeight(rival.x, START); cam.snap();   // side by side at the gate
+  // ---------------- the heartbeat: 22 times a second in a race, 4 in the lobby ----------------
+  beat() {
+    if (!this.net || this.busy) return; const now = performance.now(); this.busy = true;   // incoming messages also call this, so a host in a hidden tab keeps the race going
+    try {
+      if (this.host) { for (const q of this.others()) if (now - q.heard > 12000) { const c = q.conn; this.drop(c); c.close(); } if (this.live) { this.referee(now); if (now - this.toldAt > 1000) this.tell(); } }
+      else if (this.live && now - this.heard > 12000) return this.lost('Lost the connection to the room.');
+      if (this.view === 'table') { const s = Math.max(0, Math.ceil((this.nextAt - now) / 1000)); if (s !== this.lastS) { this.lastS = s; this.drawTable(); } }
+      if (!this.live || now - this.sentAt < (this.racing ? (this.count > 5 ? 60 : 40) : 250)) return; this.sentAt = now;
+      if (this.racing && this.watch === null) this.measure();
+      const a = packState(this.mine), ts = Math.round(now);
+      if (!this.host) return this.net.send(this.hostConn, { k: 's', a, ts, ec: this.hostTs || 0, eh: Math.round(now - this.heard) }, true);
+      const all = [[0, 0, a]]; for (const q of this.others()) if (q.st) all.push([q.slot, Math.round(now - q.at + q.rtt / 2), packState(q.st)]);
+      for (const q of this.others()) this.net.send(q.conn, { k: 's', l: all.filter(e => e[0] !== q.slot), ts, ec: q.ec || 0, eh: Math.round(now - q.heard) }, true);
+    } finally { this.busy = false; }
   },
-  count() {                                                 // 3, 2, 1
+  measure() {
+    const r = v => Math.round(v * 100) / 100, m = this.mine; m.c = r(game.clock); if (m.ph === 'run') m.d = r(P.s - START); m.g = r(aval.gap);
+    m.p = [r(P.x), r(P.y + P.lift), r(P.s), r(P.heading), r(P.spin + P.stance * PI), r(P.flip), r(P.vx), r(P.vs), r(P.state === 'air' ? P.vy : P.slopeV), r(P.lean)];
+    m.f = (P.state === 'air' ? 1 : 0) | (P.grab ? 2 : 0) | (P.boosting ? 4 : 0) | (P.state === 'bail' ? 8 : 0) | (P.state === 'caught' ? 16 : 0) | (P.sig ? 32 : 0) | (P.state === 'ground' && inp.y > 0 ? 64 : 0);
+  },
+
+  // ---------------- one mountain ----------------
+  ride() {
+    const pk = this.cup[this.round - 1] || { k: 'map', a: 0 }; this.racing = true; this.hold = 4; this.watch = null; this.view = 'race'; this.bumpCd = 1.5; this.last = 4; this.rankT = 0; this.ranks = []; this.told = false;
+    Object.assign(this.mine, { rn: this.heat, ph: 'run', t: 0, d: 0, c: 0, f: 0, g: 99 }); hideScreens(); go('cup', pk.k === 'endless' ? { k: 'endless', a: this.seed } : pk);
+    $('goals').classList.remove('on'); hud.goalT = 0; $('watching').textContent = ''; dress(pack(wearing()), SEAT_COLORS[this.slot]);
+    this.racers.forEach((i, k) => { const x = courseX(START) + (k - (this.racers.length - 1) / 2) * 1.9; if (i === this.slot) { P.x = x; P.y = meshHeight(x, START); } else if (this.seats[i]) { const q = this.seats[i], g = fig(i); q.st = null; q.x0 = x; g.wear(q.lk, q.b, q.n, i); g.h = courseYaw(START); g.spin = g.flip = g.lean = 0; g.y = meshHeight(x, START); g.set(x, g.y, START, g.h); g.show(true); } });
+    cam.snap(); this.measure(); this.mine.d = 0; hud.toast(`Mountain ${this.round} of ${ROUNDS}: ${pickName(pk)}`, 'gold'); this.rank(9);
+  },
+  countIn() {                                               // 3, 2, 1
     this.hold = (this.goAt - performance.now()) / 1000; const n = Math.ceil(this.hold); if (n !== this.last && n <= 3) { this.last = n; hud.count(n > 0 ? String(n) : 'Go!'); if (audio.ctx) audio.note(n > 0 ? 523 : 1046, 0, n > 0 ? 0.18 : 0.5, 0.2, 'triangle', 0, true); }
   },
-  attack(mult, perfect, sig) {                              // a clean landing shoves the other avalanche forward
-    const amt = Math.min(24, Math.round(3 + 2.2 * Math.min(mult, 6) + (perfect ? 3 : 0) + (sig ? 6 : 0)));
-    this.me.ev = [...this.me.ev, [++this.evId, this.round, amt]].slice(-8); hud.toast(`Sent ${this.them.n} ${amt} m of avalanche`, 'small');
+  out(ph) { if (this.mine.ph !== 'run') return; this.mine.ph = ph; this.mine.t = game.clock; this.mine.d = ph === 'done' ? course.len : P.s - START; const n = this.order().findIndex(r => r.q.slot === this.slot) + 1; if (ph === 'done') hud.toast(`${ORD[n]} across the line`, 'gold'); },
+  // A clean landing sends some avalanche to the rider just ahead of you, or just behind if you are leading
+  attack(mult, perfect, sig) {
+    const live = this.order().filter(r => r.ph === 'run' && r.q.slot !== this.slot), me = P.s - START; if (!live.length || this.mine.ph !== 'run') return;
+    const ahead = live.filter(r => r.d >= me).pop(), to = (ahead || live[0]).q, amt = Math.min(24, Math.round(3 + 2.2 * Math.min(mult, 6) + (perfect ? 3 : 0) + (sig ? 6 : 0)));
+    if (this.host) this.deliver(to.slot, 0, amt, this.heat); else this.net.send(this.hostConn, { k: 'hit', to: to.slot, m: amt, h: this.heat }); hud.toast(`Sent ${to.n} ${amt} m of avalanche`, 'small');
   },
-  hit(amt) { const push = Math.max(0, Math.min(amt, aval.gap - 14)); aval.s += push; aval.gap -= push; hud.toast(`${this.them.n} pushed the avalanche ${Math.round(amt)} m closer`, 'warn'); cam.shake(0.35); audio.roll(); },
+  deliver(to, by, m, h) { if (h !== this.heat || to === by) return; if (to === 0) this.hit(by, m, h); else if (this.seats[to] && this.net) this.net.send(this.seats[to].conn, { k: 'hit', by, m, h }); },
+  hit(by, amt, h) { if (h !== this.heat || !this.racing || this.mine.ph !== 'run' || P.state === 'caught' || this.watch !== null) return; const push = Math.max(0, Math.min(amt, aval.gap - 14)); aval.s += push; aval.gap -= push; hud.toast(`${this.name(by)} pushed the avalanche ${Math.round(amt)} m closer`, 'warn'); cam.shake(0.35); audio.roll(); },
   shove(dt) {                                               // riders are solid: whoever is boosting wins the contact
-    if ((this.bumpCd -= dt) > 0 || !rival.on || this.them.ph !== 'run' || P.invuln > 0 || !(P.state === 'ground' || P.state === 'air')) return;
-    const dx = P.x - rival.x, ds = P.s - rival.s; if (Math.abs(ds) > 1.9 || Math.abs(dx) > 1.25 || Math.abs(P.y - rival.y) > 1.7) return;
-    const them = this.them.f & 4, hard = them && !P.boosting ? 11 : P.boosting && !them ? 2.5 : 6; this.bumpCd = 0.7;
-    P.vx += (dx >= 0 ? 1 : -1) * hard; P.steer += (dx >= 0 ? 1 : -1) * 0.5; cam.shake(hard / 16); audio.thud(hard / 22); fx.burst(18, 4);
+    if ((this.bumpCd -= dt) > 0 || P.invuln > 0 || !(P.state === 'ground' || P.state === 'air')) return;
+    for (const q of this.others()) {
+      const g = figs[q.slot], s = q.st; if (!g || !g.root.visible || !s || s.rn !== this.heat || s.ph !== 'run') continue;
+      const dx = P.x - g.x, ds = P.s - g.s; if (Math.abs(ds) > 1.9 || Math.abs(dx) > 1.25 || Math.abs(P.y - g.y) > 1.7) continue;
+      const them = s.f & 4, hard = them && !P.boosting ? 11 : P.boosting && !them ? 2.5 : 6; this.bumpCd = 0.7;
+      P.vx += (dx >= 0 ? 1 : -1) * hard; P.steer += (dx >= 0 ? 1 : -1) * 0.5; cam.shake(hard / 16); audio.thud(hard / 22); fx.burst(18, 4); return;
+    }
   },
-  // Who won? Both computers work this out from the same two sets of numbers.
-  judge(raw) {
-    const a = this.me, b = this.them; if (!this.racing) return;
-    if (this.result) { if ((this.endT += raw) > (P.state === 'caught' || game.won ? 1.9 : 2.4)) this.over(); return; }
-    if (this.hold > 0 || b.rn !== this.round) return;
-    const now = a.ph === 'run' ? P.s - START : a.d, pct = d => course.len ? Math.floor(sat(d / course.len) * 100) + '%' : fmt(d) + ' m'; let w = null, why = '';
-    if (a.ph === 'done' && b.ph === 'done') { w = Math.abs(a.t - b.t) < 0.005 ? 0 : a.t < b.t ? 1 : -1; why = `${Math.abs(a.t - b.t).toFixed(2)} s apart at the line`; }
-    else if (a.ph === 'done' && (b.ph === 'dead' || b.c > a.t + 0.15)) { w = 1; why = b.ph === 'dead' ? `${b.n} was buried at ${pct(b.d)}` : `You reached the bottom in ${clock(a.t)}`; }
-    else if (b.ph === 'done' && (a.ph === 'dead' || game.clock > b.t + 0.15)) { w = -1; why = a.ph === 'dead' ? `You were buried at ${pct(a.d)}` : `${b.n} reached the bottom in ${clock(b.t)}`; }
-    else if (a.ph === 'dead' && b.ph === 'dead') { w = Math.abs(a.d - b.d) < 0.5 ? 0 : a.d > b.d ? 1 : -1; why = 'You were both buried. Furthest down wins'; }
-    else if (a.ph === 'dead' && b.d > a.d + 1) { w = -1; why = `You were buried at ${pct(a.d)}`; }
-    else if (b.ph === 'dead' && now > b.d + 1) { w = 1; why = `${b.n} was buried at ${pct(b.d)}`; }
-    if (w === null && b.rr === this.round) { w = -b.rw; why = w > 0 ? `${b.n} could not catch you` : w < 0 ? `${b.n} got further` : 'Nothing between you'; }   // they saw the end first
-    if (w === null) return;
-    this.result = { w, why }; a.rr = this.round; a.rw = w; if (w > 0) this.wins[0]++; else if (w < 0) this.wins[1]++;
-    hud.queue.length = 0; hud.toast(w > 0 ? 'You win!' : w < 0 ? `${b.n} wins` : 'Dead heat', w > 0 ? 'gold' : 'warn'); if (w > 0) audio.fanfare(true);
+  // Slides every other rider toward where they must be by now, guessed from where they were and how fast
+  draw(dt) {
+    const now = performance.now();
+    for (const q of this.others()) {
+      const g = figs[q.slot]; if (!g || !this.racers.includes(q.slot) || q.x0 === undefined) continue; const s = q.st;
+      g.tag.scale.set(4.25, 0.85, 1);
+      if (!s || s.rn !== this.heat || this.hold > 0) { g.y = meshHeight(q.x0, START); g.set(q.x0, g.y, START, courseYaw(START)); g.stance('ride'); g.turn(0, 0); this.tag(g, 3.2); g.show(true); continue; }
+      const p = s.p, f = s.f, air = f & 1, down = f & 24, age = Math.min(0.45, (now - q.at + (q.lag || (q.rtt || 90) / 2)) / 1000), k = s.ph === 'dead' ? 0 : age, gx = p[0] + p[6] * k, gs = p[2] + p[7] * k; let gy = p[1] + p[8] * k - (air ? CFG.gravity * k * k / 2 : 0);
+      if (s.ph !== 'dead') { g.x += p[6] * dt; g.s += p[7] * dt; g.y += p[8] * dt; } const m = Math.hypot(gx - g.x, gs - g.s) > 14 ? 1 : 1 - Math.exp(-9 * dt), kr = 1 - Math.exp(-14 * dt);
+      const x = lerp(g.x, gx, m), at = lerp(g.s, gs, m); if (!air && !down) gy = Math.max(gy, meshHeight(x, at)); g.y = lerp(g.y, gy, Math.min(1, m * 1.5));
+      g.h += wrapPi(p[3] - g.h) * (1 - Math.exp(-10 * dt)); g.spin += (p[4] - g.spin) * kr; g.flip += (p[5] - g.flip) * kr; g.lean += (p[9] - g.lean) * kr; g.gap = s.g;
+      g.stance(f & 34 ? 'grab' : f & 64 ? 'tuck' : 'ride'); g.set(x, g.y - (down ? 0.5 : 0), at, g.h); g.turn(g.flip, g.spin, g.lean);
+      if (s.ph === 'dead') q.gone = (q.gone || 0) + dt; else q.gone = 0; const near = Math.abs(g.s - P.s), on = q.gone < 0.35 && near < 420; g.show(on, on); this.tag(g, 3.2);
+      if (s.ph === 'run' && !air && near < 90 && Math.random() < dt * 42) powder.emit(g.x + rnd(-0.2, 0.2), g.y + 0.1, -g.s + 0.8, p[6] * 0.35, p[8] * 0.35 + rnd(0.5, 2), -p[7] * 0.35, rnd(0.3, 0.7), rnd(0.12, 0.34), ...g.trail.col(game.time), 0.65, 6, 1.5);
+      if (f & 4 && near < 120) sparks.emit(g.x, g.y + 0.2, -g.s + 1, p[6] * 0.5, rnd(0, 2), -p[7] * 0.5, 0.3, rnd(0.16, 0.36), 1, rnd(0.35, 0.75), 0.05, 0.9, 2, 0.8);
+    }
+    this.rank(dt);
   },
-  over() { this.racing = false; this.me.ph = 'lobby'; audio.quiet(); $('hud').classList.remove('on'); this.lobby(); },
+  tag(g, up) { g.tag.position.set(g.x, g.y + up, -g.s); g.tag.material.opacity = sat((Math.hypot(g.s - P.s, g.x - P.x) - 1.5) / 3); },
+  rank(dt) {                                                // the running order down the left side
+    if ((this.rankT -= dt) > 0) return; this.rankT = 0.25; if (this.mine.ph === 'run' && this.watch === null) this.mine.d = P.s - START;
+    const o = this.ranks = this.order(), i = o.findIndex(r => r.q.slot === this.slot), html = o.map((r, k) => `<li class="${k === i ? 'me' : ''}${r.ph === 'dead' ? ' dead' : ''}"><b>${k + 1}</b><i style="background:${SEAT_COLORS[r.q.slot]}"></i><span>${esc(r.q.n)}</span><em>${r.ph === 'done' ? clock(r.t).slice(0, -1) : r.ph === 'dead' ? 'Buried' : ''}</em></li>`).join('');
+    if (html !== this.rankHtml) { this.rankHtml = html; $('ranks').innerHTML = html; } hud.put('place', ORD[i + 1] || ''); hud.put('placeOf', 'of ' + o.length);
+  },
+  label() {                                                 // who is nearest, for the corner of the screen
+    const me = P.s - START, live = this.ranks.filter(r => r.q.slot !== this.slot && r.ph === 'run'); if (this.watch !== null || !live.length) return '';
+    const gapTo = r => (figs[r.q.slot] ? figs[r.q.slot].s : START) - START - me, up = live.map(r => [gapTo(r), r.q.n]).filter(e => e[0] > 0).sort((a, b) => a[0] - b[0])[0], down = live.map(r => [-gapTo(r), r.q.n]).filter(e => e[0] >= 0).sort((a, b) => a[0] - b[0])[0];
+    return up ? `${Math.round(up[0])} m behind ${up[1]}` : down ? `${Math.round(down[0])} m ahead of ${down[1]}` : '';
+  },
 
-  // ---- the room both players wait in ----
-  lobby() { game.mode = 'lobby'; for (const id of ['start', 'over', 'pause', 'leave']) show(id, false); show('vs', true); held.clear(); readInput(); this.draw(true); },
-  setPick(v) { const [k, a] = v.split(':'); this.pick = k === 'map' ? { k, a: +a } : k === 'custom' ? { k, a: readRecipe(mine.list[+a] || {}) } : { k: 'endless', a: 0 }; this.me.pk = this.pick; this.me.rd = this.round; this.draw(); },
-  name(pk) { return !pk ? 'Choosing...' : pk.k === 'map' ? MAPS[pk.a].name : pk.k === 'custom' ? pk.a.n : 'Endless'; },
-  draw(fresh) {
-    const t = this.them, r = this.result, want = this.round + 1, meOk = this.me.rd === want, theyOk = t.rd === want, pk = this.host ? this.pick : t.pk;
-    $('vTitle').textContent = r ? (r.w > 0 ? 'You win' : r.w < 0 ? t.n + ' wins' : 'Dead heat') : 'You vs ' + t.n; $('vWhy').textContent = r ? r.why + '.' : 'First one to the bottom wins. If someone is buried, the other one wins.';
-    $('vMe').textContent = this.wins[0]; $('vThem').textContent = this.wins[1]; $('vName').textContent = t.n;
-    $('vMeOk').textContent = meOk ? 'Ready' : 'Not ready'; $('vThemOk').textContent = theyOk ? 'Ready' : 'Not ready'; $('vMeOk').className = meOk ? 'ok' : ''; $('vThemOk').className = theyOk ? 'ok' : '';
-    if (fresh) $('vPick').innerHTML = `<optgroup label="Maps">${MAPS.map((m, i) => `<option value="map:${i}">${i + 1}. ${m.name}</option>`).join('')}</optgroup>` + (mine.list.length ? `<optgroup label="Your maps">${mine.list.map((m, i) => `<option value="custom:${i}">${esc(m.n)}</option>`).join('')}</optgroup>` : '') + '<optgroup label="Other"><option value="endless:0">Endless, last one standing</option></optgroup>';
-    if (fresh && this.host) $('vPick').value = this.pick.k === 'map' ? 'map:' + this.pick.a : this.pick.k === 'endless' ? 'endless:0' : 'custom:' + Math.max(0, mine.list.findIndex(m => mapCode(m) === mapCode(this.pick.a)));
-    show('vPick', this.host); show('vMap', !this.host); $('vMap').textContent = `${t.n} picked ${this.name(pk)}`;
-    $('vReady').firstElementChild.textContent = meOk ? 'Waiting for ' + t.n : this.round ? 'Next round' : 'Ready'; $('vReady').classList.toggle('alt', meOk);
-    $('vPing').textContent = `Delay ${Math.round(this.rtt / 2)} ms`;
+  // ---------------- finished or buried: ride along with whoever is still going ----------------
+  spectate(dir = 0) {
+    const live = this.order().filter(r => r.ph === 'run' && r.q.slot !== this.slot && r.q.st && r.q.st.rn === this.heat).map(r => r.q.slot); if (!live.length) return false;
+    if (this.watch === null) { this.measure(); this.mine.p[6] = this.mine.p[7] = this.mine.p[8] = 0; this.mine.f &= 24; }
+    const i = live.indexOf(this.watch); this.watch = live[i < 0 ? 0 : (i + dir + live.length) % live.length]; this.watchT = 0;
+    const g = fig(this.watch); if (g.s - 150 < world.first * CHUNK) { world.reset(world.seed); for (let q = START; q < g.s; q += 50) world.update(q); world.update(g.s); }
+    game.won = false; game.deadT = 0; $('snowed').style.opacity = 0; rig.root.visible = false; scarf.mesh.visible = false; tricks.begin(); combo.drop(); this.puppet(0); aval.gap = g.gap; cam.snap(); music.gate = 1; audio.quiet();
+    $('watching').innerHTML = `Watching <b>${esc(this.name(this.watch))}</b>${live.length > 1 ? ' <kbd>&larr;</kbd><kbd>&rarr;</kbd> to switch' : ''}<br><span>${this.mine.ph === 'done' ? `You finished in ${clock(this.mine.t)}` : `You were buried at ${course.len ? Math.floor(sat(this.mine.d / course.len) * 100) + '%' : fmt(this.mine.d) + ' m'}`}</span>`; return true;
   },
-  ready() { const want = this.round + 1; this.me.rd = this.me.rd === want ? this.round : want; audio.init(); this.draw(); },
+  puppet(dt) {                                              // the camera, sky, set pieces and avalanche all follow P, so P follows the rider being watched
+    const q = this.seats[this.watch], g = figs[this.watch], s = q && q.st; if (!s || s.ph !== 'run') { if ((this.watchT += dt) > 1.5 && !this.spectate()) this.watchT = -1e9; if (!s) return; }
+    if (inp.x && !this.lastX) { this.lastX = inp.x; return void this.spectate(inp.x); } this.lastX = inp.x;
+    const p = s.p; Object.assign(P, { x: g.x, s: g.s, y: g.y, heading: g.h, vx: p[6], vs: p[7], vy: p[8], slopeV: p[8], speed: Math.hypot(p[6], p[7]), state: s.f & 1 ? 'air' : 'ground', clear: Math.max(0, g.y - height(g.x, g.s)), boosting: !!(s.f & 4), steer: 0, lean: 0, lift: 0, carve: 0, charge: 0, fell: null });
+    aval.gap = damp(aval.gap, s.ph === 'dead' ? -20 : s.g, 6, dt); aval.s = P.s - aval.gap; aval.v = Math.max(P.speed, 12); aval.danger = damp(aval.danger, sat((62 - aval.gap) / 52), 3, dt); if (dt) { stepActors(dt); world.update(P.s); }
+  },
+  halt() { this.racing = false; this.watch = null; this.hold = 0; audio.quiet(); $('hud').classList.remove('on'); $('snowed').style.opacity = 0; $('watching').textContent = ''; show('leave', false); game.mode = 'lobby'; game.won = false; },
+
+  // ---------------- screens ----------------
+  lobby() {
+    this.view = 'lobby'; hideScreens(); held.clear(); readInput(); this.drawn = ''; $('rCode').textContent = this.code; $('rCopy').textContent = 'Copy invite link'; show('lobby', true); this.drawLobby();
+  },
+  cast() { return this.seats.filter(Boolean).map(q => ({ slot: q.slot, n: q.n, b: q.b, lk: q.lk })); },
+  drawLobby() {
+    stage.show('lobby', this.cast()); const running = this.phase !== 'lobby' && this.round, key = JSON.stringify([this.cast(), this.phase, this.round, this.cup, save.board, mine.list.length, BOARDS.map(boardOpen)]); if (key === this.drawn) return; this.drawn = key;
+    $('rTitle').textContent = this.host ? 'Your room' : `${this.hostName()}'s room`; $('rCount').textContent = `${this.count} of ${SEATS}`;
+    $('rWho').innerHTML = this.seats.filter(Boolean).map(q => `<li><i style="background:${SEAT_COLORS[q.slot]}"></i><span>${esc(q.n)}</span><em>${[q.slot === this.slot ? 'You' : '', q.slot === 0 ? 'Host' : ''].filter(Boolean).join(', ')}</em></li>`).join('');
+    const opts = `<optgroup label="Maps">${MAPS.map((m, i) => `<option value="map:${i}">${i + 1}. ${m.name}</option>`).join('')}</optgroup>${mine.list.length ? `<optgroup label="Your maps">${mine.list.map((m, i) => `<option value="custom:${i}">${esc(m.n)}</option>`).join('')}</optgroup>` : ''}<optgroup label="Other"><option value="endless:0">Endless, last one standing</option></optgroup>`, edit = this.host && !running;
+    $('rCup').innerHTML = this.cup.map((pk, i) => `<li class="${running && i + 1 < this.round ? 'past' : ''}">${edit ? `<select data-i="${i}" aria-label="Mountain ${i + 1}">${opts}</select>` : esc(pickName(pk))}</li>`).join('');
+    if (edit) this.cup.forEach((pk, i) => { $('rCup').children[i].firstElementChild.value = pk.k === 'map' ? 'map:' + pk.a : pk.k === 'endless' ? 'endless:0' : 'custom:' + Math.max(0, mine.list.findIndex(m => mapCode(m) === mapCode(pk.a))); });
+    show('rMix', edit); $('rBoard').innerHTML = BOARDS.map((b, i) => boardOpen(b) ? `<option value="${i}">${b.name}</option>` : '').join(''); $('rBoard').value = save.board;
+    show('rStart', this.host); $('rStart').disabled = !!running || this.count < 2; $('rStart').firstElementChild.textContent = running ? 'Cup in progress' : this.count < 2 ? 'Waiting for riders' : 'Start the cup';
+    $('rNote').textContent = running ? `Mountain ${this.round} of ${ROUNDS} is being ridden. You join on the next one.` : this.host ? (this.count < 2 ? (this.alone ? 'Everyone else left, so the cup stopped. ' : '') + 'Send the link to up to seven friends. They appear here as they join.' : 'Start when everyone is in.') : `${this.hostName()} starts the cup when everyone is in.`;
+  },
+  setPick(i, v) { const [k, a] = v.split(':'); this.cup[i] = k === 'map' ? { k, a: +a } : k === 'custom' ? { k, a: readRecipe(mine.list[+a] || {}) } : { k: 'endless', a: 0 }; this.tell(); },
+  table() { this.view = 'table'; hideScreens(); game.mode = 'lobby'; $('hud').classList.remove('on'); this.lastS = -1; show('table', true); this.drawTable(); const me = this.seats[this.slot]; if (me && me.place === 1) audio.fanfare(true); else audio.tick(); },
+  drawTable() {
+    const s = Math.max(0, Math.ceil((this.nextAt - performance.now()) / 1000)), last = this.round >= ROUNDS, nx = this.cup[this.round];
+    $('tTitle').textContent = last ? 'After the last mountain' : `After mountain ${this.round} of ${ROUNDS}`; $('tNext').textContent = last ? `Podium in ${s}` : `${nx ? pickName(nx) : 'Next mountain'} in ${s}`;
+    $('tRows').innerHTML = this.standings().map((q, i) => `<li class="${q.slot === this.slot ? 'me' : ''}"><b>${i + 1}</b><i style="background:${SEAT_COLORS[q.slot]}"></i><span>${esc(q.n)}</span><em>${q.gain ? `${ORD[q.place]}, +${q.gain}` : 'Joined late'}</em><strong>${q.pts}</strong></li>`).join('');
+  },
+  podium(fresh) {
+    const rows = this.fin.rows, i = rows.findIndex(r => r.slot === this.slot), n = rows.length; this.view = 'podium'; hideScreens();
+    if (fresh) { this.won = i >= 0 && n > 1 ? prize(i + 1, n) : 0; if (this.won) { save.credits += this.won; persist(); } audio.fanfare(true); }
+    stage.show('podium', rows.map(r => ({ slot: r.slot, n: r.n, b: r.b, lk: r.lk })));
+    $('pTitle').textContent = i === 0 ? 'You win the cup!' : `${rows[0].n} wins the cup`; $('pRows').innerHTML = rows.map((r, k) => `<li class="${k === i ? 'me' : ''}"><b>${k + 1}</b><i style="background:${SEAT_COLORS[r.slot]}"></i><span>${esc(r.n)}</span><em>${n > 1 ? `+${prize(k + 1, n)} credits` : ''}</em><strong>${r.pts}</strong></li>`).join('');
+    $('pPay').innerHTML = this.won ? `You came ${ORD[i + 1]} and earned <b>${this.won} credits</b>. You have ${fmt(save.credits)}.` : ''; show('podium', true);
+  },
 };
-const dSay = (t, bad) => { $('dSay').textContent = t; $('dSay').className = bad ? 'bad' : 'ok'; };
+const rSay = (t, bad) => { $('rSay').textContent = t; $('rSay').className = bad ? 'bad' : 'ok'; };
+const SCREENS = ['start', 'over', 'pause', 'leave', 'lobby', 'table', 'podium', 'shop'];
+const hideScreens = () => { for (const id of SCREENS) show(id, false); };
+const hideFigures = () => { for (const g of figs) if (g) g.hide(); };
+addEventListener('pagehide', () => { if (room.net) room.leave(); });
+
+/* The stage: the flat snow just past the finish line of the first map, with the crowd on both
+   sides. The lobby lines everyone up on it, the cup ends on it, and the shop uses it as a mirror. */
+const stage = {
+  built: false, kind: '', key: '', t: 0, cast: [], shift: 0,
+  blocks: null,
+  build() {
+    if (this.built) return; newRun(setCourse('map', 0)); const s = finishS() + 25; for (let q = START; q < s; q += 50) world.update(q); world.update(s);
+    Object.assign(P, { s, x: courseX(s), heading: courseYaw(s), speed: 0, vx: 0, vs: 0, state: 'ground' }); P.y = meshHeight(P.x, P.s); aval.s = s - 900; aval.gap = 900; aval.danger = 0; aval.mesh.visible = false; rig.root.visible = scarf.mesh.visible = ring.visible = lines.visible = false; track.clear(); $('snowed').style.opacity = 0; this.built = true;
+    if (!this.blocks) this.blocks = [[0, 1.5, 1], [-2.15, 1.0, 2], [2.15, 0.65, 3]].map(([u, h, n]) => {
+      const g = new THREE.Group(), m = new THREE.Mesh(new Geo().box(0, h / 2 - 0.4, 0, 2.05, h + 0.8, 1.9, '#2b3166').box(0, h - 0.05, 0, 2.15, 0.14, 2.0, ['#ffc93a', '#dfe6f5', '#e0935a'][n - 1]).build(), paint); m.castShadow = m.receiveShadow = true;
+      const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.font = '700 110px "DIN Alternate", Bahnschrift, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#f7f9ff'; x.fillText(n, 64, 70); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+      const l = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ map: tx, transparent: true })); l.position.set(0, h * 0.5, 0.96); g.add(m, l); g.visible = false; scene.add(g); return { g, u, h };
+    });
+  },
+  // u: metres to the right on screen, v: metres toward the camera
+  spot(u, v) { const a = P.heading, x = P.x - Math.cos(a) * u + Math.sin(a) * v, s = P.s + Math.sin(a) * u + Math.cos(a) * v; return { x, s, y: meshHeight(x, s) }; },
+  show(kind, cast) {
+    const key = kind + JSON.stringify(cast); if (this.built && game.mode === 'stage' && key === this.key) return; const same = this.built && this.kind === kind && game.mode === 'stage'; this.build(); this.key = key; this.kind = kind; hideFigures(); game.mode = 'stage'; audio.quiet(); $('hud').classList.remove('on');
+    const pod = kind === 'podium', n = cast.length, wide = innerWidth > 900; this.shift = kind === 'shop' ? 1.5 : pod ? 3.0 : 3.3 + (n > 4 ? 0.5 : 0); if (!wide) this.shift = 0; if (!same) { this.t = 0; cam.stageSnap = true; }
+    this.cast = cast.map((c, i) => {
+      const g = c.slot === undefined ? fig(8) : fig(c.slot), o = { g, u: 0, v: 0, up: 0, i, pod: pod && i < 3 }; g.wear(c.lk, c.b, c.n || '', c.slot === undefined ? null : c.slot); g.show(true, kind !== 'shop'); g.tag.scale.set(...(pod && i > 2 ? [2.6, 0.52, 1] : [3.4, 0.68, 1]));
+      if (pod) { if (i < 3) { o.u = this.blocks[i].u; o.up = this.blocks[i].h; } else { [o.u, o.v] = [[4.35, 0.3], [-4.35, 0.3], [5.6, 1.0], [-5.7, 1.0], [4.9, 2.2]][i - 3]; } }
+      else if (kind === 'lobby') { const row = n > 4 ? i >> 2 : 0, w = n > 4 ? Math.min(4, n - row * 4) : n; o.u = ((i - row * 4) - (w - 1) / 2) * 2.15 + (n > 4 ? row ? 0.5 : -0.5 : 0); o.v = n > 4 && !row ? -3.6 : 0; }
+      return o;
+    });
+    this.blocks.forEach(b => { b.g.visible = pod; if (pod) { const q = this.spot(b.u, 0); b.g.position.set(q.x, this.spot(0, 0).y, -q.s); b.g.rotation.y = PI - P.heading; } });
+  },
+  draw(dt) {
+    this.t += dt; const face = P.heading - PI / 2, floor = this.spot(0, 0).y;
+    for (const o of this.cast) {
+      const g = o.g, m = { pose: 'stand', x: 0, y: 0, spin: 0, flip: 0 }, t = this.t + o.i * 0.37, bare = this.kind === 'shop'; let h = face + Math.sin(t * 0.5) * 0.25;
+      if (this.kind === 'podium') { if (o.pod) (g.move || MOVES[0]).go(m, t); else { m.pose = 'cheer'; m.y = Math.abs(Math.sin(t * 5)) * 0.12; } h = face; }
+      else if (bare) {
+        const k = shop.kind; h = face + 0.35 + Math.sin(this.t * 0.7) * 0.75;
+        if (k === 'move') { g.move.go(m, this.t); h = face; } else if (k === 'skin') { m.pose = 'grab'; m.y = 0.95 + Math.sin(this.t * 1.3) * 0.06; m.flip = -1.05 + Math.sin(this.t * 0.8) * 0.75; m.spin = 0.25; h = face + 0.2; }
+        else if (k === 'trail') { m.pose = 'tuck'; h = face + 1.15; for (let i = 0; i < 3; i++) if (Math.random() < dt * 60) { const a = h, q = -rnd(0.5, 1.0); powder.emit(g.x + Math.sin(a) * q + rnd(-0.15, 0.15), g.y + 0.1, -(g.s + Math.cos(a) * q), -Math.sin(a) * rnd(3, 8) + rnd(-1, 1), rnd(1, 4.5), Math.cos(a) * rnd(3, 8) + rnd(-1, 1), rnd(0.5, 1.1), rnd(0.12, 0.42), ...g.trail.col(game.time), 0.9, 8, 1.4); } }
+      } else m.y = Math.abs(Math.sin(t * 2.1)) * 0.03;
+      const q = this.spot(o.u + m.x, o.v), y = (o.up ? floor + o.up : q.y) + 0.02 + m.y; g.stance(m.pose); g.y = y; g.set(q.x, y, q.s, h, true); g.turn(m.flip, m.spin); g.tag.position.set(q.x, y + 3.05, -q.s); g.tag.material.opacity = 1;
+    }
+    if (this.kind === 'podium') for (let i = 0; i < 3; i++) if (Math.random() < dt * 34) { const q = this.spot(rnd(-7, 7), rnd(-2, 4)); powder.emit(q.x, q.y + rnd(6, 8), -q.s, rnd(-1, 1), rnd(-1, 0.5), rnd(-1, 1), rnd(2.5, 4), rnd(0.13, 0.24), ...HUES[(Math.random() * 6) | 0], 1, 1.6, 1.2); }
+  },
+};
+// What you have on, falling back to the free things if a save is damaged
+const owned = (k, it) => !it.price || !!save.own[k + ':' + it.id];
+const wearing = () => { const w = { ...PLAIN }; for (const k of KIND) { const it = SHOP[k].find(q => q.id === (save.wear || {})[k]); if (it && owned(k, it)) w[k] = it.id; } return w; };
+
+/* The shop. Small pictures of everything are drawn once, off screen, with the game's own models. */
+const shop = {
+  from: 'menu', kind: 'suit', look: null, pics: {},
+  open(from) { this.from = from; this.look = wearing(); hideScreens(); room.view = room.live ? 'shop' : ''; this.snap(); show('shop', true); this.tab(this.kind); },
+  close() { if (room.live) { if (this.from === 'podium' && room.fin && room.phase === 'lobby') room.podium(false); else room.lobby(); } else { hideFigures(); toMenu('maps'); show('start', true); } },
+  item() { return SHOP[this.kind].find(q => q.id === this.look[this.kind]); },
+  tab(k) { this.kind = k; stage.t = 0; this.draw(); },
+  draw() {
+    stage.show('shop', [{ n: '', b: save.board, lk: pack(this.look) }]); const w = wearing(), k = this.kind, it = this.item();
+    $('sCredits').textContent = fmt(save.credits); for (const b of $('sTabs').children) { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-pressed', b.dataset.k === k); }
+    $('sGrid').innerHTML = SHOP[k].map((q, i) => { const pic = k === 'trail' ? `<s class="dab" style="background:${q.show}"></s>` : `<img alt="" src="${this.pics[k][i]}">`; return `<button class="ware${q === it ? ' on' : ''}" data-i="${i}" aria-pressed="${q === it}">${pic}<strong>${q.name}</strong><span class="${owned(k, q) ? 'have' : save.credits >= q.price ? '' : 'dear'}">${w[k] === q.id ? 'Wearing' : owned(k, q) ? 'Yours' : fmt(q.price)}</span></button>`; }).join('');
+    const got = owned(k, it), on = w[k] === it.id, short = it.price - save.credits; $('sName').textContent = it.name; $('sWhy').textContent = on ? 'You have this on.' : got ? 'You own this.' : short > 0 ? `${fmt(it.price)} credits. You need ${fmt(short)} more.` : `${fmt(it.price)} credits.`;
+    $('sBuy').firstElementChild.textContent = on ? 'Wearing' : got ? 'Put it on' : `Buy for ${fmt(it.price)}`; $('sBuy').disabled = on || (!got && short > 0);
+  },
+  pick(i) { this.look[this.kind] = SHOP[this.kind][i].id; this.draw(); const b = $('sGrid').children[i]; if (b) b.focus(); },
+  buy() {
+    const k = this.kind, it = this.item(); if (!owned(k, it)) { if (save.credits < it.price) return; save.credits -= it.price; save.own[k + ':' + it.id] = 1; audio.init(); audio.fanfare(true); } else { audio.init(); audio.tick(); }
+    save.wear = { ...wearing(), [k]: it.id }; persist(); dress(pack(wearing()), room.live ? SEAT_COLORS[room.slot] : null); if (room.live) room.sendCard(); this.draw();
+  },
+  snap() {                                                  // thumbnails
+    if (this.pics.suit) return; const N = 128, rt = new THREE.WebGLRenderTarget(N, N, { samples: 4 }), sc = new THREE.Scene(), cm = new THREE.PerspectiveCamera(26, 1, 0.1, 50), px = new Uint8Array(N * N * 4), cv = document.createElement('canvas'), cx = cv.getContext('2d'), im = new ImageData(N, N), g = fig(8), key = new THREE.DirectionalLight('#fff4e2', 3.0);
+    cv.width = cv.height = N; key.position.set(-3, 5, 5); sc.add(new THREE.HemisphereLight('#dfe8ff', '#8d86b8', 2.2), key, key.target); const lut = Uint8Array.from({ length: 256 }, (_, i) => Math.round(255 * (i < 1 ? 0 : i / 255 <= 0.0031308 ? i / 255 * 12.92 : 1.055 * Math.pow(i / 255, 1 / 2.4) - 0.055)));
+    const old = new THREE.Color(), oldA = renderer.getClearAlpha(); renderer.getClearColor(old); renderer.setClearColor(0x000000, 0); sc.add(g.root); g.root.visible = true; g.tag.visible = false;
+    const shot = (look, stance, turn, flip, from, at) => {
+      g.wear(look, 0, '', null); g.stance(stance); g.root.position.set(0, 0, 0); g.root.quaternion.setFromAxisAngle(UP, -PI / 2 + turn); g.turn(flip, 0); cm.position.set(...from); cm.lookAt(...at); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(sc, cm); renderer.readRenderTargetPixels(rt, 0, 0, N, N, px);
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const a = ((N - 1 - y) * N + x) * 4, b = (y * N + x) * 4; for (let c = 0; c < 3; c++) im.data[b + c] = lut[px[a + c]]; im.data[b + 3] = px[a + 3]; } cx.putImageData(im, 0, 0); return cv.toDataURL();
+    };
+    const w = pack(PLAIN), put = (k, i) => { const l = [...w]; l[KIND.indexOf(k)] = i; return l; };
+    this.pics.suit = SUITS.map((_, i) => shot(put('suit', i), 'stand', 0.35, 0, [0, 1.5, 5.0], [0, 1.22, 0])); this.pics.hat = HATS.map((_, i) => shot(put('hat', i), 'stand', 0.35, 0, [0, 2.5, 2.9], [0, 2.22, 0]));
+    g.body.visible = false; g.hat.visible = false; const bv = i => shot(put('skin', i), 'stand', 0, 0, [0.9, 5.2, 0.6], [0, 0, 0]); cm.fov = 25; cm.updateProjectionMatrix(); this.pics.skin = SKINS.map((_, i) => { g.hat.visible = false; return bv(i); }); g.body.visible = true; cm.fov = 26; cm.updateProjectionMatrix();
+    this.pics.move = MOVES.map((m, i) => { const o = { pose: 'stand', x: 0, y: 0, spin: 0, flip: 0 }; m.go(o, [0.3, 0.6, 0.12, 0.3, 0.42, 0.4, 0.5][i]); return shot(put('move', i), o.pose, 0.3 + o.spin, o.flip, [0, 1.6, 6.4], [0, 1.5, 0]); });
+    renderer.setRenderTarget(null); renderer.setClearColor(old, oldA); scene.add(g.root); g.key = ''; g.hide(); rt.dispose();
+  },
+};
 
 /* =====================================================================
    [17] PHYSICS
@@ -2809,7 +3211,7 @@ function signature(tLand) {
   const d = inp.x ? SIGS.kick : inp.y && !P.heldY ? SIGS.hero : SIGS.heli;
   if (tLand < d.dur * 0.45) return;                         // almost down already: ignore the press instead of punishing it
   P.sig = { d, t: 0 }; P.tank = 0; P.grab = null; P.spinVel *= 0.3; P.flipVel *= 0.3;
-  if (!REDUCED && !duel.racing) game.slow = 0.8; cam.shake(0.25); audio.signature(); fx.ring();
+  if (!REDUCED && !room.racing) game.slow = 0.8; cam.shake(0.25); audio.signature(); fx.ring();
 }
 function takeOff(vy, popped) {
   P.state = 'air'; P.vy = vy; P.airT = 0; P.popped = popped; P.loose = 0; P.charge = 0; P.grab = null; P.grabT = 0;
@@ -2940,7 +3342,7 @@ function stepAir(dt) {
   P.lift *= Math.exp(-11 * dt);
   setUp(G0.gx * 0.85, G0.gs * 0.85, 3.2, dt);
   // slow motion near the top of a really big one
-  if (!P.slowed && P.popped && P.airT > 0.3 && P.clear > 8 && closing > -3) { P.slowed = true; if (game.slowCd <= 0 && !REDUCED && !duel.racing) { game.slow = 0.75; game.slowCd = 14; } }
+  if (!P.slowed && P.popped && P.airT > 0.3 && P.clear > 8 && closing > -3) { P.slowed = true; if (game.slowCd <= 0 && !REDUCED && !room.racing) { game.slow = 0.75; game.slowCd = 14; } }
   crossGaps('Gap Jump', 350);
   if (findRail(true)) return;
   ground(P.x, P.s, G1);
@@ -3109,7 +3511,7 @@ function step(dt) {
     aval.s += Math.max(aval.v, 20) * dt; aval.gap = P.s - aval.s; P.s += P.vs * 0.55 * dt; P.x += P.vx * 0.55 * dt;
     P.y = meshHeight(P.x, P.s); P.flip += 7 * dt; P.lift = damp(P.lift, 0.6, 4, dt); return;
   }
-  stepActors(dt); if (duel.racing) duel.shove(dt);
+  stepActors(dt); if (room.racing) room.shove(dt);
   if (!game.won) game.clock += dt;
   const off = P.x - courseX(P.s), out = Math.abs(off) - zone(P.s).edge;   // soft wall: never ride off the edge of the world
   if (out > 0) P.vx -= Math.sign(off) * out * 1.6 * dt * (Z.edge < 45 ? 2.2 : 1);
@@ -3183,8 +3585,12 @@ const cam = {
     this.look.set(P.x - rx * k + Math.sin(a) * 4, P.y + 1.15, -(P.s - rs * k + Math.cos(a) * 4));
     this.fov = damp(this.fov, 50, 3, dt); this.roll = 0;
   },
+  stage(dt) {
+    this.t += dt; const k = stage.kind, shop1 = k === 'shop', crowd = k === 'lobby' && stage.cast.length > 4, d = shop1 ? 6.6 : k === 'podium' ? 12 : crowd ? 11.5 : 10.4, drift = Math.sin(this.t * 0.2) * (shop1 ? 0.12 : 0.5), a = stage.spot(drift - stage.shift, d), b = stage.spot(-stage.shift, 0), y = stage.spot(0, 0).y;
+    this.pos.set(a.x, y + (shop1 ? 1.7 : crowd ? 4.4 : 2.5), -a.s); this.look.set(b.x, y + (shop1 ? 1.32 : k === 'podium' ? 1.9 : 1.25), -b.s); this.blend = 1; this.roll = this.trauma = 0; const f = 46; this.fov = this.stageSnap ? f : damp(this.fov, f, 3, dt); this.stageSnap = false;
+  },
   update(dt, t) {
-    if (game.mode === 'menu') this.menu(dt); else this.chase(dt);
+    if (game.mode === 'stage') this.stage(dt); else if (game.mode === 'menu') this.menu(dt); else this.chase(dt);
     if (this.blend < 1) {                                   // swoop from the menu shot into the chase view
       this.blend = Math.min(1, this.blend + dt / this.span); const k = smooth(0, 1, this.blend);
       this.pos.lerpVectors(V1.set(this.from.x + P.x, this.from.y + P.y, this.from.z - P.s), this.pos, k);
@@ -3214,7 +3620,7 @@ addEventListener('pagehide', saveBest);
 
 // Builds the mountain that setCourse() described and puts the rider at the top
 function newRun(seed) {
-  rival.hide();
+  hideFigures(); stage.built = false; if (stage.blocks) for (const b of stage.blocks) b.g.visible = false; rig.root.visible = true;
   saveBest(); game.score = 0; game.record = false; game.best = bestScore(); game.won = false; game.wonT = game.clock = 0;
   game.ts = 1; game.slow = game.hit = game.slowCd = 0; game.goals = goalsFor(save.level); game.done = [...save.done]; game.levelled = 0;
   R.reset(); useBoard(course.mode === 'daily' ? 0 : save.board, course.mode === 'daily'); world.reset(seed); P.reset(); aval.reset(); tricks.begin(); combo.drop();
@@ -3236,12 +3642,12 @@ function go(mode, arg = 0, opts = {}) {
   const own = ghosts.mine(); game.opts = opts;
   if (mode === 'endless') seed = opts.friend ? opts.friend.seed : opts.own && own ? own.seed : seed;
   const intro = opts.intro && !REDUCED && game.mode === 'menu', p = cam.pos.clone().sub(rig.root.position), l = cam.look.clone().sub(rig.root.position);
-  newRun(seed); ghosts.start(own && own.seed === seed && mode !== 'duel' ? own : null, opts.friend);
+  newRun(seed); ghosts.start(own && own.seed === seed && mode !== 'cup' ? own : null, opts.friend);
   if (intro) { cam.from.copy(p); cam.fromLook.copy(l); cam.fov = 50; cam.blend = 0; cam.span = 0.9; cam.intro = 2.5; cam.orbit = PI * 0.84; } else cam.blend = 1;
-  audio.init(); for (const id of ['start', 'pause', 'over']) show(id, false);
-  $('hud').classList.add('on'); $('hud').classList.toggle('course', course.len > 0); $('hud').classList.toggle('duel', mode === 'duel'); if (document.activeElement) document.activeElement.blur();
+  audio.init(); hideScreens();
+  $('hud').classList.add('on'); $('hud').classList.toggle('course', course.len > 0); $('hud').classList.toggle('cup', mode === 'cup'); if (document.activeElement) document.activeElement.blur();
   held.clear(); readInput(); inp.released = inp.grabHit = inp.jumpHit = false; music.gate = 1; game.mode = 'play'; save.seen = true; save.runs++; persist();
-  if (mode !== 'duel') hud.toast(opts.friend ? 'Racing ' + opts.friend.n : course.map ? course.name : mode === 'daily' ? dayName(course.id) : 'Outrun it', opts.friend ? 'gold' : 'place');
+  if (mode !== 'cup') hud.toast(opts.friend ? 'Racing ' + opts.friend.n : course.map ? course.name : mode === 'daily' ? dayName(course.id) : 'Outrun it', opts.friend ? 'gold' : 'place');
 }
 const hasNext = () => course.mode === 'map' && course.index < MAPS.length - 1, homeTab = () => course.mode === 'map' ? 'maps' : course.mode === 'custom' ? 'make' : course.mode;
 const play = () => go('map', nextMap(), { intro: true });
@@ -3249,11 +3655,11 @@ const restart = () => go(course.mode, course.map ? (course.map.custom ? course.m
 const raceGhost = () => { if (ghosts.best.endless) go('endless', 0, { own: true }); };
 const raceFriend = r => go(r.k, r.k === 'map' ? MAPS.findIndex(m => m.id === r.id) : r.k === 'custom' ? r.m : r.id, { friend: r });
 function toMenu(tab) {
-  newRun(setCourse('map', nextMap())); for (const id of ['over', 'pause']) show(id, false); show('start', true); $('hud').classList.remove('on');
+  newRun(setCourse('map', nextMap())); hideScreens(); show('start', true); $('hud').classList.remove('on');
   game.mode = 'menu'; audio.quiet(); menuTab(tab); drawMenu();
 }
 function setPause(on) {
-  if (duel.racing) { held.clear(); readInput(); inp.released = false; if (on === 'key') show('leave', $('leave').classList.contains('hidden')); return; }   // a live race cannot be paused
+  if (room.racing) { held.clear(); readInput(); inp.released = false; if (on === 'key') show('leave', $('leave').classList.contains('hidden')); return; }   // a live race cannot be paused
   if (on && game.mode === 'play' && P.state !== 'caught' && !game.won) {
     game.mode = 'pause'; $('pauseGoals').innerHTML = course.map ? starList(course.map, null) : goalList(game.goals, game.done, true); show('pause', true); audio.quiet(); held.clear(); readInput(); inp.released = false;
   } else if (!on && game.mode === 'pause') { game.mode = 'play'; show('pause', false); $('resume').blur(); audio.init(); }
@@ -3263,7 +3669,7 @@ function setPause(on) {
 const record0 = (before, won, t) => won && (!before.t || t < before.t) ? 1 : 0;
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 function finish() {
-  if (duel.racing) return;                                  // a 1v1 round ends when duel.judge() says so
+  if (room.racing) return void room.spectate();              // in a room the host decides when the mountain is over
   checkGoals(); game.mode = 'over'; game.overT = 0; audio.quiet(); $('hud').classList.remove('on');
   const won = game.won, m = course.map, dist = Math.max(0, P.s - START), t = game.clock, own = ghosts.mine(), pal = ghosts.pal.on ? ghosts.pal.run : null, before = m ? { ...mapSave(m), st: [...mapSave(m).st] } : null, prev = game.best;
   ghosts.finish(won); saveBest();
@@ -3392,7 +3798,7 @@ function drawMenu() {
       ${open ? `<div>${bar('Speed', (b.top - 0.88) / 0.27)}${bar('Turning', (b.turn - 0.75) / 0.6)}${bar('Air', (b.spin * b.jump - 0.75) / 0.7)}${bar('Landing', (b.tol - 0.35) / 1)}</div>` : `<div class="lock">${b.stars} stars, or level ${b.level} in Endless</div>`}</button>`;
   }).join('');
   drawMaker();
-  $('boardNote').textContent = BOARDS[save.board].note; $('fName').value = $('dName').value = save.name; drawFriends();
+  $('boardNote').textContent = BOARDS[save.board].note; $('fName').value = $('rName').value = save.name; $('mCredits').textContent = fmt(save.credits); drawFriends();
 }
 const on = (id, ev, fn) => $(id).addEventListener(ev, fn);
 for (const ev of ['mouseover', 'focusin']) on('maps', ev, e => { const b = e.target.closest('.map'); if (b) mapNote(+b.dataset.i); });
@@ -3408,15 +3814,26 @@ on('play', 'click', play); on('endless', 'click', () => go('endless', 0, { intro
 on('resume', 'click', () => setPause(false)); on('quit', 'click', () => toMenu(homeTab()));
 on('again', 'click', restart); on('oNext', 'click', () => go('map', course.index + 1)); on('oRace', 'click', raceGhost); on('oMaps', 'click', () => toMenu(homeTab())); on('oBoards', 'click', () => toMenu('boards'));
 on('oCopy', 'click', copyGhost); on('oSave', 'click', saveGhost); makerEvents();
-on('dStart', 'click', () => duel.open(true, newCode())); on('dCancel', 'click', () => { duel.close(); dSay(''); });
-on('dJoin', 'click', () => { const c = $('dIn').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c.length === 5) duel.open(false, c); else dSay('A race code is five letters.', true); });
-on('dIn', 'keydown', e => { if (e.key === 'Enter') $('dJoin').click(); });
-on('dCopy', 'click', async () => { try { await navigator.clipboard.writeText(duel.code); $('dCopy').textContent = 'Copied'; setTimeout(() => { $('dCopy').textContent = 'Copy'; }, 1500); } catch { /* the code is on screen anyway */ } });
-on('dName', 'input', e => { save.name = cleanName(e.target.value); persist(); });
-on('vPick', 'change', e => duel.setPick(e.target.value)); on('vReady', 'click', () => duel.ready()); on('vLeave', 'click', () => duel.leave());
-on('lStay', 'click', () => { show('leave', false); $('lStay').blur(); }); on('lGo', 'click', () => duel.leave());
-$('dHow').textContent = hosted ? 'You both need this page open at the same time, signed in to Claude. Invite your friend to the page first, with Share. No invite? Use the downloaded game file, which needs no account.'
-  : (location.protocol === 'file:' ? 'Your friend needs the same game file.' : 'Your friend opens this same page and types your code.') + ' A free public server run by PeerJS introduces the two of you, then the race goes straight from one computer to the other. That means your friend\'s computer can see your internet address, so play with people you know.';
+on('goRooms', 'click', () => { menuTab('rooms'); $('rName').focus(); }); on('goShop', 'click', () => shop.open('menu'));
+on('rOpen', 'click', () => room.open(true, newCode()));
+on('rJoin', 'click', () => { const c = $('rIn').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c.length === 5) room.open(false, c); else rSay('A room code is five letters.', true); });
+on('rIn', 'keydown', e => { if (e.key === 'Enter') $('rJoin').click(); }); on('rName', 'keydown', e => { if (e.key === 'Enter') $($('rIn').value ? 'rJoin' : 'rOpen').click(); });
+on('rName', 'input', e => { save.name = cleanName(e.target.value); persist(); });
+on('rCopy', 'click', async () => { const link = (hosted || location.protocol === 'file:' ? SITE : location.origin + location.pathname) + '#' + room.code; try { await navigator.clipboard.writeText(link); $('rCopy').textContent = 'Copied'; } catch { $('rCopy').textContent = 'Tell them the code'; } setTimeout(() => { $('rCopy').textContent = 'Copy invite link'; }, 1800); });
+on('rCup', 'change', e => room.setPick(+e.target.dataset.i, e.target.value)); on('rMix', 'click', e => { if (e.target.dataset.m) { room.cup = newCup(e.target.dataset.m); room.tell(); } });
+on('rBoard', 'change', e => { useBoard(+e.target.value); persist(); room.sendCard(); });
+on('rStart', 'click', () => { $('rStart').blur(); room.begin(); }); on('rShop', 'click', () => shop.open('lobby')); on('rLeave', 'click', () => room.leave()); on('pBack', 'click', () => room.lobby()); on('pShop', 'click', () => shop.open('podium'));
+on('sTabs', 'click', e => { if (e.target.dataset.k) { shop.look = wearing(); shop.tab(e.target.dataset.k); } }); on('sGrid', 'click', e => { const b = e.target.closest('.ware'); if (b) shop.pick(+b.dataset.i); }); on('sBuy', 'click', () => shop.buy()); on('sDone', 'click', () => shop.close());
+on('lStay', 'click', () => { show('leave', false); $('lStay').blur(); }); on('lGo', 'click', () => room.leave());
+show('rHere', !hosted);
+$('rHow').innerHTML = hosted ? `Rooms run on the public page, because this one is not allowed to connect players to each other. Open <a href="${SITE}" target="_blank" rel="noopener">${SITE.slice(8, -1)}</a> and send your friends there.`
+  : "A free public server run by PeerJS introduces the players, then the race goes straight between your computers. The host and each rider can see each other's internet address, so play with people you know.";
+// An invite link ends in #CODE
+function invited() {
+  const m = /^#([BCDFGHJ-NP-TV-XZ]{5})$/i.exec(location.hash); if (!m || hosted || room.net) return false; if (game.mode !== 'menu') toMenu('rooms');
+  menuTab('rooms'); $('rIn').value = m[1].toUpperCase(); rSay(`You are invited to room ${m[1].toUpperCase()}. Type your name and press Join.`); $('rName').focus(); return true;
+}
+addEventListener('hashchange', invited);
 
 function resize() {
   renderer.setPixelRatio(pixelRatio); renderer.setSize(innerWidth, innerHeight, false);
@@ -3424,29 +3841,39 @@ function resize() {
 }
 addEventListener('resize', resize);
 
+// things that travel with the player: sun, sky, distant peaks, falling snow
+function follow() {
+  sun.target.position.set(P.x, P.y - 12, -P.s - 48); sun.position.copy(sun.target.position).addScaledVector(SUN, 210);
+  skyDome.position.copy(camera.position); peaks.position.set(camera.position.x, camera.position.y - 330, camera.position.z);
+  const u = camera.fov * PI / 360, sc = renderer.domElement.height * 0.5 / Math.tan(u);
+  powder.mat.uniforms.uScale.value = sparks.mat.uniforms.uScale.value = flakes.uniforms.uScale.value = sc;
+  flakes.uniforms.uT.value = game.time; flakes.uniforms.uCam.value.copy(camera.position);
+}
 const powderBase = new THREE.Color(0.52, 0.55, 0.62);     // sky light that always reaches the powder
 function tick(raw) {
   music.tick(raw);
   if (game.mode === 'pause' || game.mode === 'lobby') return;
+  if (game.mode === 'stage') {
+    game.time += raw; game.ts = 1; stage.draw(raw); cheer(game.time, stage.kind === 'podium' ? 1 : 0.25); cam.update(raw, game.time); updateSky(P.s);
+    powder.mat.uniforms.uLight.value.copy(sky.light).multiplyScalar(0.42).add(powderBase); powder.update(raw); sparks.update(raw); return follow();
+  }
   if (game.mode === 'over') { game.overT += raw; if (!game.won) return; }
 
   // Time itself: a frozen instant on Perfects, slow motion on huge jumps and when buried
   game.hit = Math.max(0, game.hit - raw); game.slowCd -= raw; game.slow = P.state === 'air' ? Math.max(0, game.slow - raw) : 0;
   game.ts = game.hit > 0 ? 0.12 : damp(game.ts, P.state === 'caught' ? 0.45 : game.slow > 0 ? 0.4 : 1, 10, raw);
-  if (duel.racing) game.ts = 1;                             // both clocks have to run at the same speed
+  if (room.racing) game.ts = 1;                             // every clock in the room has to run at the same speed
   const dt = raw * game.ts;
   game.time += dt;
   if (game.won) { game.wonT += raw; inp.x = inp.y = 0; inp.grab = inp.jump = inp.released = inp.back = false; }   // hands off after the line
-  const held3 = duel.racing && duel.hold > 0; if (held3) { duel.count(); P.speed = 0; }
+  const held3 = room.racing && room.hold > 0, away = room.watch !== null; if (held3) { room.countIn(); P.speed = 0; }
   if (game.mode === 'play' || game.won) {
     const n = held3 ? 0 : Math.max(1, Math.ceil(dt * 120));             // small fixed-size steps keep fast landings accurate
-    for (let i = 0; i < n; i++) step(dt / n);
+    if (away) room.puppet(dt); else { for (let i = 0; i < n; i++) step(dt / n); world.update(P.s); }
     inp.released = false;
-    world.update(P.s);
-    if (held3) P.speed = 0; else if (P.state === 'ground') fx.ride(dt, P.carve); else if (P.state === 'rail') fx.grind(dt);
-    if (P.boosting) fx.jet(dt);
-    if (!game.won && !duel.racing) ghosts.record(dt); ghosts.draw();
-    if (duel.racing) { rival.draw(dt); duel.judge(raw); if (!duel.racing) return; }
+    if (held3) P.speed = 0; else if (away) { /* room.draw() makes their snow */ } else if (P.state === 'ground') fx.ride(dt, P.carve); else if (P.state === 'rail') fx.grind(dt);
+    if (P.boosting && !away) fx.jet(dt);
+    if (!game.won && !room.racing) ghosts.record(dt); ghosts.draw(); if (room.racing) room.draw(dt);
     if ((game.checkT -= raw) < 0) {
       game.checkT = 0.2; checkGoals();
       const z = zone(P.s), a = z.f > 0.5 ? z.b : z.a; if (a !== placeSeen) { placeSeen = a; hud.toast(ZONES[a].name, 'place'); }
@@ -3464,13 +3891,8 @@ function tick(raw) {
   powder.mat.uniforms.uLight.value.copy(sky.light).multiplyScalar(0.42).add(powderBase);
   powder.update(dt); sparks.update(dt);
 
-  // things that travel with the player
-  sun.target.position.set(P.x, P.y - 12, -P.s - 48); sun.position.copy(sun.target.position).addScaledVector(SUN, 210);
-  skyDome.position.copy(camera.position); peaks.position.set(camera.position.x, camera.position.y - 330, camera.position.z);
-  const u = camera.fov * PI / 360, sc = renderer.domElement.height * 0.5 / Math.tan(u);
-  powder.mat.uniforms.uScale.value = sparks.mat.uniforms.uScale.value = flakes.uniforms.uScale.value = sc;
-  flakes.uniforms.uT.value = game.time; flakes.uniforms.uCam.value.copy(camera.position);
-  if (P.state === 'air' && P.clear > 0.5 && game.mode === 'play') {
+  follow();
+  if (P.state === 'air' && P.clear > 0.5 && game.mode === 'play' && !away) {
     let t = 0, x = P.x, s = P.s;                            // follow the flight path down to the snow
     for (; t < 3.5; t += 0.06) { x = P.x + P.vx * t; s = P.s + P.vs * t; if (P.y + P.vy * t - CFG.gravity * t * t / 2 < height(x, s)) break; }
     ground(x, s, G1);
@@ -3494,12 +3916,12 @@ function watchPerf(raw) {
 let last = performance.now();
 function frame(now) {
   const raw = Math.max(0, (now - last) / 1000); last = now;
-  watchPerf(raw); tick(Math.min(raw, duel.racing ? 0.25 : 0.05)); renderer.render(scene, camera);
+  watchPerf(raw); tick(Math.min(raw, room.racing ? 0.25 : 0.05)); renderer.render(scene, camera);
 }
 ghosts.load(); mine.load(); music.on = save.music; if (!save.maps) save.maps = {};
 if (save.gen !== GEN) { for (const k in save.maps) { save.maps[k].t = 0; save.maps[k].sc = 0; } save.gen = GEN; persist(); }   // the maps changed: stars stay, old times and scores no longer compare
- useBoard(save.board);
-newRun(setCourse('map', nextMap())); menuTab(save.seen ? 'maps' : 'controls'); drawMenu();
+ dress(pack(wearing())); useBoard(save.board);
+newRun(setCourse('map', nextMap())); menuTab(save.seen ? 'maps' : 'controls'); drawMenu(); invited();
 resize();
 renderer.setAnimationLoop(frame);
 </script>
