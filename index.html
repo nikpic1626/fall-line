@@ -6,15 +6,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Fall Line: a free 3D snowboarding game in your browser</title>
+<title>Outslide: a free 3D snowboarding game in your browser</title>
 <meta name="description" content="Beat the avalanche to the bottom. Free 3D snowboarding game with 40 maps, tricks and live cups for up to 8 riders, on a computer or phone. No sign-up.">
 <link rel="canonical" href="https://nikpic1626.github.io/fall-line/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b1f3b'/%3E%3Cpath d='M4 54 26 16l9 14 6-8 19 32z' fill='%23f7f9ff'/%3E%3Cpath d='M30 26c10 6-8 12 2 18s-4 8-2 10' fill='none' stroke='%23ff4458' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#1b1f3b">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Fall Line">
-<meta property="og:title" content="Fall Line">
+<meta property="og:site_name" content="Outslide">
+<meta property="og:title" content="Outslide">
 <meta property="og:description" content="Beat the avalanche to the bottom. Free 3D snowboarding game with 40 maps, tricks and live cups for up to 8 riders, on a computer or phone. No sign-up.">
 <meta property="og:url" content="https://nikpic1626.github.io/fall-line/">
 <meta property="og:image" content="https://nikpic1626.github.io/fall-line/preview.jpg">
@@ -23,9 +23,10 @@
 <meta property="og:image:alt" content="A snowboarder mid-jump with an avalanche right behind">
 <meta name="twitter:card" content="summary_large_image">
 <!-- search console tag goes here -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Fall Line", "url": "https://nikpic1626.github.io/fall-line/", "image": "https://nikpic1626.github.io/fall-line/preview.jpg", "description": "Beat the avalanche to the bottom. Free 3D snowboarding game with 40 maps, tricks and live cups for up to 8 riders, on a computer or phone. No sign-up.", "genre": ["Snowboarding", "Racing", "Arcade"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Windows, macOS, Linux, iOS, Android", "playMode": ["SinglePlayer", "MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 8}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Outslide", "url": "https://nikpic1626.github.io/fall-line/", "image": "https://nikpic1626.github.io/fall-line/preview.jpg", "description": "Beat the avalanche to the bottom. Free 3D snowboarding game with 40 maps, tricks and live cups for up to 8 riders, on a computer or phone. No sign-up.", "genre": ["Snowboarding", "Racing", "Arcade"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Windows, macOS, Linux, iOS, Android", "playMode": ["SinglePlayer", "MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 8}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <!--
-  FALL LINE: a 3D arcade snowboarding game in one file.
+  OUTSLIDE: a 3D arcade snowboarding game in one file. (It was called Fall Line until the end of
+  2026, which is why saved games and room codes still say fallline underneath.)
   Forty maps to outrun an avalanche on, an endless mountain, a daily one, a map maker, ghosts
   to race, cups for up to eight riders (people or computer ones), and a shop full of looks.
 
@@ -192,7 +193,7 @@
   #share { position: absolute; right: 24px; top: 20px; --claude-color: #fff; --claude-background: rgba(24,28,58,.56); }
   #start .panel p { margin: 12px 0 0; font-size: 16px; color: var(--soft); text-shadow: none; }
   .goals { list-style: none; padding: 0; font-size: 18px; line-height: 1.3; }
-  .goals li { display: flex; align-items: center; gap: 11px; padding: 5px 0; }
+  .goals li { display: flex; align-items: center; gap: 11px; padding: 5px 0; } .goals.day span { flex: 1; } .goals.day em { white-space: nowrap; color: #ffe27a; } .goals.day .done em { color: inherit; } #p-daily .goals { margin-bottom: 8px; } #oDay { margin-bottom: 0; } .sheet .cols h3:not(:first-child) { margin-top: 14px; } #dDay { margin-top: 20px; } #dLeft:not(:empty) { display: inline-block; min-width: 1.45em; margin-left: 6px; padding: .16em .3em .08em; border-radius: 1em; background: var(--amber); color: var(--ink); font-size: .74em; line-height: 1.15; text-align: center; vertical-align: .12em; }
   .goals i { flex: none; width: 18px; height: 18px; border: 2px solid currentColor; border-radius: 50%; position: relative; opacity: .75; }
   .goals .done i { background: #21a565; border-color: #21a565; opacity: 1; }
   .goals .done i::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
@@ -340,23 +341,12 @@
 
 <div class="screen" id="start">
   <div class="col">
-    <h1 aria-label="Fall Line">
-      <!-- Hand-drawn lettering, cut through by one carved track. -->
-      <svg viewBox="-20 -4 590 110" role="img" aria-hidden="true">
-        <defs><mask id="carve" maskUnits="userSpaceOnUse" x="-40" y="-20" width="660" height="150">
-          <rect x="-40" y="-20" width="660" height="150" fill="#fff"/>
-          <path d="M-30 22 C 50 -8, 92 92, 172 66 S 285 6, 356 48 S 478 112, 600 50" fill="none" stroke="#000" stroke-width="6.5"/>
-        </mask></defs>
-        <g mask="url(#carve)"><g transform="skewX(-10)" fill="#f7f9ff" fill-rule="evenodd">
-          <path d="M0 0H60V22H23V40H52V61H23V100H0Z"/>
-          <path d="M88 0H114L140 100H116L111 80H91L86 100H62ZM96 60H106L101 36Z"/>
-          <path d="M150 0H173V78H208V100H150Z"/>
-          <path d="M218 0H241V78H276V100H218Z"/>
-          <path d="M316 0H339V78H374V100H316Z"/>
-          <path d="M384 0H407V100H384Z"/>
-          <path d="M419 0H442L466 54V0H489V100H466L442 46V100H419Z"/>
-          <path d="M501 0H559V22H524V39H553V60H524V78H559V100H501Z"/>
-        </g></g>
+    <h1 aria-label="Outslide">
+      <!-- Hand-drawn lettering that has cracked like a snow slab, with the lower half sliding away. -->
+      <svg viewBox="-20 -4 562 120" role="img" aria-hidden="true">
+        <defs><clipPath id="upper"><path d="M-40 63 L28 57 L52 66 L118 50 L150 58 L214 43 L246 52 L300 41 L332 51 L392 40 L424 48 L470 37 L560 44 V-30 H-40Z"/></clipPath><clipPath id="lower"><path d="M-40 63 L28 57 L52 66 L118 50 L150 58 L214 43 L246 52 L300 41 L332 51 L392 40 L424 48 L470 37 L560 44 V140 H-40Z"/></clipPath>
+          <path id="word" fill-rule="evenodd" d="M14 0H48L62 14V86L48 100H14L0 86V14ZM23 22V78H39V22Z M74 0H97V78H111V0H134V86L120 100H88L74 86Z M142 0H204V22H184.5V100H161.5V22H142Z M226 0H270V22H235V39H256L270 53V86L256 100H212V78H247V61H226L212 47V14Z M282 0H305V78H338V100H282Z M348 0H371V100H348Z M383 0H429L443 14V86L429 100H383ZM406 22V78H420V22Z M455 0H513V22H478V39H507V60H478V78H513V100H455Z"/></defs>
+        <g transform="skewX(-10)" fill="#f7f9ff"><g clip-path="url(#upper)"><use href="#word"/></g><g transform="translate(9 9)"><g clip-path="url(#lower)"><use href="#word"/></g></g></g>
       </svg>
     </h1>
     <p>The mountain is coming down behind you. Beat it to the bottom.</p>
@@ -364,7 +354,7 @@
     <div id="fatal" class="hidden" data-nosnippet></div>
     <div class="row"><button class="cta" id="play"><span>Play <b id="playName">First Tracks</b></span></button><button class="cta alt" id="goRooms"><span>Play with friends</span></button><button class="cta alt" id="goShop"><span>Shop <b id="mCredits">0</b></span></button></div>
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-t="maps">Maps</button><button class="tab" role="tab" data-t="rooms">Rooms</button><button class="tab" role="tab" data-t="endless">Endless</button><button class="tab" role="tab" data-t="daily">Daily</button><button class="tab" role="tab" data-t="make">Make</button><button class="tab" role="tab" data-t="boards">Boards</button><button class="tab" role="tab" data-t="friends">Ghosts</button><button class="tab" role="tab" data-t="controls">Controls</button>
+      <button class="tab" role="tab" data-t="maps">Maps</button><button class="tab" role="tab" data-t="rooms">Rooms</button><button class="tab" role="tab" data-t="endless">Endless</button><button class="tab" role="tab" data-t="daily">Daily<b id="dLeft"></b></button><button class="tab" role="tab" data-t="make">Make</button><button class="tab" role="tab" data-t="boards">Boards</button><button class="tab" role="tab" data-t="friends">Ghosts</button><button class="tab" role="tab" data-t="controls">Controls</button>
     </div>
     <div class="panel" id="p-maps"><div id="maps"></div><p id="mapNote"></p><p id="stars"></p></div>
     <div class="panel pad" id="p-rooms">
@@ -379,7 +369,8 @@
     </div>
     <div class="panel pad" id="p-endless"><h2 id="mLevel">Level 1</h2><ul class="goals" id="mGoals"></ul><p id="mBest"></p>
       <div class="row"><button class="cta mid" id="endless"><span>Ride Endless</span></button><button class="cta alt" id="race"><span>Race your best run</span></button></div></div>
-    <div class="panel pad" id="p-daily"><h2 id="dDay"></h2><p>One mountain for everyone, new every day at midnight UTC. No finish line, and everyone rides the same board, so scores compare fairly.</p><p id="dBest"></p>
+    <div class="panel pad" id="p-daily"><h2>Today's challenges</h2><ul class="goals day" id="dGoals"></ul><p id="dNext"></p>
+      <h2 id="dDay"></h2><p>One mountain for everyone, new every day at midnight UTC. No finish line, and everyone rides the same board, so scores compare fairly.</p><p id="dBest"></p>
       <div class="row"><button class="cta mid" id="daily"><span>Ride today's mountain</span></button></div></div>
     <div class="panel pad" id="p-make">
       <div class="two"><div><label for="kName">Map name</label><input id="kName" maxlength="20" autocomplete="off"></div>
@@ -398,7 +389,7 @@
       <label for="fName">Your name on ghosts you send</label><input id="fName" maxlength="16" autocomplete="off" placeholder="A friend">
       <ul id="friends"></ul>
       <label for="fCode">Paste a friend's ghost code</label>
-      <div class="add"><input id="fCode" autocomplete="off" spellcheck="false" placeholder="FALL4..."><button class="mini go" id="fAdd">Add ghost</button><label class="mini" for="fFile">Open a file<input type="file" id="fFile" accept=".txt,text/plain"></label></div>
+      <div class="add"><input id="fCode" autocomplete="off" spellcheck="false" placeholder="OUT4..."><button class="mini go" id="fAdd">Add ghost</button><label class="mini" for="fFile">Open a file<input type="file" id="fFile" accept=".txt,text/plain"></label></div>
       <div id="fSay" role="status"></div>
     </div>
     <div class="panel" id="p-controls">
@@ -450,7 +441,7 @@
   <div id="sTabs"><button data-k="suit">Outfits</button><button data-k="hat">Headgear</button><button data-k="back">Back</button><button data-k="skin">Boards</button><button data-k="trail">Trails</button><button data-k="boost">Boosts</button><button data-k="land">Landings</button><button data-k="pet">Sidekicks</button><button data-k="move">Podium moves</button></div>
   <div id="sGrid"></div>
   <div id="sBar"><div><strong id="sName"></strong><span id="sWhy" role="status"></span></div><button class="cta mid" id="sBuy"><span>Buy</span></button><button class="cta alt" id="sDone"><span>Done</span></button></div>
-  <p class="fine">Cups pay the most, above all against real people. Every 5,000 points you score, alone or together, pays 1 credit too. Click anything to try it on for free. It is all for looks.</p>
+  <p class="fine">Cups pay the most, above all against real people, and so do the daily challenges. Every 5,000 points you score, alone or together, pays 1 credit too. Click anything to try it on for free. It is all for looks.</p>
 </div></div>
 <div id="replay" class="hidden"><i></i><b>Highlight</b><span id="hlText"></span></div>
 <div id="emos" aria-live="polite"></div><div id="emoBar" class="hidden" role="group" aria-label="Reactions"></div><button class="cta alt hidden" id="skip"><span>Skip <kbd>Enter</kbd></span></button>
@@ -464,7 +455,7 @@
     <div id="oScore">0</div><div id="oBest"></div>
     <div class="cols">
       <dl id="oStats"></dl>
-      <div><h3 id="oLevel"></h3><ul class="goals" id="oGoals"></ul><div id="oUnlock" class="hidden"></div></div>
+      <div><h3 id="oLevel"></h3><ul class="goals" id="oGoals"></ul><div id="oUnlock" class="hidden"></div><h3>Today's challenges</h3><ul class="goals day" id="oDay"></ul></div>
     </div>
     <div class="row"><button class="cta" id="oNext"><span>Next</span></button><button class="cta" id="again"><span>Ride again</span></button><button class="cta alt" id="oRace"><span>Race your best run</span></button><button class="cta alt" id="oMaps"><span>Menu</span></button><button class="cta alt" id="oBoards"><span>Change board</span></button></div>
     <div class="row share"><button class="mini" id="oCopy"><span>Copy ghost for a friend</span></button><button class="mini" id="oSave"><span>Save it as a file</span></button></div>
@@ -3045,6 +3036,7 @@ function cheer(t, amt) {
   fansI.instanceMatrix.needsUpdate = true;
 }
 function win() {
+  daily.check(); daily.bump('finish'); if (!R.crashes) daily.bump('clean'); if (R.boosted < 0.05) daily.bump('dry');
   game.won = true; game.wonT = 0; P.boosting = false; P.charge = 0; music.gate = 1; audio.fanfare(true); if (room.racing) room.out('done'); else hud.toast('You beat it down!', 'gold'); cam.shake(0.3);
   for (let i = 0; i < 150; i++) { const c = [[1, 0.29, 0.24], [1, 0.82, 0.25], [0.3, 0.85, 0.65], [0.36, 0.55, 1], [1, 1, 1]][i % 5]; powder.emit(gate.matrix.elements[12] + rnd(-12, 12), gate.matrix.elements[13] + rnd(6, 11), gate.matrix.elements[14] - rnd(0, 8), rnd(-3, 3), rnd(1, 7), rnd(-9, 0), rnd(1.6, 3.4), rnd(0.16, 0.32), ...c, 1, 3.2, 1.4); }
 }
@@ -3065,7 +3057,7 @@ function payPoints(n) { const pot = (save.pot || 0) + clamp(n, 0, 500000), c = M
 const R = {
   reset() {
     Object.assign(this, { best: { text: '', pts: 0 }, maxChain: 0, maxSpin: 0, maxFlip: 0, back: 0, front: 0, maxGrab: 0, grabs: new Set(), rails: 0, roofs: 0,
-      chainRails: 0, maxChainRails: 0, perfects: 0, calls: 0, gaps: 0, crashes: 0, cleanFrom: START, maxClean: 0, top: 0, boosted: 0, trio: 0, sigs: 0 });
+      chainRails: 0, maxChainRails: 0, perfects: 0, calls: 0, gaps: 0, crashes: 0, cleanFrom: START, maxClean: 0, top: 0, boosted: 0, trio: 0, sigs: 0, held: 0, gapBack: 0, gapSpin: 0, railTrick: 0 }); daily.start();
   },
   landed(list, gained, m, perfect, text) {
     if (gained > this.best.pts) this.best = { text, pts: gained };
@@ -3078,7 +3070,8 @@ const R = {
       if (e.kind === 'sig') this.sigs++;
       if (e.kind === 'grab') { this.maxGrab = Math.max(this.maxGrab, e.t); this.grabs.add(e.label); }
     }
-    if (has.has('spin') && has.has('flip') && has.has('grab')) this.trio++;
+    if (has.has('spin') && has.has('flip') && has.has('grab')) this.trio++; if (has.has('grab')) this.held++;
+    if (has.has('gap')) { if (list.some(e => e.kind === 'flip' && e.label.includes('Back'))) this.gapBack++; if (has.has('spin')) this.gapSpin++; } if (has.has('grind') && (has.has('spin') || has.has('flip'))) this.railTrick++;
   },
   grind(type) { this.rails++; if (type === 'roof') this.roofs++; this.maxChainRails = Math.max(this.maxChainRails, ++this.chainRails); },
   crash() { this.crashes++; this.cleanFrom = P.s; },
@@ -3100,6 +3093,49 @@ const LEVELS = [
   [['gaps', 1], ['calls', 3], ['spin', 540]], [['trio', 1], ['speed', 130], ['rails', 3]], [['reach', 2], ['chain', 6], ['grabs', 3]],
   [['clean', 1000], ['spin', 720], ['score', 25000]], [['reach', 3], ['roofs', 1], ['link', 2]], [['flip', 2], ['perfect', 6], ['chain', 10]], [['score', 60000], ['clean', 1800], ['spin', 900]],
 ];
+/* Three challenges a day, the same three for everyone, and they count wherever you ride: alone, in a
+   cup, against people or the computer. One from each row, so there is always something for everybody.
+     value   how far this run has got. sum: runs add up over the day. Otherwise the best run counts.
+     no value: it is an event, reported with daily.bump() */
+const DAILY = {
+  finish: { say: n => `Finish ${n} mountains`, sum: 1 }, perfect: { say: n => `Land ${n} Perfects`, sum: 1, value: () => R.perfects }, rails: { say: n => `Grind ${n} rails or logs`, sum: 1, value: () => R.rails },
+  gaps: { say: n => `Jump over ${n} crevasses or roads`, sum: 1, value: () => R.gaps }, calls: { say: n => `Get ${n} close calls`, sum: 1, value: () => R.calls }, points: { say: n => `Score ${fmt(n)} points in all`, sum: 1, value: () => game.score },
+  back: { say: n => `Land ${n} backflips`, sum: 1, value: () => R.back }, front: { say: n => `Land ${n} frontflips`, sum: 1, value: () => R.front }, held: { say: n => `Land ${n} jumps with a grab`, sum: 1, value: () => R.held },
+  spin: { say: n => `Land a ${n}\u00b0 spin`, value: () => R.maxSpin, once: 1 }, chain: { say: n => `Build a x${n} chain`, value: () => R.maxChain }, trio: { say: n => `Spin, flip and grab in one jump, ${n} times`, sum: 1, value: () => R.trio },
+  cup: { say: () => 'Ride a whole cup, alone or with friends', sum: 1 }, today: { say: n => `Score ${fmt(n)} on today\u2019s mountain`, value: () => course.mode === 'daily' ? game.score : 0 }, sig: { say: n => `Land ${n} signature tricks`, sum: 1, value: () => R.sigs },
+  speed: { say: n => `Hit ${n} km/h`, value: () => Math.floor(R.top * 3.6), once: 1 }, far: { say: n => `Ride ${fmt(n)} m in one Endless run`, value: () => course.mode === 'endless' ? Math.floor(P.s - START) : 0 }, clean: { say: n => `Finish ${n} mountains without crashing`, sum: 1 },
+  gapSpin: { say: n => `Spin over a crevasse or a road, ${n} times`, sum: 1, value: () => R.gapSpin }, railTrick: { say: n => `Grind and spin or flip in one combo, ${n} times`, sum: 1, value: () => R.railTrick },
+  gapBack: { say: () => 'Land a backflip over a crevasse or a road', sum: 1, value: () => R.gapBack }, hits: { say: n => `Hit ${n} riders with snowballs`, sum: 1 }, win: { say: () => 'Win a cup', sum: 1 }, ko: { say: () => 'Win a knockout', sum: 1 },
+  tricks: { say: () => 'Win a trick contest', sum: 1 }, score: { say: n => `Score ${fmt(n)} in one run`, value: () => game.score }, dry: { say: () => 'Finish a mountain without using boost', sum: 1 },
+};
+const DAY_POOL = [
+  [['finish', 3], ['perfect', 5], ['rails', 6], ['gaps', 4], ['calls', 8], ['points', 40000], ['back', 4], ['front', 4], ['held', 8]],
+  [['spin', 720], ['chain', 6], ['trio', 3], ['cup', 1], ['today', 12000], ['sig', 3], ['speed', 150], ['far', 2500], ['clean', 2], ['gapSpin', 3], ['railTrick', 3]],
+  [['gapBack', 1], ['hits', 2], ['win', 1], ['ko', 1], ['tricks', 1], ['spin', 1080], ['score', 50000], ['chain', 10], ['dry', 1], ['far', 4500]]], DAY_PAY = [30, 50, 80], DAY_ALL = 60;
+const daily = {
+  goals: [], base: [0, 0, 0],
+  roll() {                                                  // a new day, and new challenges
+    const id = today(); if (!save.day || save.day.id !== id) { save.day = { id, p: [0, 0, 0], d: [0, 0, 0] }; this.base = [0, 0, 0]; } if (this.id === id) return; this.id = id;
+    const g = makeRng(hash('outslide ' + id) % 1e9), got = []; for (let i = 0; i < 5; i++) g(); for (const row of DAY_POOL) { const l = row.filter(q => !got.some(e => e[0] === q[0])); got.push(l[(g() * l.length) | 0]); } this.goals = got;
+  },
+  start() { this.roll(); this.base = save.day.p.slice(); },
+  left() { this.roll(); return save.day.d.filter(v => !v).length; },
+  check() {
+    if (room.racing && room.watch !== null) return;         // those numbers are somebody else's
+    this.goals.forEach(([k, n], i) => { const q = DAILY[k]; if (q.value && !save.day.d[i]) { const v = Math.floor(q.value()); save.day.p[i] = Math.min(n, q.sum ? this.base[i] + v : Math.max(this.base[i], v)); } }); this.pay();
+  },
+  bump(k, n = 1) { this.roll(); this.goals.forEach((g, i) => { if (g[0] === k && !save.day.d[i]) { save.day.p[i] = Math.min(g[1], save.day.p[i] + n); this.base[i] = save.day.p[i]; } }); this.pay(); },
+  pay() {
+    this.goals.forEach(([k, n], i) => {
+      if (save.day.d[i] || save.day.p[i] < n) return; save.day.d[i] = 1; save.credits += DAY_PAY[i]; hud.toast(`Challenge done, +${DAY_PAY[i]} credits`, 'gold'); audio.fanfare(false);
+      if (!this.left()) { save.credits += DAY_ALL; hud.toast(`All three today! +${DAY_ALL} credits`, 'gold'); } persist();
+    });
+  },
+  html() {
+    this.roll(); return this.goals.map(([k, n], i) => { const q = DAILY[k], d = save.day.d[i], p = save.day.p[i]; return `<li class="${d ? 'done' : ''}"><i></i><span>${q.say(n)}</span><em>${d ? 'Done' : n > 1 && p > 0 && !q.once ? `${fmt(p)} / ${fmt(n)}` : `+${DAY_PAY[i]}`}</em></li>`; }).join('');
+  },
+  next() { const n = new Date(), m = Math.ceil((Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n) / 60000); return m > 90 ? `${Math.round(m / 60)} hours` : `${m} minutes`; },
+};
 function goalsFor(level) {
   if (level <= LEVELS.length) return LEVELS[level - 1];
   const k = level - LEVELS.length, r = makeRng(level * 9973), bag = [
@@ -3112,7 +3148,8 @@ function goalList(goals, done, live) {
   return goals.map((g, i) => `<li class="${done[i] ? 'done' : ''}"><i></i><span>${goalText(g)}</span>${live && !done[i] && GOALS[g[0]][2] && g[1] > 1 ? `<em>${fmt(Math.min(GOALS[g[0]][1](), g[1]))} / ${fmt(g[1])}</em>` : ''}</li>`).join('');
 }
 function checkGoals() {
-  R.maxClean = Math.max(R.maxClean, P.s - R.cleanFrom); R.top = Math.max(R.top, P.speed);
+  if (!(room.racing && room.watch !== null)) { R.maxClean = Math.max(R.maxClean, P.s - R.cleanFrom); R.top = Math.max(R.top, P.speed); }
+  daily.check();
   if (course.mode === 'cup') return;
   if (course.map) { if (hud.goalT > 0) $('goals').innerHTML = starList(course.map, null); return; }
   if (game.levelled) return;
@@ -3237,7 +3274,7 @@ function makeMap(r) {
 const mapCode = r => `MAP${GEN}.${b64(new TextEncoder().encode(JSON.stringify(r)))}.END`;
 function readMapCode(text) {
   const all = String(text).replace(/\s+/g, ''), m = /MAP(\d+)\.([A-Za-z0-9+/=]+)\.END/.exec(all);
-  if (!m) throw new Error(/FALL\d+\./.test(all) ? 'That is a ghost code. Paste it under Ghosts.' : 'That is not a whole map code. It starts with MAP and finishes with END.');
+  if (!m) throw new Error(/(FALL|OUT)\d+\./.test(all) ? 'That is a ghost code. Paste it under Ghosts.' : 'That is not a whole map code. It starts with MAP and finishes with END.');
   if (+m[1] !== GEN) throw new Error('That map was made with a different version of the game.');
   try { return readRecipe(JSON.parse(new TextDecoder().decode(un64(m[2])))); } catch { throw new Error('Part of that code is missing. Ask your friend to copy it again.'); }
 }
@@ -3275,12 +3312,12 @@ function unpackFrames(str) {
   return rec;
 }
 const cleanName = n => String(n || '').replace(/[^\p{L}\p{N} ._'-]/gu, '').trim().slice(0, 16);
-const ghostCode = r => `FALL${GEN}.${b64(new TextEncoder().encode(JSON.stringify({ k: r.k, id: r.id, seed: r.seed, b: r.b, n: cleanName(save.name) || 'A friend', t: r.t, sc: r.sc, d: r.d, m: r.m })))}.${r.f}.END`;   // the ending lets us spot a code that was cut short
+const ghostCode = r => `OUT${GEN}.${b64(new TextEncoder().encode(JSON.stringify({ k: r.k, id: r.id, seed: r.seed, b: r.b, n: cleanName(save.name) || 'A friend', t: r.t, sc: r.sc, d: r.d, m: r.m })))}.${r.f}.END`;   // the ending lets us spot a code that was cut short
 // Codes come from other people, so nothing in them is trusted until it has been checked
 function readCode(text) {
-  const all = String(text).replace(/\s+/g, ''), m = /FALL(\d+)\.([A-Za-z0-9+/=]+)\.([A-Za-z0-9+/=]+)\.END/.exec(all);
-  if (!m && /FALL\d+\./.test(all)) throw new Error('Part of that code is missing. Ask your friend to copy it again.');
-  if (!m) throw new Error('That is not a ghost code. It starts with FALL and is quite long, so check that all of it was copied.');
+  const all = String(text).replace(/\s+/g, ''), m = /(?:FALL|OUT)(\d+)\.([A-Za-z0-9+/=]+)\.([A-Za-z0-9+/=]+)\.END/.exec(all);   // FALL: codes from before the game was renamed
+  if (!m && /(FALL|OUT)\d+\./.test(all)) throw new Error('Part of that code is missing. Ask your friend to copy it again.');
+  if (!m) throw new Error('That is not a ghost code. It starts with OUT and is quite long, so check that all of it was copied.');
   if (+m[1] !== GEN) throw new Error('That ghost was made with a different version of the game.');
   let h; try { h = JSON.parse(new TextDecoder().decode(un64(m[2]))); unpackFrames(m[3]); } catch { throw new Error('Part of that code is missing. Ask your friend to copy it again.'); }
   const num = (v, hi) => Number.isFinite(+v) && +v >= 0 && +v <= hi ? +v : 0, k = ['map', 'daily', 'endless', 'custom'].includes(h.k) ? h.k : null, rec = k === 'custom' ? readRecipe(h.m || {}) : undefined;
@@ -3364,7 +3401,7 @@ const ghosts = {
    by the PeerJS project introduces them; the race does not go through it.
    ===================================================================== */
 const hosted = !!(window.claude && window.claude.use);     // claude.ai blocks direct connections, so rooms live on the public page
-const SITE = 'https://nikpic1626.github.io/fall-line/';
+const HOME = 'https://nikpic1626.github.io/outslide/', SITE = /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use) && !/^(localhost|127\.)/.test(location.hostname) && !/itch/.test(location.hostname) ? location.origin + location.pathname : HOME;   // where to send people
 const NET = 3, SEATS = 8, ROUNDS = 5, POINTS = [15, 12, 10, 8, 6, 4, 2, 1], STYLE = [8, 5, 3], ORD = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
 // The more riders you beat, the more it pays, and real people are worth far more than computer ones
 const worth = q => q.bot ? 0.45 * BRAINS[q.bot].pay : 1;
@@ -3604,10 +3641,16 @@ const clips = {
   paint() {
     const v = renderer.domElement, c = this.cv, x = c.getContext('2d'), W = c.width, H = c.height, k = Math.max(W / v.width, H / v.height), w = v.width * k, h = v.height * k, u = H / 720; x.drawImage(v, (W - w) / 2, (H - h) / 2, w, h);
     const g = x.createLinearGradient(0, H * 0.72, 0, H); g.addColorStop(0, 'rgba(24,28,58,0)'); g.addColorStop(1, 'rgba(24,28,58,.8)'); x.fillStyle = g; x.fillRect(0, H * 0.72, W, H * 0.28); x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
-    const f = '"DIN Alternate", Bahnschrift, Arial, sans-serif'; x.textAlign = 'left'; x.font = `700 ${38 * u}px ${f}`; x.fillText(this.text, 36 * u, H - 62 * u, W - 72 * u); x.font = `${22 * u}px ${f}`; x.fillStyle = '#ffe27a'; x.fillText(SITE.slice(8, -1), 36 * u, H - 28 * u); x.textAlign = 'right'; x.font = `italic 900 ${40 * u}px Arial, sans-serif`; x.fillStyle = '#fff'; x.shadowColor = 'rgba(24,28,58,.75)'; x.shadowBlur = 14 * u; x.fillText('FALL LINE', W - 36 * u, 58 * u); x.shadowBlur = 0;
+    const f = '"DIN Alternate", Bahnschrift, Arial, sans-serif'; x.textAlign = 'left'; x.font = `700 ${38 * u}px ${f}`; x.fillText(this.text, 36 * u, H - 62 * u, W - 72 * u); x.font = `${22 * u}px ${f}`; x.fillStyle = '#ffe27a'; x.fillText(SITE.slice(8, -1), 36 * u, H - 28 * u); x.textAlign = 'right'; clips.logo(x, W - 36 * u, 26 * u, 0.44 * u);
+  },
+  // The same cracked lettering as on the menu, right-aligned at x
+  logo(x, right, y, k) {
+    const w = this.word || (this.word = new Path2D($('word').getAttribute('d'))), half = this.half || (this.half = ['upper', 'lower'].map(id => new Path2D($(id).firstElementChild.getAttribute('d'))));
+    x.save(); x.fillStyle = '#fff'; x.shadowColor = 'rgba(24,28,58,.75)'; x.shadowBlur = 12 * k * 2; x.translate(right - 522 * k, y); x.scale(k, k); x.transform(1, 0, Math.tan(-10 * PI / 180), 1, 0, 0);
+    for (let i = 0; i < 2; i++) { x.save(); if (i) x.translate(9, 9); x.clip(half[i]); x.fill(w, 'evenodd'); x.restore(); } x.restore();
   },
   async save(i, b) {
-    const c = this.list[i]; if (!c) return; const ext = c.blob.type.includes('mp4') ? 'mp4' : 'webm', name = `Fall Line ${c.text.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/ +/g, ' ').slice(0, 60)}.${ext}`;
+    const c = this.list[i]; if (!c) return; const ext = c.blob.type.includes('mp4') ? 'mp4' : 'webm', name = `Outslide ${c.text.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/ +/g, ' ').slice(0, 60)}.${ext}`;
     try { if (hosted) await saver(name, c.blob); else if (PHONE && navigator.canShare && navigator.canShare({ files: [new File([c.blob], name, { type: c.blob.type })] })) await navigator.share({ files: [new File([c.blob], name, { type: c.blob.type })] }); else { const a = document.createElement('a'); a.href = URL.createObjectURL(c.blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); } b.textContent = 'Saved'; } catch { b.textContent = 'Not saved'; }
   },
 };
@@ -3861,7 +3904,7 @@ const room = {
   melted(at = this.ball) {                                  // it is over, whether it hit or not
     if (!this.ball) return; puffAt(at.x, at.y, at.s); this.ball = null; this.seats[this.slot].ball = null; ballAt(this.slot, null); this.ballAt = 4.5; this.mine.f = 16; this.watch = this.aim; cam.cut(); if (!this.spectate()) this.follow();
   },
-  landed(to, hit) { if (hit) tally('hits'); hud.toast(hit ? `You hit ${this.name(to)}!${this.type === 'classic' ? ' +1 point' : ''}` : `${this.name(to)} smashed through it`, hit ? 'gold' : ''); if (hit) audio.fanfare(false); this.melted(); },
+  landed(to, hit) { if (hit) { tally('hits'); daily.bump('hits'); } hud.toast(hit ? `You hit ${this.name(to)}!${this.type === 'classic' ? ' +1 point' : ''}` : `${this.name(to)} smashed through it`, hit ? 'gold' : ''); if (hit) audio.fanfare(false); this.melted(); },
   dodge() {                                                 // is one about to hit you?
     if (this.mine.ph !== 'run' || this.watch !== null) return;
     for (const q of this.others()) {
@@ -3978,7 +4021,7 @@ const room = {
   },
   podium(fresh) {
     const rows = this.fin.rows, i = rows.findIndex(r => r.slot === this.slot), n = rows.length; this.view = 'podium'; replay.stop(); emotes.bar(!this.solo); $('skip').classList.add('hidden'); hideScreens(); this.drawClips(); const pts = r => this.fin.type === 'knockout' ? '' : r.pts;
-    if (fresh) { this.won = i >= 0 && n > 1 ? prize(rows, i) : 0; if (this.won) { save.credits += this.won; if (!i) save.tally.cups++; persist(); } this.earnedNow = earn(true); audio.fanfare(true); }
+    if (fresh) { this.won = i >= 0 && n > 1 ? prize(rows, i) : 0; if (this.won) { save.credits += this.won; if (!i) save.tally.cups++; persist(); } this.earnedNow = earn(true); audio.fanfare(true); if (i >= 0 && n > 1) { daily.bump('cup'); if (!i) { daily.bump('win'); if (this.fin.type === 'knockout') daily.bump('ko'); if (this.fin.type === 'tricks') daily.bump('tricks'); } } }
     stage.show('podium', rows.map(r => ({ slot: r.slot, n: r.n, b: r.b, lk: r.lk })));
     $('pTitle').textContent = i === 0 ? 'You win the cup!' : `${rows[0].n} wins the cup`; $('pRows').innerHTML = rows.map((r, k) => `<li class="${k === i ? 'me' : ''}"><b>${k + 1}</b><i style="background:${SEAT_COLORS[r.slot]}"></i><span>${esc(r.n)}</span><em>${n < 2 ? '' : r.bot ? 'Computer' : `+${prize(rows, k)} credits`}</em><strong>${pts(r)}</strong></li>`).join('');
     $('pPay').innerHTML = this.won ? `You came ${ORD[i + 1]} and earned <b>${this.won} credits</b>. You have ${fmt(save.credits)}.${(this.earnedNow || []).map(n => ` <b>Earned: ${n}.</b> Put it on in the shop.`).join('')}` : ''; show('podium', true);
@@ -3986,7 +4029,7 @@ const room = {
 };
 /* Browsers can keep an old copy of the page for a while, and two versions cannot share a room.
    version.txt says what is live now; if this copy is older, load the new one and carry on. */
-const VERSION = 'd57ba3d8';
+const VERSION = '2d66a782';
 async function upToDate(code = '', wait = 3000) {                        // false: the page is on its way to being replaced
   if (VERSION === 'dev' || hosted) return true;
   try {
@@ -4673,6 +4716,7 @@ function finish() {
   if (game.levelled) opened = opened.concat(BOARDS.filter(b => b.level === game.levelled && starCount() < b.stars));
   $('oLevel').textContent = m ? (m.custom ? 'Your map' : 'Stars') : game.levelled ? `Level ${game.levelled} reached` : `Level ${save.level} goals`;
   $('oGoals').innerHTML = m ? starList(m, m.custom ? now : save.maps[m.id].st) : goalList(game.goals, game.done, true);
+  $('oDay').innerHTML = daily.html();
   const news = [...opened.map(b => `New board: ${b.name}. ${b.note}`), ...earned.map(n => `Earned: ${n}. Put it on in the shop.`)]; show('oUnlock', news.length > 0); $('oUnlock').textContent = news.join(' ');
   const more = won && hasNext(); show('oNext', more); $('again').classList.toggle('alt', more); $('again').firstElementChild.textContent = m ? (won ? 'Ride it again' : 'Try again') : 'Ride again';
   if (more) $('oNext').firstElementChild.textContent = 'Next: ' + MAPS[course.index + 1].name;
@@ -4693,7 +4737,7 @@ async function copyGhost() {
 }
 async function saveGhost() {
   const r = ghosts.last, what = r.k === 'map' ? MAPS.find(m => m.id === r.id).name : r.k === 'custom' ? r.m.n : r.k === 'daily' ? 'Daily ' + r.id : 'Endless';
-  try { await saver(`Fall Line ghost ${what}.txt`, ghostCode(r)); $('oSave').firstElementChild.textContent = 'Saved'; } catch { $('oSave').firstElementChild.textContent = 'Not saved'; }
+  try { await saver(`Outslide ghost ${what}.txt`, ghostCode(r)); $('oSave').firstElementChild.textContent = 'Saved'; } catch { $('oSave').firstElementChild.textContent = 'Not saved'; }
 }
 function addGhost(text) {
   const say = (t, bad) => { $('fSay').textContent = t; $('fSay').className = bad ? 'bad' : 'ok'; };
@@ -4765,6 +4809,7 @@ function drawMenu() {
   $('stars').textContent = `${starCount()} of ${MAPS.length * 3} stars`; mapNote(n);
   $('mLevel').textContent = 'Level ' + save.level; $('mGoals').innerHTML = goalList(goalsFor(save.level), save.done, false);
   $('mBest').textContent = store.get() ? 'Best score ' + fmt(store.get()) : 'No end, no finish line. See how long you last.'; show('race', !!ghosts.best.endless);
+  const left = daily.left(); $('dGoals').innerHTML = daily.html(); $('dNext').textContent = left ? `Finish all three for another ${DAY_ALL} credits. They count alone and in cups, and change in ${daily.next()}.` : `All done for today. New ones in ${daily.next()}.`; $('dLeft').textContent = left || ''; $('dLeft').title = left ? `${left} challenges left today` : '';
   const d = today(), mine = save.daily && save.daily.id === d ? save.daily : null;
   $('dDay').textContent = dayName(d); $('dBest').textContent = mine ? `Your best today is ${fmt(mine.sc)} points, ${fmt(mine.d)} m.` : 'You have not ridden it yet.';
   const bar = (n, v) => `<span>${n}</span><u><i style="width:${Math.round(sat(v) * 100)}%"></i></u>`;
