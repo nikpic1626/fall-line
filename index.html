@@ -3418,7 +3418,7 @@ function readRelay(text) {                                  // takes it however 
   for (const b of String(text).split('{').slice(0, 20)) { const urls = [...b.matchAll(/turns?:[\w.-]+(?::\d+)?(?:\?transport=\w+)?/g)].map(m => m[0]).filter(u => u !== 'turn:' ), username = get(b, 'username'), credential = get(b, 'credential'); if (urls.length && username && credential) out.push({ urls, username, credential }); } return out;
 }
 async function ice() {
-  let relay = []; if (/^http/.test(location.protocol) && !hosted) try { const stop = new AbortController(); setTimeout(() => stop.abort(), 3000); const a = await fetch('relay.txt?' + new Date().toISOString().slice(0, 13), { signal: stop.signal }); if (a.ok) relay = readRelay(await a.text()); } catch { /* no relay: direct connections only */ }
+  let relay = []; if (/^http/.test(location.protocol) && !hosted) try { const stop = new AbortController(); setTimeout(() => stop.abort(), 3000); const a = await fetch((/itch/.test(location.hostname) ? HOME : '') + 'relay.txt?' + new Date().toISOString().slice(0, 13), { signal: stop.signal }); if (a.ok) relay = readRelay(await a.text()); } catch { /* no relay: direct connections only */ }
   return { iceServers: [STUN, ...(relay.length ? relay : [{ urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }])] };
 }
 
@@ -4029,7 +4029,7 @@ const room = {
 };
 /* Browsers can keep an old copy of the page for a while, and two versions cannot share a room.
    version.txt says what is live now; if this copy is older, load the new one and carry on. */
-const VERSION = '2d66a782';
+const VERSION = '8fbd82bd';
 async function upToDate(code = '', wait = 3000) {                        // false: the page is on its way to being replaced
   if (VERSION === 'dev' || hosted) return true;
   try {
@@ -4846,7 +4846,7 @@ for (const id of ['tClips', 'pClips']) on(id, 'click', e => { const b = e.target
 on('rJoin', 'click', () => { const c = $('rIn').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c.length === 5) { audio.init(); upToDate(c).then(ok => { if (ok) room.open(false, c); }); } else rSay('A room code is five letters.', true); });
 on('rIn', 'keydown', e => { if (e.key === 'Enter') $('rJoin').click(); }); on('rName', 'keydown', e => { if (e.key === 'Enter') $($('rIn').value ? 'rJoin' : hosted ? 'rSolo' : 'rOpen').click(); });
 on('rName', 'input', e => { save.name = cleanName(e.target.value); persist(); });
-on('rCopy', 'click', async () => { const link = (hosted || location.protocol === 'file:' ? SITE : location.origin + location.pathname) + '#' + room.code; try { await navigator.clipboard.writeText(link); $('rCopy').textContent = 'Copied'; } catch { $('rCopy').textContent = 'Tell them the code'; } setTimeout(() => { $('rCopy').textContent = 'Copy invite link'; }, 1800); });
+on('rCopy', 'click', async () => { const link = (/^(localhost|127\.)/.test(location.hostname) ? location.origin + location.pathname : SITE) + '#' + room.code; try { await navigator.clipboard.writeText(link); $('rCopy').textContent = 'Copied'; } catch { $('rCopy').textContent = 'Tell them the code'; } setTimeout(() => { $('rCopy').textContent = 'Copy invite link'; }, 1800); });
 on('rCup', 'change', e => room.setPick(+e.target.dataset.i, e.target.value)); on('rMix', 'click', e => { if (e.target.dataset.m) { room.cup = newCup(e.target.dataset.m); room.tell(); } });
 on('rBoard', 'change', e => { useBoard(+e.target.value); persist(); room.sendCard(); });
 on('rStart', 'click', () => { $('rStart').blur(); room.begin(); }); on('rShop', 'click', () => shop.open('lobby')); on('rLeave', 'click', () => room.leave()); on('pBack', 'click', () => room.lobby()); on('pShop', 'click', () => shop.open('podium'));
